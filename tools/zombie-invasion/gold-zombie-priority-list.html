@@ -3242,6 +3242,87 @@
 
       const isLwSpyFormat = lines.some(isLwSpyHeader);
 
+      // Auto-detect Ferocious Intel Format (supports newline, tab-separated, and space-separated single-line pastes):
+      // e.g. "L60\n344, 358", "L60\t344, 358\t...", or "L60 344, 358 ..."
+      const ferociousTokens = [];
+      if (!isLwSpyFormat) {
+        const singleLineSpaceRe = /^L\s*(\d{1,3})\s+(\d{1,4}\s*,\s*\d{1,4})(?:\s+(.+))?$/i;
+        const tailDespawnRe = /^(.*?)(?:\s+|^)(<\s*1\s*m|\d+\s*h(?:\s*\d+\s*m)?(?:\s*\d+\s*s)?|\d+\s*m(?:\s*\d+\s*s)?|\d+\s*s)$/i;
+        const tailStatusRe = /^(.*?)(?:\s+|^)((?:Locked|Protected)(?:\s+(?:<\s*1\s*m|\d{1,2}:\d{2}:\d{2}|\d+\s*h(?:\s*\d+\s*m)?(?:\s*\d+\s*s)?|\d+\s*m(?:\s*\d+\s*s)?|\d+\s*s))?|(?:Open|Unlocked|Available|Free|Unprotected))$/i;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.includes('\t')) {
+            const cells = line.split('\t').map(c => c.trim()).filter(Boolean);
+            cells.forEach(c => ferociousTokens.push(c));
+          } else {
+            const spMatch = line.match(singleLineSpaceRe);
+            if (spMatch) {
+              ferociousTokens.push('L' + spMatch[1]);
+              ferociousTokens.push(spMatch[2].trim());
+              if (spMatch[3]) {
+                let rem = spMatch[3].trim().replace(/(?:\s+|^)Send$/i, '').trim();
+                let despawnTok = '';
+                let statusTok = '';
+
+                const dM = rem.match(tailDespawnRe);
+                if (dM) {
+                  despawnTok = dM[2].trim();
+                  rem = dM[1].trim();
+                }
+
+                const sM = rem.match(tailStatusRe);
+                if (sM) {
+                  statusTok = sM[2].trim();
+                  rem = sM[1].trim();
+                }
+
+                let summonerTok = '';
+                let allianceTok = '';
+                if (/\s{2,}/.test(rem)) {
+                  const parts = rem.split(/\s{2,}/).map(p => p.trim()).filter(Boolean);
+                  if (parts.length >= 2) {
+                    allianceTok = parts.pop();
+                    summonerTok = parts.join(' ');
+                  } else if (parts.length === 1) {
+                    summonerTok = parts[0];
+                  }
+                } else if (/\s/.test(rem)) {
+                  const lastSp = rem.lastIndexOf(' ');
+                  summonerTok = rem.slice(0, lastSp).trim();
+                  allianceTok = rem.slice(lastSp + 1).trim();
+                } else if (rem) {
+                  summonerTok = rem;
+                }
+
+                if (summonerTok) ferociousTokens.push(summonerTok);
+                if (allianceTok) ferociousTokens.push(allianceTok);
+                if (statusTok) ferociousTokens.push(statusTok);
+                if (despawnTok) ferociousTokens.push(despawnTok);
+                ferociousTokens.push('Send');
+              }
+            } else {
+              ferociousTokens.push(line);
+            }
+          }
+        }
+      }
+
+      const isFerociousHeaderAt = (idx) =>
+        /^L\s*(\d{1,3})$/i.test(ferociousTokens[idx]) &&
+        idx + 1 < ferociousTokens.length &&
+        /^\d{1,4}\s*,\s*\d{1,4}$/.test(ferociousTokens[idx + 1]);
+
+      let isFerociousFormat = false;
+      if (!isLwSpyFormat) {
+        for (let i = 0; i < ferociousTokens.length - 1; i++) {
+          if (isFerociousHeaderAt(i)) {
+            isFerociousFormat = true;
+            break;
+          }
+        }
+      }
+
       // Auto-detect Mobile vs Desktop:
       // If first Lv line appears before first standalone coordinate line -> Mobile Mode
       let isMobileFormat = false;
@@ -3467,6 +3548,146 @@
             disappearsTimestamp,
             isAtServerReset,
             server,
+            distance: 0,
+            justUnlocked: false
+          });
+
+          i = j - 1;
+        }
+      } else if (isFerociousFormat) {
+        // --- Branch Ferocious Intel: Gold Zombies Scanner Format ---
+        function parseDurationToSeconds(str) {
+          if (!str) return null;
+          if (/<\s*1\s*m\b/i.test(str)) {
+            return { seconds: 30, hasSeconds: false };
+          }
+          const hM = str.match(/(\d+)\s*h/i);
+          const mM = str.match(/(\d+)\s*m/i);
+          const sM = str.match(/(\d+)\s*s/i);
+          if (!hM && !mM && !sM) return null;
+          const h = hM ? parseInt(hM[1], 10) : 0;
+          const m = mM ? parseInt(mM[1], 10) : 0;
+          const s = sM ? parseInt(sM[1], 10) : 0;
+          return {
+            seconds: h * 3600 + m * 60 + s,
+            hasSeconds: !!sM
+          };
+        }
+
+        const srvMatch = text.match(/(?:Server\s*#?|#)(\d{3,5})\b/i);
+        const defaultServer = srvMatch ? '#' + srvMatch[1] : '-';
+
+        const standaloneDurationRe = /^(?:<\s*1\s*m|(?:\d+\s*h(?:\s*\d+\s*m)?(?:\s*\d+\s*s)?|\d+\s*m(?:\s*\d+\s*s)?|\d+\s*s))$/i;
+
+        for (let i = 0; i < ferociousTokens.length; i++) {
+          if (!isFerociousHeaderAt(i)) continue;
+
+          const lvlMatch = ferociousTokens[i].match(/^L\s*(\d{1,3})$/i);
+          const coordMatch = ferociousTokens[i + 1].match(/^(\d{1,4})\s*,\s*(\d{1,4})$/);
+          if (!lvlMatch || !coordMatch) continue;
+
+          const levelNum = parseInt(lvlMatch[1], 10);
+          const levelStr = 'Lv ' + levelNum;
+          const x = parseInt(coordMatch[1], 10);
+          const y = parseInt(coordMatch[2], 10);
+
+          let j = i + 2;
+          const rowLines = [];
+          while (j < ferociousTokens.length) {
+            if (isFerociousHeaderAt(j)) break;
+            if (/^Send$/i.test(ferociousTokens[j])) {
+              j++;
+              break;
+            }
+            if (/^(\[Terms\]|Terms\b|Privacy\b|Not affiliated|Player Intel)/i.test(ferociousTokens[j])) break;
+            rowLines.push(ferociousTokens[j]);
+            j++;
+          }
+
+          // Parse from the end backward so summoner/alliance names are never misclassified
+          let despawnInfo = null;
+          if (rowLines.length > 0 && standaloneDurationRe.test(rowLines[rowLines.length - 1])) {
+            despawnInfo = parseDurationToSeconds(rowLines.pop());
+          }
+
+          let statusLine = '';
+          if (rowLines.length > 0 && (/^(?:Locked|Protected)\b/i.test(rowLines[rowLines.length - 1]) || /^(?:Open|Unlocked|Available|Free|Unprotected)\b/i.test(rowLines[rowLines.length - 1]))) {
+            statusLine = rowLines.pop();
+          }
+
+          let summoner = 'Wild';
+          let alliance = '-';
+          const normalizeAlliance = (raw) => {
+            const cleaned = raw.replace(/^\[|\]$/g, '').trim();
+            if (!cleaned || /^(-|—|None|N\/A)$/i.test(cleaned)) return '-';
+            return cleaned;
+          };
+
+          if (rowLines.length >= 2) {
+            alliance = normalizeAlliance(rowLines.pop());
+            summoner = rowLines.join(' ').trim() || 'Wild';
+          } else if (rowLines.length === 1) {
+            if (/^\[[^\]]+\]$/.test(rowLines[0])) {
+              alliance = normalizeAlliance(rowLines[0]);
+            } else {
+              summoner = rowLines[0].trim() || 'Wild';
+            }
+          }
+
+          let protectionStr = '✔ Available';
+          let initialSecondsLeft = 0;
+          let isProtectedUnknownTimer = false;
+          let isApproxTimer = false;
+
+          if (/^(?:Locked|Protected)\b/i.test(statusLine)) {
+            const hms = statusLine.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+            if (hms) {
+              initialSecondsLeft = parseInt(hms[1], 10) * 3600 + parseInt(hms[2], 10) * 60 + parseInt(hms[3], 10);
+              protectionStr = '🔒 ' + hms[0];
+            } else {
+              const dur = parseDurationToSeconds(statusLine);
+              if (dur) {
+                initialSecondsLeft = dur.seconds;
+                isApproxTimer = !dur.hasSeconds;
+                protectionStr = '🔒 ' + (isApproxTimer ? '~' : '') + formatTime(initialSecondsLeft);
+              } else {
+                initialSecondsLeft = 600;
+                isProtectedUnknownTimer = true;
+                protectionStr = '🔒 Protected';
+              }
+            }
+          }
+
+          let disappearsAt = '';
+          let disappearsTimestamp = null;
+          let isAtServerReset = false;
+
+          if (despawnInfo) {
+            const d = new Date(Date.now() + despawnInfo.seconds * 1000);
+            disappearsTimestamp = d.getTime();
+            disappearsAt = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+            isAtServerReset = (utcMin >= 119 && utcMin <= 120);
+          }
+
+          const uniqueKey = `${x}_${y}_${levelNum}_${summoner}`;
+          results.push({
+            id: uniqueKey,
+            x,
+            y,
+            levelStr,
+            levelNum,
+            summoner,
+            owner: summoner,
+            alliance,
+            protectionStr,
+            initialSecondsLeft,
+            isProtectedUnknownTimer,
+            isApproxTimer,
+            disappearsAt,
+            disappearsTimestamp,
+            isAtServerReset,
+            server: defaultServer,
             distance: 0,
             justUnlocked: false
           });
