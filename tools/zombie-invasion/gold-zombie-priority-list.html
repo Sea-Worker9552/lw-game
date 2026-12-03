@@ -3887,26 +3887,38 @@
       }
     }
 
-    // Initialize Min and Max Level Select Dropdowns (Any, 5..100)
-    function initMinMaxLevelSelects() {
+    // Dynamically populate Min and Max Level Select Dropdowns (only present levels when data is loaded)
+    function syncMinMaxLevelSelects(presentLevels = []) {
       if (!selectMinLevel || !selectMaxLevel) return;
 
-      // Min Level: Any (Lv 5), then ascending 5..150
-      let minHtml = '<option value="ALL">Any (Lv 5)</option>';
-      const ascLevels = [...ALL_GAME_LEVELS].reverse();
+      let ascLevels;
+      if (presentLevels.length === 0) {
+        ascLevels = [...ALL_GAME_LEVELS].reverse();
+      } else {
+        const set = new Set(presentLevels);
+        if (minLevelSetting !== 'ALL') set.add(minLevelSetting);
+        if (maxLevelSetting !== 'ALL') set.add(maxLevelSetting);
+        ascLevels = Array.from(set).sort((a, b) => a - b);
+      }
+      const descLevels = [...ascLevels].reverse();
+      const minBound = ascLevels[0] || 5;
+      const maxBound = descLevels[0] || 150;
+
+      let minHtml = `<option value="ALL">Any (Lv ${minBound})</option>`;
       ascLevels.forEach(lvl => {
         minHtml += `<option value="${lvl}">Lv ${lvl}</option>`;
       });
       selectMinLevel.innerHTML = minHtml;
+      selectMinLevel.value = String(minLevelSetting);
 
-      // Max Level: Any (Lv 150), then descending 150..5
-      let maxHtml = '<option value="ALL">Any (Lv 150)</option>';
-      ALL_GAME_LEVELS.forEach(lvl => {
+      let maxHtml = `<option value="ALL">Any (Lv ${maxBound})</option>`;
+      descLevels.forEach(lvl => {
         maxHtml += `<option value="${lvl}">Lv ${lvl}</option>`;
       });
       selectMaxLevel.innerHTML = maxHtml;
+      selectMaxLevel.value = String(maxLevelSetting);
     }
-    initMinMaxLevelSelects();
+    syncMinMaxLevelSelects([]);
 
     // Helper: Determine if a level is currently active/selected
     function isLevelActive(lvl) {
@@ -4100,7 +4112,7 @@
         minLevelSetting = 'ALL';
         if (selectMinLevel) selectMinLevel.value = 'ALL';
       }
-      if (maxLevelSetting === 100) {
+      if (maxLevelSetting === 150) {
         maxLevelSetting = 'ALL';
         if (selectMaxLevel) selectMaxLevel.value = 'ALL';
       }
@@ -4112,19 +4124,28 @@
       }
     }
 
-    // Dynamic Level Dropdown Menu (lists all 20 game levels 100..5)
+    // Dynamic Level Dropdown Menu (only shows levels actually present in the current list)
     function updateLevelDropdownOptions() {
       const levelCounts = {};
       parsedBosses.forEach(b => {
-        levelCounts[b.levelNum] = (levelCounts[b.levelNum] || 0) + 1;
+        if (b.levelNum > 0) {
+          levelCounts[b.levelNum] = (levelCounts[b.levelNum] || 0) + 1;
+        }
       });
 
-      const levelSet = new Set(ALL_GAME_LEVELS);
-      parsedBosses.forEach(b => { if (b.levelNum > 0) levelSet.add(b.levelNum); });
-      const levels = Array.from(levelSet).sort((a, b) => b - a);
+      const levels = Object.keys(levelCounts)
+        .map(Number)
+        .filter(l => l > 0 && levelCounts[l] > 0)
+        .sort((a, b) => b - a);
 
+      syncMinMaxLevelSelects(levels);
       updateLevelModeUI();
       updateLevelSummaryText(levels.length);
+
+      if (levels.length === 0) {
+        levelDropdownList.innerHTML = '<div style="padding: 10px 8px; font-size: 0.78rem; color: var(--text-muted); text-align: center;">No bosses loaded yet</div>';
+        return;
+      }
 
       const prevScroll = levelDropdownList ? levelDropdownList.scrollTop : 0;
 
@@ -4132,14 +4153,13 @@
       levels.forEach((lvl, idx) => {
         const count = levelCounts[lvl] || 0;
         const isChecked = isLevelActive(lvl);
-        const countClass = count === 0 ? 'dropdown-item-count count-zero' : 'dropdown-item-count';
         html += `
           <label class="dropdown-item" data-index="${idx}">
             <input type="checkbox" data-level="${lvl}" data-index="${idx}" ${isChecked ? 'checked' : ''}>
             <span class="dropdown-item-content">
               <span class="level-badge ${getLevelClass(lvl)}">Lv ${lvl}</span>
             </span>
-            <span class="${countClass}">(${count})</span>
+            <span class="dropdown-item-count">(${count})</span>
           </label>
         `;
       });
@@ -4976,7 +4996,10 @@
     btnLevelModeExclude.addEventListener('click', () => {
       if (levelFilterMode === 'EXCLUDE') return;
       const newExclusions = new Set();
-      ALL_GAME_LEVELS.forEach(lvl => {
+      const targetLevels = parsedBosses.length > 0
+        ? Array.from(new Set(parsedBosses.map(b => b.levelNum).filter(l => l > 0)))
+        : ALL_GAME_LEVELS;
+      targetLevels.forEach(lvl => {
         if (!isLevelActive(lvl)) newExclusions.add(lvl);
       });
       minLevelSetting = 'ALL';
@@ -4994,7 +5017,10 @@
     btnLevelModeInclude.addEventListener('click', () => {
       if (levelFilterMode === 'INCLUDE') return;
       const newInclusions = new Set();
-      ALL_GAME_LEVELS.forEach(lvl => {
+      const targetLevels = parsedBosses.length > 0
+        ? Array.from(new Set(parsedBosses.map(b => b.levelNum).filter(l => l > 0)))
+        : ALL_GAME_LEVELS;
+      targetLevels.forEach(lvl => {
         if (isLevelActive(lvl)) newInclusions.add(lvl);
       });
       minLevelSetting = 'ALL';
