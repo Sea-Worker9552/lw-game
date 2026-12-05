@@ -640,16 +640,32 @@
 
           <div class="system-status">
             <span class="status-dot"></span>
-            <span>17 Offline Tools Active</span>
+            <span>19 Offline Tools Active</span>
           </div>
         </div>
       </div>
       <h1>LAST WAR: SURVIVAL TOOLS & CALCULATORS</h1>
-      <p class="subtitle">Your central portal for Last War: Survival tools & calculators — featuring Bounty Hunter Mini-Game, Crystal Economy & Event Rotation Planner, Marshal's Guard & Zombie Siege Calendar, Drone VS Pacing & Upgrade Dashboard, Duel League Scenario & Path Analyzer, Radar Tasks Banking & VS Optimizer, Squad Targeting & 5v5 Combat Simulator, Secretary Buff & Arms Race Optimizer, Special Forces T10 Research, Season 1 Start Date Projection, Alliance Help & Survivor Optimizer, VS Friday Troop Training, Gold Zombie Spawner, and Taylor Hero Yield Simulator.</p>
+      <p class="subtitle">Your central portal for Last War: Survival tools & calculators — featuring Black Market Store Planner (Season 1), Bullseye Loot (Ammo Bonanza) Mini-Game, Bounty Hunter Mini-Game, Crystal Economy & Event Rotation Planner, Marshal's Guard & Zombie Siege Calendar, Drone VS Pacing & Upgrade Dashboard, Duel League Scenario & Path Analyzer, Radar Tasks Banking & VS Optimizer, Squad Targeting & 5v5 Combat Simulator, Secretary Buff & Arms Race Optimizer, Special Forces T10 Research, Season 1 Start Date Projection, Alliance Help & Survivor Optimizer, VS Friday Troop Training, Gold Zombie Spawner, and Taylor Hero Yield Simulator.</p>
     </header>
 
     <!-- Metrics Summary -->
     <div class="metrics-row">
+      <div class="metric-card" onclick="scrollToTool('card-blackmarket')" title="Jump to Black Market Store Planner (Season 1)">
+        <div class="metric-icon">🏪</div>
+        <div class="metric-info">
+          <div class="val">Black Market</div>
+          <div class="lbl">Season 1 Store Odds</div>
+        </div>
+      </div>
+
+      <div class="metric-card" onclick="scrollToTool('card-bullseye')" title="Jump to Bullseye Loot (Ammo Bonanza) Mini-Game">
+        <div class="metric-icon">🧨</div>
+        <div class="metric-info">
+          <div class="val">Bullseye Loot</div>
+          <div class="lbl">Ammo Bonanza Sim</div>
+        </div>
+      </div>
+
       <div class="metric-card" onclick="scrollToTool('card-bounty')" title="Jump to Bounty Hunter Mini-Game">
         <div class="metric-icon">🤠</div>
         <div class="metric-info">
@@ -788,6 +804,58 @@
 
     <!-- Tools Grid -->
     <div class="tools-grid" id="toolsGrid">
+
+      <!-- Black Market Store Planner (Season 1) -->
+      <div class="tool-card card-purple" id="card-blackmarket" data-category="events mechanics" data-title="black market store planner season 1 odds cash refreshes blueprints exclusive weapons decos menace guide">
+        <div>
+          <div class="tool-header">
+            <div class="tool-icon-wrapper">🏪</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="tool-category-badge badge-events">Events & Strategy</span>
+              <span class="tool-category-badge badge-mechanics">Season 1 Odds</span>
+            </div>
+          </div>
+          <h2>Black Market Store Planner (Season 1)</h2>
+          <p class="description">Configure your Black Market Cash, remaining refreshes, and 4-tier item priorities to generate an odds-based Season 1 buying plan. Includes F2P/spender presets and full Menace graphic reference.</p>
+          <div class="features-list">
+            <span class="feature-tag">Season 1 Drop Odds</span>
+            <span class="feature-tag">4-Tier Priority Planner</span>
+            <span class="feature-tag">Cash & Refresh Budgeting</span>
+            <span class="feature-tag">EW + Blueprints Presets</span>
+            <span class="feature-tag">Menace Guide Reference</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="status-text">✅ Live Odds Planner</span>
+          <a href="tools/black-market-planner/index.html" class="btn-launch purple">Launch Planner ➔</a>
+        </div>
+      </div>
+
+      <!-- Bullseye Loot (Ammo Bonanza) Mini-Game -->
+      <div class="tool-card" id="card-bullseye" data-category="events mechanics" data-title="bullseye loot ammo bonanza mini game simulator targets levels 20 upgrade ore blueprints odds logic">
+        <div>
+          <div class="tool-header">
+            <div class="tool-icon-wrapper">🧨</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="tool-category-badge badge-events">Events & Strategy</span>
+              <span class="tool-category-badge badge-mechanics">Game Mechanics</span>
+            </div>
+          </div>
+          <h2>Bullseye Loot (Ammo Bonanza) Mini-Game</h2>
+          <p class="description">Interactive playable simulation of the Bullseye Loot & Ammo Bonanza shooting range event. Test ammo spend, climb 20 milestone levels, track drop odds, and preview collected rewards.</p>
+          <div class="features-list">
+            <span class="feature-tag">Playable Shooting Range</span>
+            <span class="feature-tag">20-Level Milestone Ladder</span>
+            <span class="feature-tag">Exact Drop Odds Logic</span>
+            <span class="feature-tag">Ammo Pack & Stash Sim</span>
+            <span class="feature-tag">Rewards Crate Tracker</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="status-text">✅ Playable Mini-Game Sim</span>
+          <a href="tools/ammo-bonanza-mini-game/index.html" class="btn-launch orange">Play Mini-Game ➔</a>
+        </div>
+      </div>
 
       <!-- Bounty Hunter Mini-Game -->
       <div class="tool-card" id="card-bounty" data-category="events mechanics" data-title="bounty hunter mini game simulator bullets zones elites normals wandering merchant redeem voucher jammer drop rates milestone ladder">
