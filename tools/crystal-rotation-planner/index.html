@@ -636,6 +636,153 @@
       color: var(--muted);
     }
 
+    #custom-event-dialog {
+      max-inline-size: min(96vw, 660px);
+    }
+
+    .custom-edit-btn {
+      justify-self: start;
+    }
+
+    .custom-footer {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .controls-grid fieldset:not(.extra-gb-fieldset) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .custom-rows {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .custom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .custom-row-info {
+      display: grid;
+      gap: 0.1rem;
+      min-inline-size: 0;
+    }
+
+    .custom-row-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .custom-row-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .stepper button {
+      inline-size: 1.85rem;
+      block-size: 1.85rem;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .stepper input[type="number"] {
+      inline-size: 4.5rem;
+      text-align: center;
+      padding: 0.3rem 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .custom-goal-row {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .custom-goal-row:empty {
+      display: none;
+    }
+
+    .custom-preview {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      border-radius: 0.55rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.55rem 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .custom-preview-item {
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .custom-preview-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .custom-preview-val {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .custom-preview-note {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.45rem;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dialog-actions-right {
+      display: flex;
+      gap: 0.5rem;
+    }
+
     .label-row {
       display: flex;
       align-items: center;
@@ -671,6 +818,20 @@
     #info-boss { position-anchor: --info-boss; }
     button[interestfor="info-factory"] { anchor-name: --info-factory; }
     #info-factory { position-anchor: --info-factory; }
+    button[interestfor="info-blitz-bullets"] { anchor-name: --info-blitz-bullets; }
+    #info-blitz-bullets { position-anchor: --info-blitz-bullets; }
+    button[interestfor="info-blitz-sb"] { anchor-name: --info-blitz-sb; }
+    #info-blitz-sb { position-anchor: --info-blitz-sb; }
+
+    .blitz-subrow {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
 
     .info-popover[popover] {
       position: fixed;
@@ -711,7 +872,7 @@
     <header>
       <div>
         <h1>Crystal Economy &amp; Event Rotation Optimizer</h1>
-        <p class="subtitle">4-week loop: Bounty Hunter &rarr; Glittering Market &rarr; Ammo Bonanza &rarr; Total Mobilization</p>
+        <p class="subtitle">4-week loop: Bounty Hunter &rarr; Glittering Market &rarr; Bullseye Loot &rarr; Total Mobilization</p>
       </div>
       <div class="header-actions">
         <button type="button" id="theme-toggle" aria-label="Toggle color theme">Theme: Auto</button>
@@ -773,6 +934,30 @@
           <input type="text" inputmode="numeric" id="starting-crystal" value="0">
         </div>
       </div>
+      <div class="blitz-subrow" aria-label="Bounty Blitz Free Event Rewards">
+        <div class="field">
+          <div class="label-row">
+            <label for="inc-blitz-bullets">Bounty Blitz Bullets / Event</label>
+            <button type="button" class="info-btn" interestfor="info-blitz-bullets" commandfor="info-blitz-bullets" command="toggle-popover" aria-label="Bounty Blitz Bullets details">i</button>
+          </div>
+          <input type="text" inputmode="numeric" id="inc-blitz-bullets" value="480">
+          <div id="info-blitz-bullets" class="info-popover" popover="hint">
+            <div class="tip-title">80 / day &times; 6 days = 480 free BH bullets</div>
+            <div class="tip-body">Free daily Bounty Blitz tasks: Secret Task (10), Doom Elite (10), Radar Task (10), Trade Truck (20), 5 Alliance Donations (10), Train 100 Units (20).</div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="inc-blitz-sb">Bounty Blitz Silver Bricks / Event</label>
+            <button type="button" class="info-btn" interestfor="info-blitz-sb" commandfor="info-blitz-sb" command="toggle-popover" aria-label="Bounty Blitz Silver Bricks details">i</button>
+          </div>
+          <input type="text" inputmode="numeric" id="inc-blitz-sb" value="30,000">
+          <div id="info-blitz-sb" class="info-popover" popover="hint">
+            <div class="tip-title">5,000 / day &times; 6 days = 30,000 free Silver Bricks</div>
+            <div class="tip-body">6 free 5k Silver Brick packs per 4-week rotation (800 &times; 4 + 900 &times; 2 daily). Applied to BH/GM/AB Silver Brick packs first before spending Crystals or using your 50/mo Crystal Shop SB cap.</div>
+          </div>
+        </div>
+      </div>
       <div class="income-summary" id="rotation-income-hint" style="margin-top: 0.75rem;">68,232 / wk &rarr; 272,928 / 4-wk rotation</div>
     </section>
 
@@ -789,10 +974,10 @@
             <label for="bh-target">Target Milestone</label>
             <select id="bh-target">
               <option value="" selected>-- Choose an option --</option>
-              <option value="5000">5,000 Milestone</option>
-              <option value="3000">3,000 Milestone</option>
-              <option value="1800">1,800 Milestone</option>
-              <option value="1000">1,000 Milestone</option>
+              <option value="3000">3,000 Milestone (Tier 5 Max)</option>
+              <option value="2000">2,000 Milestone (Tier 4)</option>
+              <option value="1400">1,400 Milestone (Tier 3)</option>
+              <option value="1000">1,000 Milestone (Tier 2)</option>
             </select>
           </div>
           <div class="field">
@@ -801,6 +986,10 @@
               <option value="">-- Choose an option --</option>
             </select>
             <span class="hint" id="bh-summary-hint">Choose a milestone &amp; cycle length</span>
+          </div>
+          <div class="custom-footer">
+            <button type="button" class="chip-btn custom-edit-btn" id="edit-custom-bh">Custom Packs&hellip;</button>
+            <button type="button" class="chip-btn" id="clear-custom-bh" hidden>Use Preset</button>
           </div>
         </fieldset>
 
@@ -819,10 +1008,14 @@
             </select>
             <span class="hint" id="gm-summary-hint">Milestones: 100 / 400 / 1,000 / 4,000 / 6,000</span>
           </div>
+          <div class="custom-footer">
+            <button type="button" class="chip-btn custom-edit-btn" id="edit-custom-gm">Custom Packs&hellip;</button>
+            <button type="button" class="chip-btn" id="clear-custom-gm" hidden>Use Preset</button>
+          </div>
         </fieldset>
 
         <fieldset>
-          <legend>Week 3: Ammo Bonanza</legend>
+          <legend>Week 3: Bullseye Loot</legend>
           <div class="field">
             <label for="ab-mode">Pack Strategy</label>
             <select id="ab-mode">
@@ -833,6 +1026,10 @@
               <option value="free">110 bullets (Free only = 0k &rarr; Round 1 on 6 of 7 events)</option>
             </select>
             <span class="hint" id="ab-summary-hint">Avg milestone bullets: 127 / 262 / 398 / 533 / 668</span>
+          </div>
+          <div class="custom-footer">
+            <button type="button" class="chip-btn custom-edit-btn" id="edit-custom-ab">Custom Packs&hellip;</button>
+            <button type="button" class="chip-btn" id="clear-custom-ab" hidden>Use Preset</button>
           </div>
         </fieldset>
 
@@ -845,6 +1042,7 @@
               <option value="600">600 Coupons</option>
               <option value="400">400 Coupons</option>
               <option value="200">200 Coupons</option>
+              <option value="70">70 Coupons (Tier 2)</option>
               <option value="0">Skip</option>
             </select>
           </div>
@@ -854,6 +1052,10 @@
               <option value="">-- Choose an option --</option>
             </select>
             <span class="hint" id="tm-cap-hint">Choose a milestone &amp; pace</span>
+          </div>
+          <div class="custom-footer">
+            <button type="button" class="chip-btn custom-edit-btn" id="edit-custom-tm">Custom Packs&hellip;</button>
+            <button type="button" class="chip-btn" id="clear-custom-tm" hidden>Use Preset</button>
           </div>
         </fieldset>
 
@@ -870,8 +1072,8 @@
             <button type="button" class="chip-btn" data-gb="5000">5,000 ($50)</button>
             <button type="button" class="chip-btn" data-gb="15000">15,000 ($150)</button>
             <button type="button" class="chip-btn" data-gb="35000">35,000 ($350)</button>
-            <button type="button" class="chip-btn" data-gb="84000">84,000 (Max Floor)</button>
-            <button type="button" class="chip-btn" data-gb="103500">103,500 (Default Max)</button>
+            <button type="button" class="chip-btn" data-gb="57000">57,000 (Max Floor)</button>
+            <button type="button" class="chip-btn" data-gb="75500">75,500 (Default Max)</button>
           </div>
           <span class="hint" id="extra-gb-hint">= +0 crystal equivalent &bull; Min needed for current build: 0</span>
         </fieldset>
@@ -938,7 +1140,7 @@
             <th scope="col">Option</th>
             <th scope="col">Bounty Hunter</th>
             <th scope="col">Glittering Market</th>
-            <th scope="col">Ammo Bonanza</th>
+            <th scope="col">Bullseye Loot</th>
             <th scope="col">Total Mobilization</th>
             <th scope="col" class="num">Crystal Spend / Cycle</th>
             <th scope="col" class="num">Crystal Buffer</th>
@@ -948,15 +1150,35 @@
         <tbody id="options-dialog-body"></tbody>
       </table>
     </div>
-    <p class="dialog-note"><strong>Ammo Bonanza — 160 bullets (5 packs):</strong> 110 free (22/day &times; 5) + 50 bought (5 &times; 10 for 25k). Guarantees Round 1 Level 20 and banks +33/event on average toward Round 2 Level 20.</p>
+    <p class="dialog-note"><strong>Bullseye Loot — 160 bullets (5 packs):</strong> 110 free from Ammo Bonanza tasks (22/day &times; 5) + 50 bought (5 &times; 10 for 25k). Guarantees Round 1 Level 20 and banks +33/event on average toward Round 2 Level 20.</p>
     <p class="dialog-note"><strong>Bounty Hunter — Jammer Qty Safe vs. Deficit:</strong> Tracks whether your banked Signal Jammers (+23/event) are enough to shoot <em>only</em> Elite Zombies for the whole spend. A <strong>Jammer Qty Deficit</strong> (or <strong>Tight</strong>) does <strong>not</strong> block the milestone — you can still hit the milestone on time with the same bullet count, you just shoot Normal Zombies after running out of jammers for slightly reduced per-bullet drop rewards (milestone reward chests are unchanged).</p>
+  </dialog>
+
+  <dialog id="custom-event-dialog" closedby="any" aria-labelledby="custom-dialog-title">
+    <div class="dialog-head">
+      <h2 id="custom-dialog-title">Custom Pack Plan</h2>
+      <form method="dialog">
+        <button type="submit">Close</button>
+      </form>
+    </div>
+    <p class="hint" id="custom-dialog-subtitle" style="margin: 0;"></p>
+    <div id="custom-dialog-rows" class="custom-rows"></div>
+    <div id="custom-dialog-goal" class="custom-goal-row"></div>
+    <div id="custom-dialog-preview" class="custom-preview"></div>
+    <div class="dialog-actions">
+      <button type="button" id="custom-dialog-clear">Reset to 0</button>
+      <div class="dialog-actions-right">
+        <button type="button" id="custom-dialog-cancel">Cancel</button>
+        <button type="button" class="primary" id="custom-dialog-apply">Apply Custom Plan</button>
+      </div>
+    </div>
   </dialog>
 
   <script>
     const EVENTS = [
       'Bounty Hunter',
       'Glittering Market',
-      'Ammo Bonanza',
+      'Bullseye Loot',
       'Total Mobilization'
     ];
 
@@ -965,6 +1187,8 @@
       incAtk: document.getElementById('inc-atk'),
       incBoss: document.getElementById('inc-boss'),
       incFactory: document.getElementById('inc-factory'),
+      incBlitzBullets: document.getElementById('inc-blitz-bullets'),
+      incBlitzSb: document.getElementById('inc-blitz-sb'),
       startingCrystal: document.getElementById('starting-crystal'),
       extraGb: document.getElementById('extra-gb'),
       extraGbHint: document.getElementById('extra-gb-hint'),
@@ -972,13 +1196,21 @@
       bhTarget: document.getElementById('bh-target'),
       bhCycle: document.getElementById('bh-cycle'),
       bhSummaryHint: document.getElementById('bh-summary-hint'),
+      editCustomBh: document.getElementById('edit-custom-bh'),
+      clearCustomBh: document.getElementById('clear-custom-bh'),
       gmMode: document.getElementById('gm-mode'),
       gmSummaryHint: document.getElementById('gm-summary-hint'),
+      editCustomGm: document.getElementById('edit-custom-gm'),
+      clearCustomGm: document.getElementById('clear-custom-gm'),
       abMode: document.getElementById('ab-mode'),
       abSummaryHint: document.getElementById('ab-summary-hint'),
+      editCustomAb: document.getElementById('edit-custom-ab'),
+      clearCustomAb: document.getElementById('clear-custom-ab'),
       tmTarget: document.getElementById('tm-target'),
       tmPace: document.getElementById('tm-pace'),
       tmCapHint: document.getElementById('tm-cap-hint'),
+      editCustomTm: document.getElementById('edit-custom-tm'),
+      clearCustomTm: document.getElementById('clear-custom-tm'),
       rotIncomeHint: document.getElementById('rotation-income-hint'),
       gaugesGrid: document.getElementById('gauges-grid'),
       cheatGrid: document.getElementById('cheat-grid'),
@@ -1002,37 +1234,31 @@
       return Math.min(maxVal, Math.max(0, val));
     }
 
-    const BH_SAVE_300_DROPS = { v: 364, lux: 0.08, dlx: 6.6, ssr: 53, spd1h: 11.8, spd5m: 0.0, medals: 2235, dataK: 224 };
+    const BH_SAVE_300_DROPS = { v: 366, lux: 0.08, dlx: 6.6, ssr: 53, spd1h: 11.8, spd5m: 0.0, medals: 4453, dataK: 445 };
 
     const BH_JAMMER_RISK = {
-      '1000-1': { tier: 'warn', used: 25.0, earned: 24, pct: 54.0, v: 1178, lux: 0.24, dlx: 19.5, ssr: 158, spd1h: 36.2, spd5m: 8.3, medals: 7195, dataK: 719 },
-      '1000-2': { tier: 'ok', used: 32.2, earned: 48, pct: 0.03, v: 1191, lux: 0.26, dlx: 20.8, ssr: 166, spd1h: 38.3, spd5m: 0.0, medals: 7200, dataK: 720 },
-      '1000-3': { tier: 'ok', used: 39.5, earned: 72, pct: 0.0, v: 1191, lux: 0.26, dlx: 20.8, ssr: 166, spd1h: 38.3, spd5m: 0.0, medals: 7200, dataK: 720 },
-      '1800-1': { tier: 'bad', used: 45.2, earned: 24, pct: 100.0, v: 1995, lux: 0.33, dlx: 26.1, ssr: 221, spd1h: 48.6, spd5m: 79.8, medals: 12149, dataK: 1215 },
-      '1800-2': { tier: 'warn', used: 52.4, earned: 48, pct: 74.3, v: 2102, lux: 0.43, dlx: 34.1, ssr: 277, spd1h: 63.7, spd5m: 19.7, medals: 12137, dataK: 1214 },
-      '1800-3': { tier: 'ok', used: 59.7, earned: 72, pct: 2.3, v: 2135, lux: 0.46, dlx: 36.9, ssr: 296, spd1h: 68.5, spd5m: 0.2, medals: 12138, dataK: 1214 },
-      '1800-4': { tier: 'ok', used: 67.0, earned: 96, pct: 0.0, v: 2135, lux: 0.46, dlx: 36.9, ssr: 297, spd1h: 68.5, spd5m: 0.0, medals: 12150, dataK: 1215 },
-      '1800-5': { tier: 'ok', used: 74.3, earned: 120, pct: 0.0, v: 2135, lux: 0.46, dlx: 36.9, ssr: 297, spd1h: 68.5, spd5m: 0.0, medals: 12150, dataK: 1215 },
-      '3000-1': { tier: 'bad', used: 75.4, earned: 24, pct: 100.0, v: 3219, lux: 0.44, dlx: 35.2, ssr: 311, spd1h: 65.7, spd5m: 193.1, medals: 16313, dataK: 1631 },
-      '3000-2': { tier: 'bad', used: 82.7, earned: 48, pct: 100.0, v: 3326, lux: 0.54, dlx: 43.5, ssr: 369, spd1h: 81.5, spd5m: 130.9, medals: 16304, dataK: 1630 },
-      '3000-3': { tier: 'bad', used: 90.0, earned: 72, pct: 98.8, v: 3433, lux: 0.65, dlx: 51.9, ssr: 427, spd1h: 97.0, spd5m: 68.0, medals: 16307, dataK: 1631 },
-      '3000-4': { tier: 'warn', used: 97.3, earned: 96, pct: 53.7, v: 3524, lux: 0.74, dlx: 59.1, ssr: 477, spd1h: 110.5, spd5m: 15.0, medals: 16312, dataK: 1631 },
-      '3000-5': { tier: 'ok', used: 104.6, earned: 120, pct: 3.0, v: 3551, lux: 0.76, dlx: 61.1, ssr: 492, spd1h: 114.0, spd5m: 0.4, medals: 16300, dataK: 1630 },
-      '3000-6': { tier: 'ok', used: 111.9, earned: 144, pct: 0.01, v: 3552, lux: 0.76, dlx: 61.2, ssr: 492, spd1h: 114.1, spd5m: 0.0, medals: 16300, dataK: 1630 },
-      '3000-7': { tier: 'ok', used: 119.2, earned: 168, pct: 0.0, v: 3552, lux: 0.76, dlx: 61.2, ssr: 492, spd1h: 114.1, spd5m: 0.0, medals: 16300, dataK: 1630 },
-      '3000-8': { tier: 'ok', used: 126.4, earned: 192, pct: 0.0, v: 3552, lux: 0.76, dlx: 61.2, ssr: 492, spd1h: 114.1, spd5m: 0.0, medals: 16300, dataK: 1630 },
-      '3000-9': { tier: 'ok', used: 133.7, earned: 216, pct: 0.0, v: 3552, lux: 0.76, dlx: 61.2, ssr: 492, spd1h: 114.1, spd5m: 0.0, medals: 16300, dataK: 1630 },
-      '5000-1': { tier: 'bad', used: 125.9, earned: 24, pct: 100.0, v: 5248, lux: 0.63, dlx: 50.2, ssr: 461, spd1h: 94.1, spd5m: 382.4, medals: 17878, dataK: 1788 },
-      '5000-2': { tier: 'bad', used: 133.2, earned: 48, pct: 100.0, v: 5366, lux: 0.73, dlx: 58.7, ssr: 518, spd1h: 109.8, spd5m: 319.4, medals: 17880, dataK: 1788 },
-      '5000-3': { tier: 'bad', used: 140.5, earned: 72, pct: 100.0, v: 5469, lux: 0.82, dlx: 67.0, ssr: 577, spd1h: 125.4, spd5m: 257.1, medals: 17883, dataK: 1788 },
-      '5000-4': { tier: 'bad', used: 147.8, earned: 96, pct: 100.0, v: 5575, lux: 0.96, dlx: 75.4, ssr: 635, spd1h: 141.2, spd5m: 194.2, medals: 17885, dataK: 1789 },
-      '5000-5': { tier: 'bad', used: 155.1, earned: 120, pct: 100.0, v: 5682, lux: 1.06, dlx: 83.6, ssr: 694, spd1h: 156.9, spd5m: 132.4, medals: 17887, dataK: 1789 },
-      '5000-6': { tier: 'bad', used: 162.4, earned: 144, pct: 95.6, v: 5790, lux: 1.15, dlx: 91.9, ssr: 751, spd1h: 172.4, spd5m: 69.8, medals: 17883, dataK: 1788 },
-      '5000-7': { tier: 'warn', used: 169.6, earned: 168, pct: 54.1, v: 5882, lux: 1.22, dlx: 98.8, ssr: 799, spd1h: 185.1, spd5m: 19.7, medals: 17885, dataK: 1788 },
-      '5000-8': { tier: 'ok', used: 176.9, earned: 192, pct: 7.8, v: 5916, lux: 1.26, dlx: 101.3, ssr: 815, spd1h: 189.4, spd5m: 1.7, medals: 17885, dataK: 1788 },
-      '5000-9': { tier: 'ok', used: 184.2, earned: 216, pct: 0.21, v: 5919, lux: 1.27, dlx: 101.5, ssr: 817, spd1h: 189.8, spd5m: 0.0, medals: 17890, dataK: 1789 },
-      '5000-10': { tier: 'ok', used: 191.5, earned: 240, pct: 0.0, v: 5919, lux: 1.27, dlx: 101.5, ssr: 817, spd1h: 189.8, spd5m: 0.0, medals: 17890, dataK: 1789 },
-      '5000-11': { tier: 'ok', used: 198.8, earned: 264, pct: 0.0, v: 5919, lux: 1.27, dlx: 101.5, ssr: 817, spd1h: 189.8, spd5m: 0.0, medals: 17890, dataK: 1789 }
+      '1000-1': { tier: 'warn', used: 25.0, earned: 24, pct: 53.5, v: 1181, lux: 0.25, dlx: 19.5, ssr: 158, spd1h: 36.2, spd5m: 8.2, medals: 12550, dataK: 1255 },
+      '1000-2': { tier: 'ok', used: 32.2, earned: 48, pct: 0.01, v: 1195, lux: 0.26, dlx: 20.8, ssr: 166, spd1h: 38.3, spd5m: 0.0, medals: 12590, dataK: 1259 },
+      '1000-3': { tier: 'ok', used: 39.5, earned: 72, pct: 0.0, v: 1194, lux: 0.26, dlx: 20.8, ssr: 167, spd1h: 38.3, spd5m: 0.0, medals: 12564, dataK: 1256 },
+      '1400-1': { tier: 'bad', used: 35.1, earned: 24, pct: 98.6, v: 1595, lux: 0.29, dlx: 23.0, ssr: 191, spd1h: 42.9, spd5m: 42.2, medals: 15145, dataK: 1514 },
+      '1400-2': { tier: 'ok', used: 42.3, earned: 48, pct: 12.5, v: 1663, lux: 0.36, dlx: 28.6, ssr: 230, spd1h: 53.0, spd5m: 1.6, medals: 15157, dataK: 1516 },
+      '1400-3': { tier: 'ok', used: 49.6, earned: 72, pct: 0.0, v: 1666, lux: 0.36, dlx: 28.9, ssr: 232, spd1h: 53.4, spd5m: 0.0, medals: 15156, dataK: 1516 },
+      '1400-4': { tier: 'ok', used: 56.9, earned: 96, pct: 0.0, v: 1667, lux: 0.36, dlx: 28.9, ssr: 231, spd1h: 53.5, spd5m: 0.0, medals: 15148, dataK: 1515 },
+      '2000-1': { tier: 'bad', used: 50.2, earned: 24, pct: 100.0, v: 2205, lux: 0.34, dlx: 27.6, ssr: 236, spd1h: 51.5, spd5m: 98.6, medals: 17023, dataK: 1702 },
+      '2000-2': { tier: 'bad', used: 57.5, earned: 48, pct: 92.7, v: 2315, lux: 0.45, dlx: 35.9, ssr: 294, spd1h: 67.1, spd5m: 36.5, medals: 17028, dataK: 1703 },
+      '2000-3': { tier: 'ok', used: 64.7, earned: 72, pct: 12.0, v: 2374, lux: 0.51, dlx: 40.7, ssr: 328, spd1h: 75.8, spd5m: 1.7, medals: 17033, dataK: 1703 },
+      '2000-4': { tier: 'ok', used: 72.0, earned: 96, pct: 0.04, v: 2378, lux: 0.51, dlx: 41.0, ssr: 329, spd1h: 76.0, spd5m: 0.0, medals: 17013, dataK: 1701 },
+      '2000-5': { tier: 'ok', used: 79.3, earned: 120, pct: 0.0, v: 2378, lux: 0.52, dlx: 41.0, ssr: 329, spd1h: 76.0, spd5m: 0.0, medals: 17028, dataK: 1703 },
+      '2000-6': { tier: 'ok', used: 86.5, earned: 144, pct: 0.0, v: 2376, lux: 0.51, dlx: 40.9, ssr: 329, spd1h: 76.1, spd5m: 0.0, medals: 17046, dataK: 1705 },
+      '3000-1': { tier: 'bad', used: 75.4, earned: 24, pct: 100.0, v: 3219, lux: 0.43, dlx: 35.2, ssr: 311, spd1h: 65.9, spd5m: 193.2, medals: 17865, dataK: 1787 },
+      '3000-2': { tier: 'bad', used: 82.7, earned: 48, pct: 100.0, v: 3328, lux: 0.55, dlx: 43.5, ssr: 369, spd1h: 81.4, spd5m: 130.4, medals: 17865, dataK: 1787 },
+      '3000-3': { tier: 'bad', used: 90.0, earned: 72, pct: 99.0, v: 3442, lux: 0.65, dlx: 51.9, ssr: 427, spd1h: 97.0, spd5m: 68.1, medals: 17860, dataK: 1786 },
+      '3000-4': { tier: 'warn', used: 97.2, earned: 96, pct: 53.4, v: 3529, lux: 0.73, dlx: 59.1, ssr: 477, spd1h: 110.4, spd5m: 15.1, medals: 17865, dataK: 1786 },
+      '3000-5': { tier: 'ok', used: 104.5, earned: 120, pct: 3.1, v: 3558, lux: 0.76, dlx: 61.2, ssr: 491, spd1h: 113.9, spd5m: 0.5, medals: 17863, dataK: 1786 },
+      '3000-6': { tier: 'ok', used: 111.8, earned: 144, pct: 0.04, v: 3560, lux: 0.77, dlx: 61.1, ssr: 491, spd1h: 113.9, spd5m: 0.0, medals: 17863, dataK: 1786 },
+      '3000-7': { tier: 'ok', used: 119.0, earned: 168, pct: 0.0, v: 3558, lux: 0.77, dlx: 61.2, ssr: 491, spd1h: 114.0, spd5m: 0.0, medals: 17858, dataK: 1786 },
+      '3000-8': { tier: 'ok', used: 126.3, earned: 192, pct: 0.0, v: 3557, lux: 0.77, dlx: 61.2, ssr: 492, spd1h: 114.2, spd5m: 0.0, medals: 17866, dataK: 1787 },
+      '3000-9': { tier: 'ok', used: 133.6, earned: 216, pct: 0.0, v: 3555, lux: 0.76, dlx: 61.2, ssr: 493, spd1h: 114.2, spd5m: 0.0, medals: 17867, dataK: 1787 }
     };
 
     const ELQ_TIERS = [
@@ -1102,7 +1328,22 @@
 
     function formatBhMerchantFree(d) {
       const dataTxt = d.dataK >= 1000 ? `${(d.dataK / 1000).toFixed(2)}M` : `${fmt(d.dataK)}K`;
-      return `${fmt(d.medals)} Skill Medals + ${dataTxt} Battle Data`;
+      const triggers = d.medals / 1000;
+      return `${fmt(d.medals)} Skill Medals + ${dataTxt} Battle Data (~${triggers.toFixed(1)} triggers)`;
+    }
+
+    function formatBhMerchantDiamonds(d) {
+      const t = d.medals / 1000;
+      const shards = Math.round(t * 10);
+      const res = Math.round(t * 10);
+      const diaShards = Math.round(t * 2000);
+      const diaRes = Math.round(t * 1500);
+      return `~${fmt(diaShards)} Dia → ${fmt(shards)} UR Shards • ~${fmt(diaRes)} Dia → ${fmt(res)} UR Res Chests (~${fmt(diaShards + diaRes)} Dia total)`;
+    }
+
+    function formatBhMerchantSb(d) {
+      const t = d.medals / 1000;
+      return `~${fmt(Math.round(t * 5000))} SB (${t.toFixed(1)}× Pack V) → ${fmt(Math.round(t * 60))} Bounty Vouchers`;
     }
 
     function getBhJammerRisk(target, n) {
@@ -1136,10 +1377,11 @@
 
       els.bhCycle.disabled = false;
       const target = Number(targetVal);
+      const blitzBullets = parseNumInput(els.incBlitzBullets, 2000);
       const minC = 1;
-      const maxC = target === 1000 ? 3 : (target === 1800 ? 5 : (target === 5000 ? 11 : 9));
+      const maxC = target === 1000 ? 3 : (target === 1400 ? 4 : (target === 2000 ? 6 : 9));
       for (let n = minC; n <= maxC; n++) {
-        const plan = buildBhPlan(target, n);
+        const plan = buildBhPlan(target, n, blitzBullets);
         const risk = getBhJammerRisk(target, n);
         const flagTxt = risk.tier === 'bad'
           ? ` ⛔ ${Math.round(risk.pct)}% Jammer deficit`
@@ -1160,8 +1402,9 @@
       }
     }
 
-    function buildBhPlan(target, n) {
-      const free = (n - 1) * 300 + 600;
+    function buildBhPlan(target, n, blitzBullets = 0) {
+      const freePerEv = 600 + Math.max(0, blitzBullets);
+      const free = (n - 1) * Math.max(0, freePerEv - 300) + freePerEv;
       const needed = Math.max(0, target - free);
       const maxT1 = 6 * n;
       const maxT2 = 6 * n;
@@ -1181,6 +1424,7 @@
       const reqGbPerEv = distributeInt(reqGbTotal / 1000, n).map(u => u * 1000);
 
       return {
+        freePerEv,
         t1Total,
         t2Total,
         reqGbTotal,
@@ -1198,7 +1442,8 @@
     const TM_PACES = {
       600: [1, 2, 3, 4],
       400: [1, 2, 3],
-      200: [1, 2]
+      200: [1, 2],
+      70: [1, 2]
     };
 
     function populateTmPaces(preferredPace) {
@@ -1258,84 +1503,281 @@
       };
     }
 
-    function allocateCycleBudget({ rotIncome, extraGb = 0, bhActive, bhPlan, gmMode, abMode, tmPlan }) {
+    const DEFAULT_CUSTOM_CONFIGS = {
+      bh: { freePacks: 12, megaPacks: 24, blitzDays: 6, t1: 6, t2: 0, gb2k: 0, gb5k: 0, spendTarget: 3000 },
+      gm: { freeDays: 6, t1: 6, t2: 5, gb2k: 0, gb5k: 0, gb10k: 0 },
+      ab: { freeDays: 5, t1: 4, goal: 'r1' },
+      tm: { vouchers: 20, gbPacks: 5, extUnits: 0, redeemTarget: 400 }
+    };
+
+    function cloneCustomDefaults() {
+      return {
+        bh: Object.assign({}, DEFAULT_CUSTOM_CONFIGS.bh),
+        gm: Object.assign({}, DEFAULT_CUSTOM_CONFIGS.gm),
+        ab: Object.assign({}, DEFAULT_CUSTOM_CONFIGS.ab),
+        tm: Object.assign({}, DEFAULT_CUSTOM_CONFIGS.tm)
+      };
+    }
+
+    let customConfigs = cloneCustomDefaults();
+    let customCustomized = { bh: false, gm: false, ab: false, tm: false };
+    let customActive = { bh: false, gm: false, ab: false, tm: false };
+
+    function clampInt(val, min, max) {
+      const n = Math.round(Number(val));
+      if (!Number.isFinite(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function evalCustomBh(cfg) {
+      const freePacks = clampInt(cfg.freePacks, 0, 12);
+      const megaPacks = clampInt(cfg.megaPacks, 0, 24);
+      const blitzDays = clampInt(cfg.blitzDays ?? 0, 0, 6);
+      const t1 = clampInt(cfg.t1, 0, 6);
+      const t2 = clampInt(cfg.t2, 0, 6);
+      const gb2k = clampInt(cfg.gb2k, 0, 6);
+      const gb5k = clampInt(cfg.gb5k, 0, 6);
+      const spendTarget = Number(cfg.spendTarget) || 0;
+      const freeBullets = freePacks * 10 + megaPacks * 20 + blitzDays * 80;
+      const boughtBullets = t1 * 80 + t2 * 100 + gb2k * 200 + gb5k * 500;
+      const totalBullets = freeBullets + boughtBullets;
+      const crystalCost = t1 * 5000 + t2 * 10000;
+      const sbPacks = t1 + t2 * 2;
+      const extraGb = gb2k * 2000 + gb5k * 5000;
+      let estEvents = null;
+      if (spendTarget > 0) {
+        if (totalBullets >= spendTarget) {
+          estEvents = 1;
+        } else if (spendTarget > 300 && totalBullets > 300) {
+          estEvents = 1 + Math.ceil((spendTarget - totalBullets) / (totalBullets - 300));
+        } else if (spendTarget <= 300 && totalBullets > 0) {
+          estEvents = Math.ceil(spendTarget / totalBullets);
+        } else {
+          estEvents = Infinity;
+        }
+      }
+      return { freePacks, megaPacks, blitzDays, t1, t2, gb2k, gb5k, spendTarget, freeBullets, boughtBullets, totalBullets, crystalCost, sbPacks, extraGb, estEvents };
+    }
+
+    function evalCustomGm(cfg) {
+      const freeDays = clampInt(cfg.freeDays, 0, 6);
+      const t1 = clampInt(cfg.t1, 0, 6);
+      const t2 = clampInt(cfg.t2, 0, 15);
+      const gb2k = clampInt(cfg.gb2k, 0, 5);
+      const gb5k = clampInt(cfg.gb5k, 0, 2);
+      const gb10k = clampInt(cfg.gb10k, 0, 2);
+      const freeCoins = freeDays * 60;
+      const boughtCoins = t1 * 80 + t2 * 100 + gb2k * 200 + gb5k * 500 + gb10k * 1000;
+      const totalCoins = freeCoins + boughtCoins;
+      const crystalCost = t1 * 5000 + t2 * 10000;
+      const sbPacks = t1 + t2 * 2;
+      const extraGb = gb2k * 2000 + gb5k * 5000 + gb10k * 10000;
+      const milestone = [6000, 4000, 1000, 400, 100].find(m => totalCoins >= m) || 0;
+      return { freeDays, t1, t2, gb2k, gb5k, gb10k, freeCoins, boughtCoins, totalCoins, crystalCost, sbPacks, extraGb, milestone };
+    }
+
+    function evalCustomAb(cfg) {
+      const freeDays = clampInt(cfg.freeDays, 0, 5);
+      const t1 = clampInt(cfg.t1, 0, 5);
+      const goal = cfg.goal || 'r1';
+      const freeBullets = freeDays * 22;
+      const boughtBullets = t1 * 10;
+      const totalBullets = freeBullets + boughtBullets;
+      const crystalCost = t1 * 5000;
+      const sbPacks = t1;
+      return { freeDays, t1, goal, freeBullets, boughtBullets, totalBullets, crystalCost, sbPacks };
+    }
+
+    function evalCustomTm(cfg) {
+      const vouchers = clampInt(cfg.vouchers, 0, 20);
+      const gbPacks = clampInt(cfg.gbPacks, 0, 24);
+      const extUnits = clampInt(cfg.extUnits, 0, 67);
+      const redeemTarget = Number(cfg.redeemTarget) || 0;
+      const extGb = extUnits * 500;
+      const totalUnits = vouchers + gbPacks + extUnits;
+      const couponsPerEv = totalUnits * 10;
+      const crystalCost = (vouchers + gbPacks) * 5000;
+      return { vouchers, gbPacks, extUnits, extGb, totalUnits, couponsPerEv, crystalCost, redeemTarget };
+    }
+
+    function seedCustomFromPreset(ev) {
+      if (ev === 'gm') {
+        const mode = els.gmMode.value;
+        if (mode === '6000-every') customConfigs.gm = { freeDays: 6, t1: 6, t2: 12, gb2k: 5, gb5k: 2, gb10k: 2 };
+        else if (mode === '4000-every') customConfigs.gm = { freeDays: 6, t1: 6, t2: 0, gb2k: 1, gb5k: 2, gb10k: 2 };
+        else if (mode === '1000-every') customConfigs.gm = { freeDays: 6, t1: 6, t2: 2, gb2k: 0, gb5k: 0, gb10k: 0 };
+        else if (mode === 't1-only') customConfigs.gm = { freeDays: 6, t1: 6, t2: 0, gb2k: 0, gb5k: 0, gb10k: 0 };
+        else if (mode === '400-min') customConfigs.gm = { freeDays: 6, t1: 1, t2: 0, gb2k: 0, gb5k: 0, gb10k: 0 };
+        else if (mode === 'free') customConfigs.gm = { freeDays: 6, t1: 0, t2: 0, gb2k: 0, gb5k: 0, gb10k: 0 };
+      } else if (ev === 'ab') {
+        const mode = els.abMode.value;
+        if (mode === 'max') customConfigs.ab = { freeDays: 5, t1: 5, goal: 'r1-r2' };
+        else if (mode === 'safe-m1') customConfigs.ab = { freeDays: 5, t1: 3, goal: 'r1' };
+        else if (mode === 'm1') customConfigs.ab = { freeDays: 5, t1: 2, goal: 'r1' };
+        else if (mode === 'free') customConfigs.ab = { freeDays: 5, t1: 0, goal: 'r1' };
+      } else if (ev === 'bh') {
+        const t = Number(els.bhTarget.value) || 0;
+        const n = Number(els.bhCycle.value) || 0;
+        const blitzBullets = parseNumInput(els.incBlitzBullets, 2000);
+        const blitzDays = clampInt(Math.round(blitzBullets / 80), 0, 6);
+        if (t > 0 && n > 0) {
+          const p = buildBhPlan(t, n, blitzBullets);
+          customConfigs.bh = {
+            freePacks: 12,
+            megaPacks: 24,
+            blitzDays,
+            t1: Math.min(6, Math.round(p.t1Total / n)),
+            t2: Math.min(6, Math.round(p.t2Total / n)),
+            gb2k: 0,
+            gb5k: 0,
+            spendTarget: t
+          };
+        }
+      } else if (ev === 'tm') {
+        const t = Number(els.tmTarget.value) || 0;
+        const n = Number(els.tmPace.value) || 0;
+        if (t > 0 && n > 0) {
+          const p = buildTmPlan(t, n);
+          customConfigs.tm = {
+            vouchers: Math.min(20, Math.round(p.avgVouchers)),
+            gbPacks: Math.min(24, Math.round(p.avgGb)),
+            extUnits: Math.min(67, Math.round(p.extGbAvg / 500)),
+            redeemTarget: t
+          };
+        }
+      }
+    }
+
+    function allocateCycleBudget({ rotIncome, extraGb = 0, blitzSb = 0, bhActive, bhPlan, bhCustom = null, gmMode, gmCustom = null, abMode, abCustom = null, tmPlan, tmCustom = null }) {
       const gmTargets = { free: 0, '400-min': 400, 't1-only': 400, '1000-every': 1000, '4000-every': 4000, '6000-every': 6000 };
-      const gmTarget = gmTargets[gmMode] || 0;
-      const bhT1 = bhActive ? bhPlan.t1Total / Math.max(1, bhPlan.t1PerEv.length) : 0;
-      const gmT1 = ['1000-every', '4000-every', '6000-every', 't1-only'].includes(gmMode) ? 6 : (gmMode === '400-min' ? 1 : 0);
-      const abT1 = abMode === 'max' ? 5 : (abMode === 'safe-m1' ? 3 : (abMode === 'm1' ? 2 : 0));
-      const gmBaseCoins = 360 + gmT1 * 80;
-      const gmGap = Math.max(0, gmTarget - gmBaseCoins);
-      const gmMandT2 = Math.ceil(Math.max(0, gmGap - 4000) / 100);
-      const gmOptT2Max = Math.min(15, Math.ceil(gmGap / 100)) - gmMandT2;
-      const bhCycle = bhActive ? bhPlan.t1PerEv.length : 1;
-      const bhT2Want = bhActive ? bhPlan.t2Total / bhCycle : 0;
-      const tmVWant = tmPlan ? tmPlan.avgVouchers : 0;
-      const tmGbWant = tmPlan ? tmPlan.avgGb : 0;
+      const gmTarget = gmCustom ? 0 : (gmTargets[gmMode] || 0);
+      const bhT1 = bhCustom ? bhCustom.t1 : (bhActive ? bhPlan.t1Total / Math.max(1, bhPlan.t1PerEv.length) : 0);
+      const gmT1 = gmCustom ? gmCustom.t1 : (['1000-every', '4000-every', '6000-every', 't1-only'].includes(gmMode) ? 6 : (gmMode === '400-min' ? 1 : 0));
+      const abT1 = abCustom ? abCustom.t1 : (abMode === 'max' ? 5 : (abMode === 'safe-m1' ? 3 : (abMode === 'm1' ? 2 : 0)));
+      const gmBaseCoins = gmCustom ? 0 : (360 + gmT1 * 80);
+      const gmGap = gmCustom ? 0 : Math.max(0, gmTarget - gmBaseCoins);
+      const gmMandT2 = gmCustom ? 0 : Math.ceil(Math.max(0, gmGap - 4000) / 100);
+      const gmOptT2Max = gmCustom ? 0 : (Math.min(15, Math.ceil(gmGap / 100)) - gmMandT2);
+      const bhCycle = (!bhCustom && bhActive) ? bhPlan.t1PerEv.length : 1;
+      const bhT2Want = (!bhCustom && bhActive) ? bhPlan.t2Total / bhCycle : 0;
+      const tmVWant = (!tmCustom && tmPlan) ? tmPlan.avgVouchers : 0;
+      const tmGbWant = (!tmCustom && tmPlan) ? tmPlan.avgGb : 0;
       const tmCrystalWant = tmVWant + tmGbWant;
 
       function runPass(preferGm2k) {
         let remC = rotIncome;
-        let sbLeft = 50;
+        let blitzSbRem = Math.max(0, blitzSb);
+        let shopSbLeft = 50;
 
-        // 1. Fund 5,000 Silver Brick packs first (62.5 crystal per bullet/coin)
-        remC -= (bhT1 + gmT1 + abT1) * 5000;
-        sbLeft -= (bhT1 + gmT1 + abT1);
+        function spendSb(costSb) {
+          if (costSb <= 0) return;
+          const fromBlitz = Math.min(blitzSbRem, costSb);
+          blitzSbRem -= fromBlitz;
+          const fromShop = costSb - fromBlitz;
+          remC -= fromShop;
+          shopSbLeft -= fromShop / 5000;
+        }
+
+        function affordableSbTotal() {
+          return blitzSbRem + Math.min(Math.max(0, remC), Math.max(0, shopSbLeft) * 5000);
+        }
+
+        // 0. Reserve exact user-chosen Custom event packs up front (never overridden)
+        if (bhCustom) spendSb(bhCustom.crystalCost);
+        if (gmCustom) spendSb(gmCustom.crystalCost);
+        if (abCustom) spendSb(abCustom.crystalCost);
+        if (tmCustom) remC -= tmCustom.crystalCost;
+
+        // 1. Fund 5,000 Silver Brick packs first for non-custom events (62.5 crystal per bullet/coin)
+        const presetT1 = (bhCustom ? 0 : bhT1) + (gmCustom ? 0 : gmT1) + (abCustom ? 0 : abT1);
+        spendSb(presetT1 * 5000);
 
         // 2. Mandatory Glittering Market 10k SB packs (for 6,000 coins: 12 x 10k needed because GB caps at 4,000 coins)
-        remC -= gmMandT2 * 10000;
-        sbLeft -= gmMandT2 * 2;
+        if (!gmCustom) {
+          spendSb(gmMandT2 * 10000);
+        }
 
         // 3. Fund BH 10k SB packs next (BH Gold Bricks grant 0 ELQ points)
-        const bhT2Cap = Math.max(0, Math.min(bhT2Want, Math.floor(Math.max(0, remC) / 10000), Math.floor(Math.max(0, sbLeft) / 2)));
-        const bhT2Crystal = (bhT2Want <= Math.max(0, remC) / 10000 && bhT2Want <= Math.max(0, sbLeft) / 2)
-          ? bhT2Want
-          : bhT2Cap;
-        remC -= bhT2Crystal * 10000;
-        sbLeft -= bhT2Crystal * 2;
-        const bhBulletsNeeded = bhActive ? Math.max(0, bhPlan.neededAfterT1Avg - bhT2Crystal * 100) : 0;
-        const bhGb = snapBhGb(bhBulletsNeeded);
+        let bhT2Crystal;
+        let bhGb;
+        if (bhCustom) {
+          bhT2Crystal = bhCustom.t2;
+          bhGb = bhCustom.extraGb;
+        } else {
+          const availSb = affordableSbTotal();
+          const bhT2Cap = Math.max(0, Math.min(bhT2Want, Math.floor(availSb / 10000)));
+          bhT2Crystal = (bhT2Want * 10000 <= availSb) ? bhT2Want : bhT2Cap;
+          spendSb(bhT2Crystal * 10000);
+          const bhBulletsNeeded = bhActive ? Math.max(0, bhPlan.neededAfterT1Avg - bhT2Crystal * 100) : 0;
+          bhGb = snapBhGb(bhBulletsNeeded);
+        }
 
-        // 4. Fund TM Crystal Shop units (<= 44/event) with remaining Crystals, falling back to Extra GB only on shortage
-        const tmCrystalFunded = (tmCrystalWant * 5000 <= Math.max(0, remC))
-          ? tmCrystalWant
-          : Math.max(0, Math.floor(Math.max(0, remC) / 5000));
-        remC -= tmCrystalFunded * 5000;
-        const tmGbPackNet = Math.max(0, tmGbWant - (tmCrystalWant - tmCrystalFunded));
-        const tmVoucherNet = Math.max(0, tmCrystalFunded - tmGbPackNet);
-        const tmExtUnits = (tmCrystalWant - tmCrystalFunded) + (tmPlan ? tmPlan.extGbAvg / 500 : 0);
-        const tmGb = tmExtUnits * 500;
+        // 4. Fund TM Crystal Shop units (<= 44/event) with remaining Crystals (Blitz SB cannot pay for TM)
+        let tmCrystalFunded;
+        let tmGbPackNet;
+        let tmVoucherNet;
+        let tmGb;
+        if (tmCustom) {
+          tmVoucherNet = tmCustom.vouchers;
+          tmGbPackNet = tmCustom.gbPacks;
+          tmCrystalFunded = tmVoucherNet + tmGbPackNet;
+          tmGb = tmCustom.extGb;
+        } else {
+          tmCrystalFunded = (tmCrystalWant * 5000 <= Math.max(0, remC))
+            ? tmCrystalWant
+            : Math.max(0, Math.floor(Math.max(0, remC) / 5000));
+          remC -= tmCrystalFunded * 5000;
+          tmGbPackNet = Math.max(0, tmGbWant - (tmCrystalWant - tmCrystalFunded));
+          tmVoucherNet = Math.max(0, tmCrystalFunded - tmGbPackNet);
+          const tmExtUnits = (tmCrystalWant - tmCrystalFunded) + (tmPlan ? tmPlan.extGbAvg / 500 : 0);
+          tmGb = tmExtUnits * 500;
+        }
 
         // 5. Fund optional GM 10k SB packs with leftover Crystals & SB cap (unless user opted for 2k GM ELQ)
-        let gmOptT2 = preferGm2k
-          ? 0
-          : Math.max(0, Math.min(gmOptT2Max, Math.floor(Math.max(0, remC) / 10000), Math.floor(Math.max(0, sbLeft) / 2)));
-        while (gmOptT2 > 0 && snapGmGb(Math.max(0, gmGap - (gmMandT2 + gmOptT2) * 100)) === snapGmGb(Math.max(0, gmGap - (gmMandT2 + gmOptT2 - 1) * 100))) {
-          gmOptT2--;
+        let gmOptT2 = 0;
+        let gmT2Total;
+        let gmGb;
+        let gmCoinsTotal;
+        if (gmCustom) {
+          gmT2Total = gmCustom.t2;
+          gmGb = gmCustom.extraGb;
+          gmCoinsTotal = gmCustom.totalCoins;
+        } else {
+          gmOptT2 = preferGm2k
+            ? 0
+            : Math.max(0, Math.min(gmOptT2Max, Math.floor(affordableSbTotal() / 10000)));
+          while (gmOptT2 > 0 && snapGmGb(Math.max(0, gmGap - (gmMandT2 + gmOptT2) * 100)) === snapGmGb(Math.max(0, gmGap - (gmMandT2 + gmOptT2 - 1) * 100))) {
+            gmOptT2--;
+          }
+          spendSb(gmOptT2 * 10000);
+          gmT2Total = gmMandT2 + gmOptT2;
+          const gmCoinsLeft = Math.max(0, gmGap - gmT2Total * 100);
+          gmGb = snapGmGb(gmCoinsLeft);
+          gmCoinsTotal = gmBaseCoins + gmT2Total * 100 + gmGb / 10;
         }
-        remC -= gmOptT2 * 10000;
-        sbLeft -= gmOptT2 * 2;
-        const gmT2Total = gmMandT2 + gmOptT2;
-        const gmCoinsLeft = Math.max(0, gmGap - gmT2Total * 100);
-        const gmGb = snapGmGb(gmCoinsLeft);
 
-        const bhCost = bhActive ? bhT1 * 5000 + bhT2Crystal * 10000 : 0;
-        const gmCost = gmT1 * 5000 + gmT2Total * 10000;
-        const abCost = abT1 * 5000;
+        const bhCost = bhCustom ? bhCustom.crystalCost : (bhActive ? bhT1 * 5000 + bhT2Crystal * 10000 : 0);
+        const gmCost = gmCustom ? gmCustom.crystalCost : (gmT1 * 5000 + gmT2Total * 10000);
+        const abCost = abCustom ? abCustom.crystalCost : (abT1 * 5000);
         const tmCost = tmCrystalFunded * 5000;
-        const crystalSpent = bhCost + gmCost + abCost + tmCost;
+        const grossSbCost = bhCost + gmCost + abCost;
+        const blitzSbUsed = Math.max(0, blitzSb) - blitzSbRem;
+        const crystalSpent = (grossSbCost - blitzSbUsed) + tmCost;
         const totalGb = bhGb + gmGb + tmGb;
 
         return {
           crystalSpent,
           crystalBuf: rotIncome - crystalSpent,
-          sbUsed: 50 - sbLeft,
+          sbUsed: 50 - shopSbLeft,
+          grossSbUsed: grossSbCost / 5000,
+          blitzSbUsed,
+          blitzSbPacksUsed: blitzSbUsed / 5000,
           bhT1, bhT2Crystal, bhAvgSb: bhT1 + bhT2Crystal * 2, bhCost, bhGb,
           gmT1, gmMandT2, gmOptT2, gmT2Total, gmSb: gmT1 + gmT2Total * 2, gmCost, gmGb,
           abT1, abSb: abT1, abCost,
           tmCrystalFunded, tmVoucherNet, tmGbPackNet, tmCost, tmGb,
           totalGb,
-          gmCoinsTotal: gmBaseCoins + gmT2Total * 100 + gmGb / 10
+          gmCoinsTotal
         };
       }
 
@@ -1343,7 +1785,7 @@
       const minAlloc = runPass(false);
       // Pass 2: for GM 1,000-coin builds, swap 2x10k GM SB -> 2k GM GB (ELQ) if user's Extra GB budget covers it
       let finalAlloc = minAlloc;
-      if (gmMode === '1000-every' && extraGb >= 2000) {
+      if (!gmCustom && gmMode === '1000-every' && extraGb >= 2000) {
         const withGm = runPass(true);
         if (withGm.totalGb <= extraGb) {
           finalAlloc = withGm;
@@ -1362,25 +1804,65 @@
       const factoryVal = parseNumInput(els.incFactory, 8232);
       const weeklyIncome = vsVal + atkVal + bossVal + factoryVal;
       const rotIncome = weeklyIncome * 4;
+      const blitzBullets = parseNumInput(els.incBlitzBullets, 2000);
+      const blitzSb = parseNumInput(els.incBlitzSb, 100000);
       const extraGb = parseNumInput(els.extraGb);
-      els.rotIncomeHint.textContent = `${fmt(weeklyIncome)} / wk → ${fmt(rotIncome)} / 4-wk rotation`;
+      const blitzSummary = (blitzBullets > 0 || blitzSb > 0)
+        ? ` • Bounty Blitz: +${fmt(blitzBullets)} BH bullets, +${fmt(blitzSb)} free SB`
+        : '';
+      els.rotIncomeHint.textContent = `${fmt(weeklyIncome)} / wk → ${fmt(rotIncome)} / 4-wk rotation${blitzSummary}`;
 
-      const bhTarget = Number(els.bhTarget.value) || 0;
-      const bhCycle = Number(els.bhCycle.value) || 0;
-      const bhActive = bhTarget > 0 && bhCycle > 0;
-      const bhPlan = bhActive
-        ? buildBhPlan(bhTarget, bhCycle)
-        : { t1Total: 0, t2Total: 0, reqGbTotal: 0, neededAfterT1Avg: 0, totalCost: 0, avgCost: 0, avgSbPacks: 0, reqGbAvg: 0, t1PerEv: [0], t2PerEv: [0], reqGbPerEv: [0] };
+      const bhIsCustom = customActive.bh;
+      const bhTarget = bhIsCustom ? 0 : (Number(els.bhTarget.value) || 0);
+      const bhCycle = bhIsCustom ? 1 : (Number(els.bhCycle.value) || 0);
+      const bhActive = bhIsCustom || (bhTarget > 0 && bhCycle > 0);
+      const bhCustomEval = bhIsCustom ? evalCustomBh(customConfigs.bh) : null;
+      const bhPlan = (!bhIsCustom && bhActive)
+        ? buildBhPlan(bhTarget, bhCycle, blitzBullets)
+        : { freePerEv: 600 + blitzBullets, t1Total: 0, t2Total: 0, reqGbTotal: 0, neededAfterT1Avg: 0, totalCost: 0, avgCost: 0, avgSbPacks: 0, reqGbAvg: 0, t1PerEv: [0], t2PerEv: [0], reqGbPerEv: [0] };
 
+      const gmIsCustom = customActive.gm;
       const gmMode = els.gmMode.value;
+      const gmCustomEval = gmIsCustom ? evalCustomGm(customConfigs.gm) : null;
+
+      const abIsCustom = customActive.ab;
       const abMode = els.abMode.value;
+      const abCustomEval = abIsCustom ? evalCustomAb(customConfigs.ab) : null;
+
+      const tmIsCustom = customActive.tm;
       const tmTargetVal = els.tmTarget.value;
       const tmPaceVal = els.tmPace.value;
-      const tmSkip = tmTargetVal === '0';
-      const tmActive = tmTargetVal !== '' && !tmSkip && tmPaceVal !== '';
-      const tmPlan = tmActive ? buildTmPlan(Number(tmTargetVal), Number(tmPaceVal)) : null;
+      const tmSkip = !tmIsCustom && tmTargetVal === '0';
+      const tmActive = tmIsCustom || (tmTargetVal !== '' && !tmSkip && tmPaceVal !== '');
+      const tmCustomEval = tmIsCustom ? evalCustomTm(customConfigs.tm) : null;
+      const tmPlan = (!tmIsCustom && tmActive) ? buildTmPlan(Number(tmTargetVal), Number(tmPaceVal)) : null;
 
-      const alloc = allocateCycleBudget({ rotIncome, extraGb, bhActive, bhPlan, gmMode, abMode, tmPlan });
+      [
+        ['bh', els.editCustomBh, els.clearCustomBh],
+        ['gm', els.editCustomGm, els.clearCustomGm],
+        ['ab', els.editCustomAb, els.clearCustomAb],
+        ['tm', els.editCustomTm, els.clearCustomTm]
+      ].forEach(([ev, editBtn, clearBtn]) => {
+        const on = customActive[ev];
+        editBtn.classList.toggle('active', on);
+        editBtn.textContent = on ? 'Custom Active (Edit…)' : 'Custom Packs…';
+        clearBtn.hidden = !on;
+      });
+
+      const alloc = allocateCycleBudget({
+        rotIncome,
+        extraGb,
+        blitzSb,
+        bhActive,
+        bhPlan,
+        bhCustom: bhCustomEval,
+        gmMode,
+        gmCustom: gmCustomEval,
+        abMode,
+        abCustom: abCustomEval,
+        tmPlan,
+        tmCustom: tmCustomEval
+      });
       const minGb = Math.round(alloc.minGbNeeded);
       lastMinGbNeeded = minGb;
 
@@ -1391,40 +1873,59 @@
         btn.classList.toggle('active', Number(btn.dataset.gb) === extraGb);
       });
 
-      const bhNetT2PerEv = bhActive ? distributeInt(Math.round(alloc.bhT2Crystal * bhCycle), bhCycle) : [0];
-      const bhExtGbTotal = bhActive ? Math.round(alloc.bhGb * bhCycle) : 0;
-      const bhExtGbPerEv = bhActive
+      const bhNetT2PerEv = (!bhIsCustom && bhActive) ? distributeInt(Math.round(alloc.bhT2Crystal * bhCycle), bhCycle) : [0];
+      const bhExtGbTotal = (!bhIsCustom && bhActive) ? Math.round(alloc.bhGb * bhCycle) : 0;
+      const bhExtGbPerEv = (!bhIsCustom && bhActive)
         ? Array.from({ length: bhCycle }, (_, i) => i === bhCycle - 1 ? bhExtGbTotal : 0)
         : [0];
       const bhNetT2Total = bhNetT2PerEv.reduce((a, b) => a + b, 0);
       const bhNetTotalCost = bhPlan.t1Total * 5000 + bhNetT2Total * 10000;
 
-      const bhRisk = bhActive ? getBhJammerRisk(bhTarget, bhCycle) : null;
-      els.bhSummaryHint.innerHTML = bhActive
-        ? `${bhPlan.t1Total} × 5k${bhNetT2Total > 0 ? ` + ${bhNetT2Total} × 10k` : ''}${bhExtGbTotal > 0 ? ` + ${fmt(bhExtGbTotal)} Extra Gold Bricks` : ''} (${fmt(bhNetTotalCost)} crystal)<br>${formatBhJammerBadge(bhRisk)}`
-        : 'Choose a milestone &amp; cycle length';
+      const bhRisk = (!bhIsCustom && bhActive) ? getBhJammerRisk(bhTarget, bhCycle) : null;
+      if (bhIsCustom) {
+        const c = bhCustomEval;
+        const gbPart = c.extraGb > 0 ? ` + ${fmt(c.extraGb)} GB` : '';
+        const targetPart = c.spendTarget > 0 ? ` • Target ${fmt(c.spendTarget)}` : ' • Bank only';
+        els.bhSummaryHint.textContent = `Custom: ${fmt(c.totalBullets)} bullets/event (${fmt(c.crystalCost)} crystal${gbPart}, ${c.sbPacks} SB)${targetPart}`;
+      } else {
+        els.bhSummaryHint.innerHTML = bhActive
+          ? `${bhPlan.t1Total} × 5k${bhNetT2Total > 0 ? ` + ${bhNetT2Total} × 10k` : ''}${bhExtGbTotal > 0 ? ` + ${fmt(bhExtGbTotal)} Extra Gold Bricks` : ''} (${fmt(bhNetTotalCost)} crystal)<br>${formatBhJammerBadge(bhRisk)}`
+          : 'Choose a milestone &amp; cycle length';
+      }
 
       const gmElq = getElqMilestoneRewards(alloc.gmGb);
       const gmElqSuffix = gmElq ? ` + ELQ ${fmt(gmElq.pts)}` : '';
-      const gmHints = {
-        '6000-every': `${fmt(alloc.gmCost)} crystal + ${fmt(alloc.gmGb)} GB/event (${alloc.gmSb} SB packs) → ${fmt(alloc.gmCoinsTotal)} coins${gmElqSuffix}`,
-        '4000-every': `${fmt(alloc.gmCost)} crystal + ${fmt(alloc.gmGb)} GB/event (${alloc.gmSb} SB packs) → ${fmt(alloc.gmCoinsTotal)} coins${gmElqSuffix}`,
-        '1000-every': alloc.gmGb >= 2000
-          ? `${fmt(alloc.gmCost)} crystal + ${fmt(alloc.gmGb)} GB/event (${alloc.gmSb} SB packs) → 1,040 coins${gmElqSuffix}`
-          : '50,000 crystal/event (10 Silver Brick packs) → 1,040 coins',
-        't1-only': '30,000 crystal/event (6 Silver Brick packs) → 840 coins',
-        '400-min': '5,000 crystal/event (1 Silver Brick pack) → 440 coins',
-        'free': '0 crystal/event (0 Silver Brick packs) → 360 coins'
-      };
-      els.gmSummaryHint.textContent = gmHints[gmMode] || 'Milestones: 100 / 400 / 1,000 / 4,000 / 6,000';
+      if (gmIsCustom) {
+        const c = gmCustomEval;
+        const gbPart = c.extraGb > 0 ? ` + ${fmt(c.extraGb)} GB` : '';
+        const msPart = c.milestone > 0 ? `${fmt(c.milestone)} milestone` : 'below 100';
+        els.gmSummaryHint.textContent = `Custom: ${fmt(c.crystalCost)} crystal${gbPart}/event (${c.sbPacks} SB packs) → ${fmt(c.totalCoins)} coins (${msPart}${gmElqSuffix})`;
+      } else {
+        const gmHints = {
+          '6000-every': `${fmt(alloc.gmCost)} crystal + ${fmt(alloc.gmGb)} GB/event (${alloc.gmSb} SB packs) → ${fmt(alloc.gmCoinsTotal)} coins${gmElqSuffix}`,
+          '4000-every': `${fmt(alloc.gmCost)} crystal + ${fmt(alloc.gmGb)} GB/event (${alloc.gmSb} SB packs) → ${fmt(alloc.gmCoinsTotal)} coins${gmElqSuffix}`,
+          '1000-every': alloc.gmGb >= 2000
+            ? `${fmt(alloc.gmCost)} crystal + ${fmt(alloc.gmGb)} GB/event (${alloc.gmSb} SB packs) → 1,040 coins${gmElqSuffix}`
+            : '50,000 crystal/event (10 Silver Brick packs) → 1,040 coins',
+          't1-only': '30,000 crystal/event (6 Silver Brick packs) → 840 coins',
+          '400-min': '5,000 crystal/event (1 Silver Brick pack) → 440 coins',
+          'free': '0 crystal/event (0 Silver Brick packs) → 360 coins'
+        };
+        els.gmSummaryHint.textContent = gmHints[gmMode] || 'Milestones: 100 / 400 / 1,000 / 4,000 / 6,000';
+      }
 
-      const abHints = {
-        'max': '25,000 crystal/event (5 Silver Brick packs) → 160 bullets',
-        'safe-m1': '15,000 crystal/event (3 Silver Brick packs) → 140 bullets',
-        'm1': '10,000 crystal/event (2 Silver Brick packs) → 130 bullets',
-        'free': '0 crystal/event (0 Silver Brick packs) → 110 bullets'
-      };
-      els.abSummaryHint.textContent = abHints[abMode] || 'Avg milestone bullets: 127 / 262 / 398 / 533 / 668';
+      if (abIsCustom) {
+        const c = abCustomEval;
+        els.abSummaryHint.textContent = `Custom: ${fmt(c.crystalCost)} crystal/event (${c.sbPacks} SB packs) → ${fmt(c.totalBullets)} bullets`;
+      } else {
+        const abHints = {
+          'max': '25,000 crystal/event (5 Silver Brick packs) → 160 bullets',
+          'safe-m1': '15,000 crystal/event (3 Silver Brick packs) → 140 bullets',
+          'm1': '10,000 crystal/event (2 Silver Brick packs) → 130 bullets',
+          'free': '0 crystal/event (0 Silver Brick packs) → 110 bullets'
+        };
+        els.abSummaryHint.textContent = abHints[abMode] || 'Avg milestone bullets: 127 / 262 / 398 / 533 / 668';
+      }
 
       let tmNetVPerEv = [];
       let tmNetGbPerEv = [];
@@ -1438,7 +1939,12 @@
       }
       const netAvgVouchers = alloc.tmVoucherNet;
       const netAvgGbPacks = alloc.tmGbPackNet;
-      if (tmSkip) {
+      if (tmIsCustom) {
+        const c = tmCustomEval;
+        const extTmHint = c.extGb > 0 ? ` + ${fmt(c.extGb)} Extra GB` : '';
+        const targetPart = c.redeemTarget > 0 ? ` → redeem at ${c.redeemTarget}` : ' → redeem every event';
+        els.tmCapHint.textContent = `Custom: ${c.vouchers} Vouchers + ${c.gbPacks} GB packs${extTmHint} (${c.couponsPerEv} coupons/event${targetPart})`;
+      } else if (tmSkip) {
         els.tmCapHint.textContent = '0 Vouchers, 0 Gold Brick packs';
       } else if (!tmActive) {
         els.tmCapHint.textContent = 'Choose a milestone & pace';
@@ -1449,21 +1955,58 @@
 
       const rotations = Number(els.horizonRotations.value);
       let crystal = parseNumInput(els.startingCrystal);
+      let freeSbWallet = 0;
       let bhBullets = 0;
       let abBullets = 0;
       let gmCoins = 0;
       let tmCoupons = 0;
       const rows = [];
 
+      function spendRowSb(grossSbCost) {
+        const fromFreeSb = Math.min(freeSbWallet, grossSbCost);
+        freeSbWallet -= fromFreeSb;
+        const netCrystalCost = grossSbCost - fromFreeSb;
+        const shopSbPacks = Math.round(netCrystalCost / 5000);
+        return { fromFreeSb, netCrystalCost, shopSbPacks };
+      }
+
       for (let r = 1; r <= rotations; r++) {
-        // 1. Bounty Hunter
+        // 1. Bounty Hunter (+ Bounty Blitz free Silver Bricks earned in Week 1)
         {
           crystal += weeklyIncome;
+          freeSbWallet += blitzSb;
           if (!bhActive) {
             rows.push({
               week: (r - 1) * 4 + 1, rot: r, event: 'Bounty Hunter',
               main: 'Select a Bounty Hunter option above', sub: 'No strategy selected yet',
               crystalCost: 0, sbPacks: 0, extGb: 0, endCrystal: crystal
+            });
+          } else if (bhIsCustom) {
+            const c = bhCustomEval;
+            bhBullets += c.totalBullets;
+            let mainTxt = '';
+            if (c.spendTarget > 0 && bhBullets >= c.spendTarget) {
+              bhBullets -= c.spendTarget;
+              mainTxt = `SPEND (Custom): Hit ${fmt(c.spendTarget)} milestone`;
+            } else if (c.spendTarget > 300 && bhBullets >= 300) {
+              bhBullets -= 300;
+              mainTxt = 'SAVE (Custom): Hit 300 milestone, bank rest';
+            } else {
+              mainTxt = `BANK (Custom): Save bullets (${fmt(bhBullets)} banked)`;
+            }
+            const { fromFreeSb, netCrystalCost, shopSbPacks } = spendRowSb(c.crystalCost);
+            crystal -= netCrystalCost;
+            const packParts = [];
+            if (c.t1 > 0) packParts.push(`${c.t1} × 5k`);
+            if (c.t2 > 0) packParts.push(`${c.t2} × 10k`);
+            if (c.extraGb > 0) packParts.push(`${fmt(c.extraGb)} Extra GB`);
+            const packTxt = packParts.length > 0 ? `${packParts.join(' + ')} (+${fmt(c.boughtBullets)})` : '0 packs';
+            const blitzNote = fromFreeSb > 0 ? ` [${fmt(fromFreeSb)} Blitz SB]` : '';
+            rows.push({
+              week: (r - 1) * 4 + 1, rot: r, event: 'Bounty Hunter',
+              main: mainTxt,
+              sub: `Claim ${fmt(c.freeBullets)} free/diamond, buy ${packTxt}${blitzNote} → End bank: ${fmt(bhBullets)} bullets`,
+              crystalCost: netCrystalCost, sbPacks: shopSbPacks, extGb: c.extraGb, endCrystal: crystal
             });
           } else {
             const idx = (r - 1) % bhCycle;
@@ -1471,13 +2014,13 @@
             const t1 = bhPlan.t1PerEv[idx];
             const netT2 = bhNetT2PerEv[idx];
             const bhExtGb = bhExtGbPerEv[idx];
-            const cost = t1 * 5000 + netT2 * 10000;
-            const sbPacks = t1 + netT2 * 2;
+            const grossCost = t1 * 5000 + netT2 * 10000;
+            const { fromFreeSb, netCrystalCost, shopSbPacks } = spendRowSb(grossCost);
             const boughtBullets = t1 * 80 + netT2 * 100 + bhExtGb / 10;
-            bhBullets += 600 + boughtBullets;
+            bhBullets += bhPlan.freePerEv + boughtBullets;
             const spentBullets = isSpend ? bhTarget : 300;
             bhBullets -= spentBullets;
-            crystal -= cost;
+            crystal -= netCrystalCost;
 
             const packParts = [];
             if (t1 > 0) packParts.push(`${t1} × 5k`);
@@ -1486,11 +2029,12 @@
             const packTxt = packParts.length === 0 && !gbNote
               ? '0 packs'
               : `${packParts.join(' + ')}${packParts.length > 0 ? ' packs' : ''}${gbNote} (+${fmt(boughtBullets)})`;
+            const blitzNote = fromFreeSb > 0 ? ` [${fmt(fromFreeSb)} Blitz SB]` : '';
             rows.push({
               week: (r - 1) * 4 + 1, rot: r, event: 'Bounty Hunter',
               main: isSpend ? `SPEND: Hit ${fmt(bhTarget)} milestone` : `SAVE: Hit 300 milestone, bank rest`,
-              sub: `Claim 600 free, buy ${packTxt} → End bank: ${fmt(bhBullets)} bullets`,
-              crystalCost: cost, sbPacks, extGb: bhExtGb, endCrystal: crystal
+              sub: `Claim ${fmt(bhPlan.freePerEv)} free, buy ${packTxt}${blitzNote} → End bank: ${fmt(bhBullets)} bullets`,
+              crystalCost: netCrystalCost, sbPacks: shopSbPacks, extGb: bhExtGb, endCrystal: crystal
             });
           }
         }
@@ -1498,11 +2042,31 @@
         // 2. Glittering Market
         {
           crystal += weeklyIncome;
-          if (!gmMode) {
+          if (!gmIsCustom && !gmMode) {
             rows.push({
               week: (r - 1) * 4 + 2, rot: r, event: 'Glittering Market',
               main: 'Select a Glittering Market option above', sub: 'No strategy selected yet',
               crystalCost: 0, sbPacks: 0, extGb: 0, endCrystal: crystal
+            });
+          } else if (gmIsCustom) {
+            const c = gmCustomEval;
+            gmCoins += c.totalCoins;
+            const { fromFreeSb, netCrystalCost, shopSbPacks } = spendRowSb(c.crystalCost);
+            crystal -= netCrystalCost;
+            const gmParts = [];
+            if (c.t1 > 0) gmParts.push(`${c.t1} × 5k`);
+            if (c.t2 > 0) gmParts.push(`${c.t2} × 10k`);
+            const gmPackStr = gmParts.length > 0 ? `${gmParts.join(' + ')} packs` : '0 packs';
+            const gmBuyTxt = c.extraGb > 0 ? `${gmPackStr} + ${fmt(c.extraGb)} Extra Gold Bricks` : gmPackStr;
+            const blitzNote = fromFreeSb > 0 ? ` [${fmt(fromFreeSb)} Blitz SB]` : '';
+            const msTitle = c.milestone > 0
+              ? `Custom: Hit ${fmt(c.milestone)} milestone (${fmt(c.totalCoins)} coins${gmElqSuffix})`
+              : `Custom: ${fmt(c.totalCoins)} coins${gmElqSuffix}`;
+            rows.push({
+              week: (r - 1) * 4 + 2, rot: r, event: 'Glittering Market',
+              main: msTitle,
+              sub: `Claim ${fmt(c.freeCoins)} free, buy ${gmBuyTxt} (+${fmt(c.boughtCoins)})${blitzNote} → Shop wallet: ${fmt(gmCoins)} coins`,
+              crystalCost: netCrystalCost, sbPacks: shopSbPacks, extGb: c.extraGb, endCrystal: crystal
             });
           } else {
             const t1 = alloc.gmT1;
@@ -1510,9 +2074,8 @@
             const gmExtGb = alloc.gmGb;
             const earned = alloc.gmCoinsTotal;
             gmCoins += earned;
-            const cost = alloc.gmCost;
-            const sbPacks = alloc.gmSb;
-            crystal -= cost;
+            const { fromFreeSb, netCrystalCost, shopSbPacks } = spendRowSb(alloc.gmCost);
+            crystal -= netCrystalCost;
 
             const milestoneNames = {
               '6000-every': `Hit 6,000 milestone (${fmt(earned)} coins${gmElqSuffix})`,
@@ -1527,23 +2090,56 @@
             if (t2 > 0) gmParts.push(`${t2} × 10k`);
             const gmPackStr = gmParts.length > 0 ? `${gmParts.join(' + ')} packs` : '0 packs';
             const gmBuyTxt = gmExtGb > 0 ? `${gmPackStr} + ${fmt(gmExtGb)} Extra Gold Bricks` : gmPackStr;
+            const blitzNote = fromFreeSb > 0 ? ` [${fmt(fromFreeSb)} Blitz SB]` : '';
             rows.push({
               week: (r - 1) * 4 + 2, rot: r, event: 'Glittering Market',
               main: milestoneNames[gmMode] || 'Hit milestone',
-              sub: `Claim 360 free, buy ${gmBuyTxt} (+${fmt(earned - 360)}) → Shop wallet: ${fmt(gmCoins)} coins`,
-              crystalCost: cost, sbPacks, extGb: gmExtGb, endCrystal: crystal
+              sub: `Claim 360 free, buy ${gmBuyTxt} (+${fmt(earned - 360)})${blitzNote} → Shop wallet: ${fmt(gmCoins)} coins`,
+              crystalCost: netCrystalCost, sbPacks: shopSbPacks, extGb: gmExtGb, endCrystal: crystal
             });
           }
         }
 
-        // 3. Ammo Bonanza
+        // 3. Bullseye Loot
         {
           crystal += weeklyIncome;
-          if (!abMode) {
+          if (!abIsCustom && !abMode) {
             rows.push({
-              week: (r - 1) * 4 + 3, rot: r, event: 'Ammo Bonanza',
-              main: 'Select an Ammo Bonanza option above', sub: 'No strategy selected yet',
+              week: (r - 1) * 4 + 3, rot: r, event: 'Bullseye Loot',
+              main: 'Select a Bullseye Loot option above', sub: 'No strategy selected yet',
               crystalCost: 0, sbPacks: 0, extGb: 0, endCrystal: crystal
+            });
+          } else if (abIsCustom) {
+            const c = abCustomEval;
+            abBullets += c.totalBullets;
+            let mainTxt = '';
+            if (c.goal === 'save') {
+              mainTxt = `Save bullets (Custom — ${fmt(abBullets)} banked)`;
+            } else if (c.goal === 'r5') {
+              if (abBullets >= 668) { abBullets -= 668; mainTxt = 'Custom: Push Round 5 Level 20 (~668 avg bullets)'; }
+              else mainTxt = `Save for Round 5 (${fmt(abBullets)}/668 bullets)`;
+            } else if (c.goal === 'r3') {
+              if (abBullets >= 398) { abBullets -= 398; mainTxt = 'Custom: Push Round 3 Level 20 (~398 avg bullets)'; }
+              else mainTxt = `Save for Round 3 (${fmt(abBullets)}/398 bullets)`;
+            } else if (c.goal === 'r2') {
+              if (abBullets >= 262) { abBullets -= 262; mainTxt = 'Custom: Push Round 2 Level 20 (~262 avg bullets)'; }
+              else mainTxt = `Save for Round 2 (${fmt(abBullets)}/262 bullets)`;
+            } else if (c.goal === 'r1-r2') {
+              if (abBullets >= 262) { abBullets -= 262; mainTxt = 'Custom: Push Round 2 Level 20 (~262 avg bullets)'; }
+              else if (abBullets >= 127) { abBullets -= 127; mainTxt = 'Custom: Reach Round 1 Level 20 (~127 avg bullets)'; }
+              else mainTxt = 'Save bullets (short of 127 for Round 1)';
+            } else {
+              if (abBullets >= 127) { abBullets -= 127; mainTxt = 'Custom: Reach Round 1 Level 20 (~127 avg bullets)'; }
+              else mainTxt = 'Save bullets (short of 127 for Round 1)';
+            }
+            const { fromFreeSb, netCrystalCost, shopSbPacks } = spendRowSb(c.crystalCost);
+            crystal -= netCrystalCost;
+            const blitzNote = fromFreeSb > 0 ? ` [${fmt(fromFreeSb)} Blitz SB]` : '';
+            rows.push({
+              week: (r - 1) * 4 + 3, rot: r, event: 'Bullseye Loot',
+              main: mainTxt,
+              sub: `Claim ${fmt(c.freeBullets)} free (Ammo Bonanza), buy ${c.t1} packs (+${c.t1 * 10})${blitzNote} → Est. bank: ${fmt(abBullets)} bullets`,
+              crystalCost: netCrystalCost, sbPacks: shopSbPacks, extGb: 0, endCrystal: crystal
             });
           } else {
             const packs = alloc.abT1;
@@ -1559,13 +2155,14 @@
             } else {
               mainTxt = 'Save bullets (short of 127 for Round 1)';
             }
-            const cost = packs * 5000;
-            crystal -= cost;
+            const { fromFreeSb, netCrystalCost, shopSbPacks } = spendRowSb(packs * 5000);
+            crystal -= netCrystalCost;
+            const blitzNote = fromFreeSb > 0 ? ` [${fmt(fromFreeSb)} Blitz SB]` : '';
             rows.push({
-              week: (r - 1) * 4 + 3, rot: r, event: 'Ammo Bonanza',
+              week: (r - 1) * 4 + 3, rot: r, event: 'Bullseye Loot',
               main: mainTxt,
-              sub: `Claim 110 free, buy ${packs} packs (+${bought}) → Est. bank: ${fmt(abBullets)} bullets`,
-              crystalCost: cost, sbPacks: packs, extGb: 0, endCrystal: crystal
+              sub: `Claim 110 free (Ammo Bonanza), buy ${packs} packs (+${bought})${blitzNote} → Est. bank: ${fmt(abBullets)} bullets`,
+              crystalCost: netCrystalCost, sbPacks: shopSbPacks, extGb: 0, endCrystal: crystal
             });
           }
         }
@@ -1584,6 +2181,35 @@
               week: (r - 1) * 4 + 4, rot: r, event: 'Total Mobilization',
               main: 'Skip crystal spend', sub: 'No Vouchers or Gold Bricks bought',
               crystalCost: 0, sbPacks: 0, vouchers: 0, gbPacks: 0, extGb: 0, endCrystal: crystal
+            });
+          } else if (tmIsCustom) {
+            const c = tmCustomEval;
+            tmCoupons += c.couponsPerEv;
+            const buyParts = [];
+            if (c.vouchers > 0) buyParts.push(`${c.vouchers} Vouchers`);
+            if (c.gbPacks > 0) buyParts.push(`${c.gbPacks} Gold Brick packs`);
+            if (c.extGb > 0) buyParts.push(`${fmt(c.extGb)} Extra Gold Bricks`);
+            const buyLabel = buyParts.length > 0 ? buyParts.join(' + ') : '0 packs';
+            let mainTxt = '';
+            let subTxt = '';
+            if (c.redeemTarget === 0) {
+              const redeemed = tmCoupons;
+              tmCoupons = 0;
+              mainTxt = `SPEND (Custom): Redeem ${fmt(redeemed)} coupons`;
+              subTxt = `Use ${buyLabel} for ${fmt(redeemed)} coupons`;
+            } else if (tmCoupons >= c.redeemTarget) {
+              tmCoupons -= c.redeemTarget;
+              mainTxt = `SPEND (Custom): Redeem → ${c.redeemTarget}-coupon tier!`;
+              subTxt = `Use ${buyLabel}, redeem for ${c.redeemTarget} coupons (${fmt(tmCoupons)} banked)`;
+            } else {
+              mainTxt = `HOLD (Custom): Bank ${buyLabel} (${fmt(tmCoupons)}/${c.redeemTarget} coupons worth)`;
+              subTxt = `Acquire ${buyLabel} & keep in inventory — do NOT convert to coupons yet`;
+            }
+            crystal -= c.crystalCost;
+            rows.push({
+              week: (r - 1) * 4 + 4, rot: r, event: 'Total Mobilization',
+              main: mainTxt, sub: subTxt,
+              crystalCost: c.crystalCost, sbPacks: 0, vouchers: c.vouchers, gbPacks: c.gbPacks, extGb: c.extGb, endCrystal: crystal
             });
           } else {
             const idx = (r - 1) % tmPlan.n;
@@ -1619,7 +2245,9 @@
         }
       }
 
-      const bhSbList = bhPlan.t1PerEv.map((t1, i) => t1 + bhNetT2PerEv[i] * 2);
+      const bhSbList = bhIsCustom
+        ? [bhCustomEval.sbPacks]
+        : bhPlan.t1PerEv.map((t1, i) => t1 + bhNetT2PerEv[i] * 2);
       const bhSbMin = Math.min(...bhSbList);
       const bhSbMax = Math.max(...bhSbList);
 
@@ -1636,6 +2264,8 @@
         bhGbUsed: alloc.bhGb,
         gmGbUsed: alloc.gmGb,
         tmGbUsed: alloc.tmGb,
+        blitzSbUsed: alloc.blitzSbUsed || 0,
+        blitzSbPacksUsed: alloc.blitzSbPacksUsed || 0,
         avgSb: alloc.sbUsed,
         bhAvgSb: alloc.bhAvgSb,
         bhSbRange: bhSbMin === bhSbMax ? `${bhSbMin}` : `${bhSbMin}–${bhSbMax}`,
@@ -1645,25 +2275,27 @@
         avgGb: netAvgGbPacks
       });
       renderCheatSheet({
-        bhActive, bhTarget, bhCycle, bhPlan, bhNetT2PerEv, bhNetT2Total, bhExtGbPerEv, bhExtGbTotal,
-        gmMode, alloc, abMode,
-        tmSkip, tmActive, tmPlan, tmNetVPerEv, tmNetGbPerEv, tmExtGbPerEv, gbForTm: alloc.tmGb
+        bhActive, bhIsCustom, bhCustomEval, bhTarget, bhCycle, bhPlan, bhNetT2PerEv, bhNetT2Total, bhExtGbPerEv, bhExtGbTotal,
+        gmMode, gmIsCustom, gmCustomEval, alloc,
+        abMode, abIsCustom, abCustomEval,
+        tmSkip, tmActive, tmIsCustom, tmCustomEval, tmPlan, tmNetVPerEv, tmNetGbPerEv, tmExtGbPerEv, gbForTm: alloc.tmGb,
+        blitzBullets, blitzSb
       });
-      renderOptionsDialog(rotIncome, extraGb);
+      renderOptionsDialog(rotIncome, extraGb, blitzBullets, blitzSb);
       renderTable(rows);
     }
 
-    function generateTopCandidates(rotIncome, extraGb = 0) {
+    function generateTopCandidates(rotIncome, extraGb = 0, blitzBullets = 0, blitzSb = 0) {
       const effBudget = rotIncome + extraGb * 10;
       const bhChoices = [];
-      const bhSpecs = extraGb >= 10000
-        ? [[5000, 1, 7], [3000, 1, 9], [1800, 1, 5]]
-        : (extraGb >= 2000 ? [[3000, 1, 9], [1800, 1, 5]] : [[3000, 2, 9], [1800, 2, 5]]);
+      const bhSpecs = extraGb >= 2000
+        ? [[3000, 1, 9], [2000, 1, 6], [1400, 1, 4]]
+        : [[3000, 2, 9], [2000, 2, 6], [1400, 2, 4]];
       for (const [target, lo, hi] of bhSpecs) {
         for (let n = lo; n <= hi; n++) {
-          const plan = buildBhPlan(target, n);
-          const lux = ((n - 1) + (target >= 300 ? 1 : 0) + (target >= 1800 ? 3 : 0) + (target >= 5000 ? 5 : 0)) / n;
-          const deco = ((target >= 1000 ? 2 : 0) + (target >= 3000 ? 4 : 0)) / n;
+          const plan = buildBhPlan(target, n, blitzBullets);
+          const lux = ((n - 1) + (target >= 300 ? 1 : 0) + (target >= 1400 ? 3 : 0) + (target >= 3000 ? 5 : 0)) / n;
+          const deco = ((target >= 1000 ? 2 : 0) + (target >= 2000 ? 4 : 0)) / n;
           const t2Pen = ((plan.t2Total * 10000) / n) * 0.00025;
           const risk = getBhJammerRisk(target, n);
           const jammerPen = extraGb >= 10000 ? (risk.tier === 'bad' ? 12 : 0) : (risk.tier === 'bad' ? 55 : (risk.tier === 'warn' ? 6 : 0));
@@ -1709,7 +2341,9 @@
         [200, 1, 95],
         [600, 4, 92],
         [400, 3, 75],
-        [200, 2, 55]
+        [200, 2, 55],
+        [70, 1, 52],
+        [70, 2, 28]
       ].map(([target, n, score]) => {
         const plan = buildTmPlan(target, n);
         const gbTxt = plan.extGbAvg > 0 ? ` + ${fmt(plan.extGbAvg)} GB` : '';
@@ -1733,6 +2367,7 @@
               const alloc = allocateCycleBudget({
                 rotIncome,
                 extraGb,
+                blitzSb,
                 bhActive: true,
                 bhPlan: bh.plan,
                 gmMode: gm.mode,
@@ -1792,12 +2427,13 @@
 
     let currentTopCandidates = [];
 
-    function renderOptionsDialog(rotIncome, extraGb = 0) {
+    function renderOptionsDialog(rotIncome, extraGb = 0, blitzBullets = 0, blitzSb = 0) {
       const titleEl = document.getElementById('options-dialog-title');
       const bodyEl = document.getElementById('options-dialog-body');
+      const blitzNote = blitzSb > 0 ? ` + ${fmt(blitzSb)} Blitz SB` : '';
       const extraNote = extraGb > 0 ? ` + ${fmt(extraGb)} Gold Bricks` : '';
-      titleEl.textContent = `Top 5 Affordable Builds (vs. ${fmt(rotIncome)} Crystal${extraNote} / 4-Wk Cycle)`;
-      currentTopCandidates = generateTopCandidates(rotIncome, extraGb);
+      titleEl.textContent = `Top 5 Affordable Builds (vs. ${fmt(rotIncome)} Crystal${blitzNote}${extraNote} / 4-Wk Cycle)`;
+      currentTopCandidates = generateTopCandidates(rotIncome, extraGb, blitzBullets, blitzSb);
 
       if (currentTopCandidates.length === 0) {
         bodyEl.innerHTML = '<tr><td colspan="8">No preset combinations fit within this crystal &amp; Gold Brick budget. Try adjusting income or clicking "Use Min Needed".</td></tr>';
@@ -1828,19 +2464,67 @@
       return `${n}th`;
     }
 
-    function renderCheatSheet({ bhActive, bhTarget, bhCycle, bhPlan, bhNetT2PerEv, bhNetT2Total, bhExtGbPerEv, bhExtGbTotal, gmMode, alloc, abMode, tmSkip, tmActive, tmPlan, tmNetVPerEv, tmNetGbPerEv, tmExtGbPerEv, gbForTm }) {
+    function renderCheatSheet({ bhActive, bhIsCustom, bhCustomEval, bhTarget, bhCycle, bhPlan, bhNetT2PerEv, bhNetT2Total, bhExtGbPerEv, bhExtGbTotal, gmMode, gmIsCustom, gmCustomEval, alloc, abMode, abIsCustom, abCustomEval, tmSkip, tmActive, tmIsCustom, tmCustomEval, tmPlan, tmNetVPerEv, tmNetGbPerEv, tmExtGbPerEv, gbForTm, blitzBullets = 0, blitzSb = 0 }) {
       const cards = [];
 
       // 1. Bounty Hunter
       if (!bhActive) {
         cards.push({ ev: 'Bounty Hunter', cls: 'ev-bh', empty: true });
+      } else if (bhIsCustom) {
+        const c = bhCustomEval;
+        const whatList = [`Claim ${fmt(c.freeBullets)} free/diamond bullets (${c.freePacks} free + ${c.megaPacks} mega)`];
+        const buyParts = [];
+        if (c.t1 > 0) buyParts.push(`${c.t1} × 5k SB`);
+        if (c.t2 > 0) buyParts.push(`${c.t2} × 10k SB`);
+        if (c.gb2k > 0) buyParts.push(`${c.gb2k} × 2k GB`);
+        if (c.gb5k > 0) buyParts.push(`${c.gb5k} × 5k GB`);
+        whatList.push(buyParts.length > 0 ? `Buy ${buyParts.join(' + ')} (+${fmt(c.boughtBullets)} bullets)` : 'Buy 0 packs');
+        whatList.push('Buy daily Lv.5 Drone Component Chest (80 Bounty Vouchers/day)');
+        const target = c.spendTarget;
+        const whenTxt = target === 0
+          ? `Bank all ${fmt(c.totalBullets)} bullets/event.`
+          : (c.estEvents === 1
+            ? `Every event: spend ${fmt(target)} bullets (${fmt(c.totalBullets)} earned/event).`
+            : (Number.isFinite(c.estEvents)
+              ? `~Every ${ordinal(c.estEvents)} event: spend ${fmt(target)} bullets (spend 300 on save events).`
+              : `Earn ${fmt(c.totalBullets)} bullets/event — increase packs or lower target to hit ${fmt(target)}.`));
+        const luxSpend = (target >= 300 ? 1 : 0) + (target >= 1400 ? 3 : 0) + (target >= 3000 ? 5 : 0);
+        const decoSpend = (target >= 1000 ? 2 : 0) + (target >= 2000 ? 4 : 0);
+        const rewardItems = [
+          `${fmt(c.totalBullets)} Bounty Bullets earned per event (${fmt(c.crystalCost)} crystal${c.extraGb > 0 ? ` + ${fmt(c.extraGb)} GB` : ''})`
+        ];
+        if (target > 0) {
+          rewardItems.push(`${fmt(target)} spend milestone: ${luxSpend}× Luxury Choice Chests${decoSpend > 0 ? ` + ${decoSpend}× UR Decoration Chests` : ''}`);
+        }
+        const customBlocks = [renderCheatSubgroup('Custom Plan:', rewardItems)];
+        const customMerchantData = target === 300 ? BH_SAVE_300_DROPS : BH_JAMMER_RISK[`${target}-1`];
+        if (customMerchantData) {
+          const lbl = `${fmt(target)} spend`;
+          customBlocks.push(renderCheatSubgroup('Wandering Merchant — Free (3/day cap × 2× claims):', [`${lbl}: ${formatBhMerchantFree(customMerchantData)}`]));
+          customBlocks.push(renderCheatSubgroup('Wandering Merchant — Optional Diamonds (2×/trigger):', [`${lbl}: ${formatBhMerchantDiamonds(customMerchantData)}`]));
+          customBlocks.push(renderCheatSubgroup('Wandering Merchant — Optional Silver Bricks (Pack V: 5k SB → 60 Vouchers):', [`${lbl}: ${formatBhMerchantSb(customMerchantData)}`]));
+        }
+        cards.push({
+          ev: 'Bounty Hunter',
+          cls: 'ev-bh',
+          what: whatList,
+          when: whenTxt,
+          rewards: `<div class="cheat-subgroups">${customBlocks.join('')}</div>`
+        });
       } else {
-        const luxSpend = (bhTarget >= 300 ? 1 : 0) + (bhTarget >= 1800 ? 3 : 0) + (bhTarget >= 5000 ? 5 : 0);
-        const decoSpend = (bhTarget >= 1000 ? 2 : 0) + (bhTarget >= 3000 ? 4 : 0);
+        const luxSpend = (bhTarget >= 300 ? 1 : 0) + (bhTarget >= 1400 ? 3 : 0) + (bhTarget >= 3000 ? 5 : 0);
+        const decoSpend = (bhTarget >= 1000 ? 2 : 0) + (bhTarget >= 2000 ? 4 : 0);
         const t1List = bhPlan.t1PerEv.join(' / ');
         const t2Note = bhNetT2Total > 0 ? ` + ${bhNetT2PerEv.join('/')} × 10k` : '';
         const extBhNote = bhExtGbTotal > 0 ? ` + ${bhExtGbPerEv.map(v => fmt(v)).join('/')} Extra Gold Bricks` : '';
-        const whatList = ['Claim 600 free bullets'];
+        const whatList = [
+          blitzBullets > 0
+            ? `Claim ${fmt(600 + blitzBullets)} free/diamond bullets (600 daily + ${fmt(blitzBullets)} Bounty Blitz)`
+            : 'Claim 600 free bullets'
+        ];
+        if (blitzSb > 0) {
+          whatList.push(`Claim +${fmt(blitzSb)} free Silver Bricks from Bounty Blitz (${(blitzSb / 5000).toFixed(1).replace(/\.0$/, '')} free 5k SB packs)`);
+        }
         if (bhCycle > 1) whatList.push('Spend 300 bullets (on save events)');
         if (bhPlan.t1Total + bhNetT2Total > 0) {
           whatList.push(`Buy ${t1List} × 5k${t2Note} silver brick packs${extBhNote}`);
@@ -1862,18 +2546,32 @@
               `${spendLabel}: ${luxSpend}× Luxury Choice Chests + ${decoSpend}× UR Decoration Chests`
             ]
           : [`${spendLabel}: ${luxSpend}× Luxury Choice Chests + ${decoSpend}× UR Decoration Chests`];
-        const merchantItems = bhCycle > 1
+        const merchantFreeItems = bhCycle > 1
           ? [
               `300 spend: ${formatBhMerchantFree(BH_SAVE_300_DROPS)}`,
               `${spendLabel}: ${formatBhMerchantFree(bhRisk)}`
             ]
           : [`${spendLabel}: ${formatBhMerchantFree(bhRisk)}`];
+        const merchantDiaItems = bhCycle > 1
+          ? [
+              `300 spend: ${formatBhMerchantDiamonds(BH_SAVE_300_DROPS)}`,
+              `${spendLabel}: ${formatBhMerchantDiamonds(bhRisk)}`
+            ]
+          : [`${spendLabel}: ${formatBhMerchantDiamonds(bhRisk)}`];
+        const merchantSbItems = bhCycle > 1
+          ? [
+              `300 spend: ${formatBhMerchantSb(BH_SAVE_300_DROPS)}`,
+              `${spendLabel}: ${formatBhMerchantSb(bhRisk)}`
+            ]
+          : [`${spendLabel}: ${formatBhMerchantSb(bhRisk)}`];
         const rewardBlocks = [renderCheatSubgroup('Milestones:', milestoneItems)];
         if (bhCycle > 1) {
           rewardBlocks.push(renderCheatSubgroup('Expected Game Rewards (300 spend):', formatBhDropsRows(BH_SAVE_300_DROPS)));
         }
         rewardBlocks.push(renderCheatSubgroup(`Expected Game Rewards (${spendLabel}):`, formatBhDropsRows(bhRisk)));
-        rewardBlocks.push(renderCheatSubgroup('Expected Wandering Merchant:', merchantItems));
+        rewardBlocks.push(renderCheatSubgroup('Wandering Merchant — Free (3/day cap × 2× claims):', merchantFreeItems));
+        rewardBlocks.push(renderCheatSubgroup('Wandering Merchant — Optional Diamonds (2×/trigger):', merchantDiaItems));
+        rewardBlocks.push(renderCheatSubgroup('Wandering Merchant — Optional Silver Bricks (Pack V: 5k SB → 60 Vouchers):', merchantSbItems));
         const rewardsHtml = `<div class="cheat-subgroups">${rewardBlocks.join('')}</div>`;
         cards.push({
           ev: 'Bounty Hunter',
@@ -1885,8 +2583,49 @@
       }
 
       // 2. Glittering Market
-      if (!gmMode) {
+      if (!gmIsCustom && !gmMode) {
         cards.push({ ev: 'Glittering Market', cls: 'ev-gm', empty: true });
+      } else if (gmIsCustom) {
+        const c = gmCustomEval;
+        const gmParts = [];
+        if (c.t1 > 0) gmParts.push(`${c.t1} × 5k SB`);
+        if (c.t2 > 0) gmParts.push(`${c.t2} × 10k SB`);
+        if (c.gb2k > 0) gmParts.push(`${c.gb2k} × 2k GB`);
+        if (c.gb5k > 0) gmParts.push(`${c.gb5k} × 5k GB`);
+        if (c.gb10k > 0) gmParts.push(`${c.gb10k} × 10k GB`);
+        const gmWhat = [
+          `Claim ${fmt(c.freeCoins)} free coins (${c.freeDays} day${c.freeDays === 1 ? '' : 's'})`,
+          gmParts.length > 0 ? `Buy ${gmParts.join(' + ')} (+${fmt(c.boughtCoins)} coins)` : 'Buy 0 packs'
+        ];
+        const milestones = [];
+        if (c.milestone >= 100) milestones.push('10× UR Hero Shards (100)');
+        if (c.milestone >= 400) milestones.push('1× UR Decoration Chest (400)');
+        if (c.milestone >= 1000) milestones.push('1× Lv.5 Drone Component Chest (1,000)');
+        if (c.milestone >= 4000) milestones.push('200× Drone Parts (4,000)');
+        if (c.milestone >= 6000) milestones.push('1,000× Universal Decor Components (6,000)');
+        if (milestones.length === 0) milestones.push('Below 100 milestone');
+        const currencyRows = [`${fmt(c.totalCoins)} Glittering Coins per event`];
+        if (c.totalCoins > 0 && c.totalCoins < 4000) {
+          const evsForSkin = Math.ceil(4000 / c.totalCoins);
+          currencyRows.push(`Base Skin (4,000 coins): ${evsForSkin} events (${fmt(evsForSkin * c.totalCoins)} coins)`);
+        }
+        const gmBlocks = [
+          renderCheatSubgroup('Milestones:', milestones),
+          renderCheatSubgroup('Event Currency:', currencyRows)
+        ];
+        const gmElq = getElqMilestoneRewards(c.extraGb);
+        if (gmElq) {
+          gmBlocks.push(renderCheatSubgroup(`Energy Loot Quest (${fmt(gmElq.pts)} pts):`, gmElq.rewards));
+        }
+        cards.push({
+          ev: 'Glittering Market',
+          cls: 'ev-gm',
+          what: gmWhat,
+          when: c.milestone > 0
+            ? `Every event: hit ${fmt(c.milestone)} milestone; spend or bank ${fmt(c.totalCoins)} shop coins.`
+            : `Every event: collect ${fmt(c.totalCoins)} shop coins.`,
+          rewards: `<div class="cheat-subgroups">${gmBlocks.join('')}</div>`
+        });
       } else {
         const gmMap = {
           '6000-every': {
@@ -1961,9 +2700,36 @@
         });
       }
 
-      // 3. Ammo Bonanza
-      if (!abMode) {
-        cards.push({ ev: 'Ammo Bonanza', cls: 'ev-ab', empty: true });
+      // 3. Bullseye Loot
+      if (!abIsCustom && !abMode) {
+        cards.push({ ev: 'Bullseye Loot', cls: 'ev-ab', empty: true });
+      } else if (abIsCustom) {
+        const c = abCustomEval;
+        const abWhat = [
+          `Complete Daily Ammo Bonanza Tasks: ${fmt(c.freeBullets)} free bullets (${c.freeDays} day${c.freeDays === 1 ? '' : 's'})`,
+          c.t1 > 0 ? `Buy ${c.t1} × 5k silver brick packs (+${c.t1 * 10} bullets)` : 'Buy 0 silver brick packs'
+        ];
+        const goalDesc = {
+          'r1': 'Reach Round 1 Level 20 (~127 avg bullets).',
+          'r1-r2': 'Reach Round 1 Level 20 (~127 avg), push Round 2 Level 20 when 262+ banked.',
+          'r2': 'Save bullets until 262+ to push Round 2 Level 20.',
+          'r3': 'Save bullets until 398+ to push Round 3 Level 20.',
+          'r5': 'Save bullets until 668+ to push Round 5 Level 20.',
+          'save': 'Bank all bullets for a future push.'
+        };
+        const abBlocks = [
+          renderCheatSubgroup('Custom Plan:', [
+            `${fmt(c.totalBullets)} bullets earned per event (${fmt(c.crystalCost)} crystal)`,
+            'Round 1 Lvl 20 (~127 avg): 2× Mythic Blueprints + 48,286 Ore'
+          ])
+        ];
+        cards.push({
+          ev: 'Bullseye Loot',
+          cls: 'ev-ab',
+          what: abWhat,
+          when: goalDesc[c.goal] || goalDesc.r1,
+          rewards: `<div class="cheat-subgroups">${abBlocks.join('')}</div>`
+        });
       } else {
         const abBaseRewards = [
           '1,000 Ore',
@@ -2014,7 +2780,7 @@
           ]));
         }
         cards.push({
-          ev: 'Ammo Bonanza',
+          ev: 'Bullseye Loot',
           cls: 'ev-ab',
           what: a.what,
           when: a.when,
@@ -2025,6 +2791,33 @@
       // 4. Total Mobilization
       if (!tmSkip && !tmActive) {
         cards.push({ ev: 'Total Mobilization', cls: 'ev-tm', empty: true });
+      } else if (tmIsCustom) {
+        const c = tmCustomEval;
+        const tmParts = [];
+        if (c.vouchers > 0) tmParts.push(`${c.vouchers} Vouchers`);
+        if (c.gbPacks > 0) tmParts.push(`${c.gbPacks} Gold Brick packs`);
+        if (c.extGb > 0) tmParts.push(`${fmt(c.extGb)} Extra Gold Bricks`);
+        const tmWhat = [tmParts.length > 0 ? `Acquire ${tmParts.join(' + ')}` : 'Acquire 0 packs'];
+        if (c.redeemTarget > 0 && c.couponsPerEv < c.redeemTarget) {
+          tmWhat.push('Hold in inventory until target reached (do not redeem early)');
+        }
+        const tmBlocks = [
+          renderCheatSubgroup('Custom Plan:', [
+            `${fmt(c.couponsPerEv)} Mobilization Coupons worth/event (${fmt(c.crystalCost)} crystal${c.extGb > 0 ? ` + ${fmt(c.extGb)} GB` : ''})`,
+            c.redeemTarget > 0
+              ? `Redeem target: ${c.redeemTarget} coupons${c.couponsPerEv > 0 ? ` (~every ${Math.ceil(c.redeemTarget / c.couponsPerEv)} event${Math.ceil(c.redeemTarget / c.couponsPerEv) === 1 ? '' : 's'})` : ''}`
+              : 'Redeem exact acquired coupons every event'
+          ])
+        ];
+        cards.push({
+          ev: 'Total Mobilization',
+          cls: 'ev-tm',
+          what: tmWhat,
+          when: c.redeemTarget > 0
+            ? `Redeem banked resources whenever you reach ${c.redeemTarget} coupons.`
+            : `Every event: redeem ${fmt(c.couponsPerEv)} coupons in the Total Mobilization Market.`,
+          rewards: `<div class="cheat-subgroups">${tmBlocks.join('')}</div>`
+        });
       } else if (tmSkip) {
         cards.push({
           ev: 'Total Mobilization',
@@ -2052,6 +2845,12 @@
             currency: ['360 total coupons to spend in Total Mobilization Market (200 base + 160 milestone)'],
             elqTitle: 'Energy Loot Quest (1,000 pts):',
             elq: ['5× Legendary Blueprints', '2,000 Diamonds', '40× UR Hero Shards', '5,000 Skill Medals', '5,000 Ore', '12× Gold SSR Chests']
+          },
+          70: {
+            milestones: ['+60 bonus Mobilization Coupons (+20 at 20, +40 at 70)'],
+            currency: ['130 total coupons to spend in Total Mobilization Market (70 base + 60 milestone)'],
+            elqTitle: 'Energy Loot Quest (300 pts):',
+            elq: ['20× UR Hero Shards', '1,500 Skill Medals', '1,500 Ore', '6× Gold SSR Chests']
           }
         };
         const t = tmRewardsMap[tmPlan.target];
@@ -2115,7 +2914,7 @@
       `;
     }
 
-    function renderGauges({ rotIncome, extraGbBudget, avgSpend, bhAvgCost, gmAvgCost, abAvgCost, tmAvgCost, extraGbUsed, bhGbUsed, gmGbUsed, tmGbUsed, avgSb, bhAvgSb, bhSbRange, gmSb, abSb, avgVouchers, avgGb }) {
+    function renderGauges({ rotIncome, extraGbBudget, avgSpend, bhAvgCost, gmAvgCost, abAvgCost, tmAvgCost, extraGbUsed, bhGbUsed, gmGbUsed, tmGbUsed, blitzSbUsed = 0, blitzSbPacksUsed = 0, avgSb, bhAvgSb, bhSbRange, gmSb, abSb, avgVouchers, avgGb }) {
       const diff = rotIncome - avgSpend;
       const crystalStatus = diff >= 20000 ? ['Healthy Buffer', 'ok'] : (diff >= 0 ? ['Tight', 'warn'] : ['Over Budget', 'bad']);
       const sbStatus = avgSb <= 40 ? ['Safe', 'ok'] : (avgSb <= 50 ? ['Near Cap', 'warn'] : ['Over Cap', 'bad']);
@@ -2137,8 +2936,9 @@
         <div class="gauge-breakdown">
           <span>Bounty Hunter: <strong>${fmt(bhAvgCost)}</strong></span>
           <span>Glittering Market: <strong>${fmt(gmAvgCost)}</strong></span>
-          <span>Ammo Bonanza: <strong>${fmt(abAvgCost)}</strong></span>
+          <span>Bullseye Loot: <strong>${fmt(abAvgCost)}</strong></span>
           <span>Total Mobilization: <strong>${fmt(tmAvgCost)}</strong></span>
+          ${blitzSbUsed > 0 ? `<span class="pos">Bounty Blitz SB: <strong>-${fmt(blitzSbUsed)}</strong></span>` : ''}
         </div>
       `;
 
@@ -2154,7 +2954,8 @@
         <div class="gauge-breakdown">
           <span>Bounty Hunter: <strong>${bhAvgSb.toFixed(1)} (${bhSbRange})</strong></span>
           <span>Glittering Market: <strong>${gmSb}</strong></span>
-          <span>Ammo Bonanza: <strong>${abSb}</strong></span>
+          <span>Bullseye Loot: <strong>${abSb}</strong></span>
+          ${blitzSbPacksUsed > 0 ? `<span class="pos">Bounty Blitz Free: <strong>-${blitzSbPacksUsed.toFixed(1).replace(/\.0$/, '')}</strong></span>` : ''}
         </div>
       `;
 
@@ -2203,7 +3004,7 @@
     const EVENT_CLASS = {
       'Bounty Hunter': 'ev-bh',
       'Glittering Market': 'ev-gm',
-      'Ammo Bonanza': 'ev-ab',
+      'Bullseye Loot': 'ev-ab',
       'Total Mobilization': 'ev-tm'
     };
 
@@ -2251,6 +3052,8 @@
           incAtk: els.incAtk.value,
           incBoss: els.incBoss.value,
           incFactory: els.incFactory.value,
+          incBlitzBullets: els.incBlitzBullets.value,
+          incBlitzSb: els.incBlitzSb.value,
           startingCrystal: els.startingCrystal.value,
           extraGb: els.extraGb.value,
           horizonRotations: els.horizonRotations.value,
@@ -2260,6 +3063,9 @@
           abMode: els.abMode.value,
           tmTarget: els.tmTarget.value,
           tmPace: els.tmPace.value,
+          customConfigs,
+          customCustomized,
+          customActive,
           themeMode
         }));
       } catch (_) {}
@@ -2278,15 +3084,41 @@
         if (s.incAtk !== undefined) els.incAtk.value = s.incAtk;
         if (s.incBoss !== undefined) els.incBoss.value = s.incBoss;
         if (s.incFactory !== undefined) els.incFactory.value = s.incFactory;
+        if (s.incBlitzBullets !== undefined) els.incBlitzBullets.value = s.incBlitzBullets;
+        if (s.incBlitzSb !== undefined) els.incBlitzSb.value = s.incBlitzSb;
         if (s.startingCrystal !== undefined) els.startingCrystal.value = s.startingCrystal;
         if (s.extraGb !== undefined) els.extraGb.value = fmt(Number(String(s.extraGb).replace(/[^\d]/g, '')) || 0);
         if (s.horizonRotations !== undefined) els.horizonRotations.value = s.horizonRotations;
-        els.bhTarget.value = s.bhTarget ?? '';
-        populateBhCycles(s.bhCycle ?? '');
-        els.gmMode.value = s.gmMode ?? '';
-        els.abMode.value = s.abMode ?? '';
-        els.tmTarget.value = s.tmTarget ?? '';
-        populateTmPaces(s.tmPace ?? '');
+        const migrateBh = v => (v === '5000' ? '3000' : (v === '1800' ? '1400' : (v === 'custom' ? '' : (v ?? ''))));
+        els.bhTarget.value = migrateBh(s.bhTarget);
+        populateBhCycles(s.bhCycle === 'custom' ? '' : (s.bhCycle ?? ''));
+        els.gmMode.value = s.gmMode === 'custom' ? '' : (s.gmMode ?? '');
+        els.abMode.value = s.abMode === 'custom' ? '' : (s.abMode ?? '');
+        els.tmTarget.value = s.tmTarget === 'custom' ? '' : (s.tmTarget ?? '');
+        populateTmPaces(s.tmPace === 'custom' ? '' : (s.tmPace ?? ''));
+        if (s.customConfigs && typeof s.customConfigs === 'object') {
+          const defs = cloneCustomDefaults();
+          customConfigs = {
+            bh: Object.assign(defs.bh, s.customConfigs.bh || {}),
+            gm: Object.assign(defs.gm, s.customConfigs.gm || {}),
+            ab: Object.assign(defs.ab, s.customConfigs.ab || {}),
+            tm: Object.assign(defs.tm, s.customConfigs.tm || {})
+          };
+          if (customConfigs.bh.spendTarget === 5000) customConfigs.bh.spendTarget = 3000;
+          if (customConfigs.bh.spendTarget === 1800) customConfigs.bh.spendTarget = 1400;
+        }
+        if (s.customCustomized && typeof s.customCustomized === 'object') {
+          customCustomized = Object.assign({ bh: false, gm: false, ab: false, tm: false }, s.customCustomized);
+        }
+        customActive = Object.assign(
+          {
+            bh: s.bhTarget === 'custom',
+            gm: s.gmMode === 'custom',
+            ab: s.abMode === 'custom',
+            tm: s.tmTarget === 'custom'
+          },
+          s.customActive && typeof s.customActive === 'object' ? s.customActive : {}
+        );
         applyTheme(s.themeMode || 'auto');
       } catch (_) {
         populateBhCycles('');
@@ -2300,6 +3132,8 @@
       els.incAtk.value = '15,000';
       els.incBoss.value = '6,000';
       els.incFactory.value = '8,232';
+      els.incBlitzBullets.value = '480';
+      els.incBlitzSb.value = '30,000';
       els.startingCrystal.value = '0';
       els.extraGb.value = '0';
       els.horizonRotations.value = '6';
@@ -2309,6 +3143,9 @@
       els.abMode.value = '';
       els.tmTarget.value = '';
       populateTmPaces('');
+      customConfigs = cloneCustomDefaults();
+      customCustomized = { bh: false, gm: false, ab: false, tm: false };
+      customActive = { bh: false, gm: false, ab: false, tm: false };
       computeSchedule();
     }
 
@@ -2355,6 +3192,7 @@
       els.abMode.value = c.ab.mode;
       els.tmTarget.value = String(c.tm.target);
       populateTmPaces(c.tm.n);
+      customActive = { bh: false, gm: false, ab: false, tm: false };
       saveState();
       computeSchedule();
       optionsDialog.close();
@@ -2375,14 +3213,320 @@
       });
     }
 
+    const customDialog = document.getElementById('custom-event-dialog');
+    const customDialogTitle = document.getElementById('custom-dialog-title');
+    const customDialogSubtitle = document.getElementById('custom-dialog-subtitle');
+    const customDialogRows = document.getElementById('custom-dialog-rows');
+    const customDialogGoal = document.getElementById('custom-dialog-goal');
+    const customDialogPreview = document.getElementById('custom-dialog-preview');
+
+    const CUSTOM_DIALOG_SPECS = {
+      bh: {
+        title: 'Custom Pack Plan — Bounty Hunter',
+        subtitle: 'Choose per-event free claims, Silver Brick packs, and Gold Brick packs (6-day event).',
+        rows: [
+          { key: 'freePacks', name: 'Daily Free Bounty Bullet Pack', meta: '+10 bullets each • Free (Daily ×2, max 12/event)', min: 0, max: 12, step: 1 },
+          { key: 'megaPacks', name: 'Daily Mega Sale Bounty Bullet Pack', meta: '+20 bullets each • 500 Diamonds (Daily ×4, max 24/event)', min: 0, max: 24, step: 1 },
+          { key: 'blitzDays', name: 'Bounty Blitz Daily Tasks (Free)', meta: '+80 bullets & +5,000 SB/day • Free tasks (max 6 days = 480 bullets)', min: 0, max: 6, step: 1 },
+          { key: 't1', name: 'Bounty Bullet Value Pack II (5k SB)', meta: '+80 bullets • 5,000 Crystal / 1 SB pack (max 6/event)', min: 0, max: 6, step: 1 },
+          { key: 't2', name: 'Bounty Bullet Value Pack III (10k SB)', meta: '+100 bullets • 10,000 Crystal / 2 SB packs (max 6/event)', min: 0, max: 6, step: 1 },
+          { key: 'gb2k', name: 'Daily Premium Bounty Bullet Pack (2k GB)', meta: '+200 bullets • 2,000 Gold Bricks (Daily ×1, max 6/event)', min: 0, max: 6, step: 1 },
+          { key: 'gb5k', name: 'Daily Luxury Bounty Bullet Pack (5k GB)', meta: '+500 bullets • 5,000 Gold Bricks (Daily ×1, max 6/event)', min: 0, max: 6, step: 1 }
+        ],
+        goal: {
+          key: 'spendTarget',
+          label: 'Bullet Spend Milestone Target',
+          options: [
+            { value: '3000', label: '3,000 Milestone — Tier 5 Max (spend 300 on save events)' },
+            { value: '2000', label: '2,000 Milestone — Tier 4 (spend 300 on save events)' },
+            { value: '1400', label: '1,400 Milestone — Tier 3 (spend 300 on save events)' },
+            { value: '1000', label: '1,000 Milestone — Tier 2 (spend 300 on save events)' },
+            { value: '300', label: '300 Milestone (spend every event)' },
+            { value: '0', label: 'Bank only (0 spent)' }
+          ]
+        }
+      },
+      gm: {
+        title: 'Custom Pack Plan — Glittering Market',
+        subtitle: 'Mix free claims, Silver Brick packs, and Gold Brick packs to hit any exact coin total per event.',
+        rows: [
+          { key: 'freeDays', name: 'Free Daily Claims', meta: '+60 coins/day • Free (max 6 days = 360 coins)', min: 0, max: 6, step: 1 },
+          { key: 't1', name: 'Glitter Coin Value Pack II (5k SB)', meta: '+80 coins • 5,000 Crystal / 1 SB pack (max 6/event)', min: 0, max: 6, step: 1 },
+          { key: 't2', name: 'Glitter Coin Value Pack III (10k SB)', meta: '+100 coins • 10,000 Crystal / 2 SB packs (max 15/event)', min: 0, max: 15, step: 1 },
+          { key: 'gb2k', name: 'Premium Glitter Coin Pack (2k GB)', meta: '+200 coins • 2,000 Gold Bricks / +200 ELQ pts (max 5/event)', min: 0, max: 5, step: 1 },
+          { key: 'gb5k', name: 'Luxury Glitter Coin Pack (5k GB)', meta: '+500 coins • 5,000 Gold Bricks / +500 ELQ pts (max 2/event)', min: 0, max: 2, step: 1 },
+          { key: 'gb10k', name: 'Supreme Glitter Coin Pack (10k GB)', meta: '+1,000 coins • 10,000 Gold Bricks / +1,000 ELQ pts (max 2/event)', min: 0, max: 2, step: 1 }
+        ],
+        goal: null
+      },
+      ab: {
+        title: 'Custom Pack Plan — Bullseye Loot',
+        subtitle: 'Choose daily Ammo Bonanza tasks and 5k Silver Brick packs (5-day event; no Gold Brick packs).',
+        rows: [
+          { key: 'freeDays', name: 'Complete Daily Ammo Bonanza Tasks', meta: '+22 bullets/day • Free (max 5 days = 110 bullets)', min: 0, max: 5, step: 1 },
+          { key: 't1', name: 'Loot Special Ammo Pack II (5k SB)', meta: '+10 bullets • 5,000 Crystal / 1 SB pack (max 5/event)', min: 0, max: 5, step: 1 }
+        ],
+        goal: {
+          key: 'goal',
+          label: 'Bullet Spend Goal',
+          options: [
+            { value: 'r1', label: 'Round 1 Level 20 (~127 avg bullets)' },
+            { value: 'r1-r2', label: 'Round 1 + Push Round 2 when 262+ banked' },
+            { value: 'r2', label: 'Save for Round 2 Level 20 (~262 avg bullets)' },
+            { value: 'r3', label: 'Save for Round 3 Level 20 (~398 avg bullets)' },
+            { value: 'r5', label: 'Save for Round 5 Level 20 (~668 avg bullets)' },
+            { value: 'save', label: 'Bank only (0 spent)' }
+          ]
+        }
+      },
+      tm: {
+        title: 'Custom Pack Plan — Total Mobilization',
+        subtitle: 'Each Voucher, Crystal Gold Brick pack, or 500 Extra Gold Bricks grants 10 Mobilization Coupons (670/event pack cap).',
+        rows: [
+          { key: 'vouchers', name: 'Mobilization Vouchers (Crystal Shop)', meta: '+10 coupons worth • 5,000 Crystal each (max 20/month)', min: 0, max: 20, step: 1 },
+          { key: 'gbPacks', name: 'Gold Brick Packs (Crystal Shop)', meta: '+10 coupons worth • 5,000 Crystal / 500 GB (max 24/month)', min: 0, max: 24, step: 1 },
+          { key: 'extUnits', name: 'Extra Gold Bricks (500 GB units)', meta: '+10 coupons worth • 500 Extra GB per unit (max 67/event)', min: 0, max: 67, step: 1 }
+        ],
+        goal: {
+          key: 'redeemTarget',
+          label: 'Redeem Milestone Target',
+          options: [
+            { value: '600', label: '600 Coupons (bank until 600)' },
+            { value: '400', label: '400 Coupons (bank until 400)' },
+            { value: '200', label: '200 Coupons (bank until 200)' },
+            { value: '70', label: '70 Coupons — Tier 2 (bank until 70)' },
+            { value: '0', label: 'Redeem exact acquired every event' }
+          ]
+        }
+      }
+    };
+
+    let activeCustomEv = null;
+    let activeCustomDraft = null;
+
+    function renderCustomDialogPreview() {
+      if (!activeCustomEv || !activeCustomDraft) return;
+      const ev = activeCustomEv;
+      let items = [];
+      let note = '';
+      if (ev === 'gm') {
+        const c = evalCustomGm(activeCustomDraft);
+        const elq = getElqMilestoneRewards(c.extraGb);
+        items = [
+          { label: 'Coins / Event', val: `${fmt(c.totalCoins)} coins` },
+          { label: 'Milestone Hit', val: c.milestone > 0 ? `${fmt(c.milestone)} Milestone` : 'Below 100' },
+          { label: 'Crystal Cost', val: `${fmt(c.crystalCost)} (${c.sbPacks} SB)` },
+          { label: 'Extra Gold Bricks', val: c.extraGb > 0 ? `${fmt(c.extraGb)} (~$${fmt(c.extraGb / 100)})` : '0 GB' }
+        ];
+        const noteParts = [];
+        if (c.totalCoins > 0 && c.totalCoins < 4000) {
+          const evs = Math.ceil(4000 / c.totalCoins);
+          noteParts.push(`Base Skin (4,000 coins): ${evs} event${evs === 1 ? '' : 's'} → ${fmt(evs * c.totalCoins)} coins`);
+        }
+        if (elq) noteParts.push(`ELQ: ${fmt(elq.pts)} pts`);
+        note = noteParts.join(' • ');
+      } else if (ev === 'bh') {
+        const c = evalCustomBh(activeCustomDraft);
+        items = [
+          { label: 'Bullets / Event', val: `${fmt(c.totalBullets)} bullets` },
+          { label: 'Crystal Cost', val: `${fmt(c.crystalCost)} (${c.sbPacks} SB)` },
+          { label: 'Extra Gold Bricks', val: c.extraGb > 0 ? `${fmt(c.extraGb)} (~$${fmt(c.extraGb / 100)})` : '0 GB' },
+          { label: 'Target Cadence', val: c.spendTarget === 0 ? 'Bank only' : (Number.isFinite(c.estEvents) ? `~Every ${c.estEvents} event${c.estEvents === 1 ? '' : 's'}` : 'Needs more bullets') }
+        ];
+      } else if (ev === 'ab') {
+        const c = evalCustomAb(activeCustomDraft);
+        items = [
+          { label: 'Bullets / Event', val: `${fmt(c.totalBullets)} bullets` },
+          { label: 'Crystal Cost', val: `${fmt(c.crystalCost)} (${c.sbPacks} SB)` }
+        ];
+      } else if (ev === 'tm') {
+        const c = evalCustomTm(activeCustomDraft);
+        items = [
+          { label: 'Coupons / Event', val: `${fmt(c.couponsPerEv)} coupons` },
+          { label: 'Crystal Cost', val: `${fmt(c.crystalCost)} (${c.vouchers}V + ${c.gbPacks}GB)` },
+          { label: 'Extra Gold Bricks', val: c.extGb > 0 ? `${fmt(c.extGb)} (~$${fmt(c.extGb / 100)})` : '0 GB' }
+        ];
+        if (c.totalUnits > 67) {
+          note = `Note: ${c.couponsPerEv} coupons exceeds the 670/event Preparation Pack cap (extra Vouchers/GB packs can be banked in inventory).`;
+        }
+      }
+      customDialogPreview.innerHTML = items.map(i => `
+        <div class="custom-preview-item">
+          <span class="custom-preview-label">${i.label}</span>
+          <span class="custom-preview-val">${i.val}</span>
+        </div>
+      `).join('') + (note ? `<div class="custom-preview-note">${note}</div>` : '');
+    }
+
+    function openCustomDialog(ev) {
+      const spec = CUSTOM_DIALOG_SPECS[ev];
+      if (!spec) return;
+      if (!customActive[ev]) {
+        seedCustomFromPreset(ev);
+      }
+      activeCustomEv = ev;
+      activeCustomDraft = Object.assign({}, customConfigs[ev]);
+
+      customDialogTitle.textContent = spec.title;
+      customDialogSubtitle.textContent = spec.subtitle;
+
+      customDialogRows.innerHTML = spec.rows.map(r => `
+        <div class="custom-row">
+          <div class="custom-row-info">
+            <span class="custom-row-name">${r.name}</span>
+            <span class="custom-row-meta">${r.meta}</span>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-dec" data-key="${r.key}" data-min="${r.min}" data-max="${r.max}" data-step="${r.step}" aria-label="Decrease ${r.name}">&minus;</button>
+            <input type="number" class="step-input" data-key="${r.key}" min="${r.min}" max="${r.max}" step="${r.step}" value="${activeCustomDraft[r.key] ?? 0}">
+            <button type="button" class="step-inc" data-key="${r.key}" data-min="${r.min}" data-max="${r.max}" data-step="${r.step}" aria-label="Increase ${r.name}">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      if (spec.goal) {
+        const g = spec.goal;
+        customDialogGoal.innerHTML = `
+          <label for="custom-goal-select">${g.label}</label>
+          <select id="custom-goal-select">
+            ${g.options.map(o => `<option value="${o.value}"${String(activeCustomDraft[g.key]) === o.value ? ' selected' : ''}>${o.label}</option>`).join('')}
+          </select>
+        `;
+        const goalSel = document.getElementById('custom-goal-select');
+        goalSel.addEventListener('change', () => {
+          activeCustomDraft[g.key] = g.key === 'goal' ? goalSel.value : Number(goalSel.value);
+          renderCustomDialogPreview();
+        });
+      } else {
+        customDialogGoal.innerHTML = '';
+      }
+
+      renderCustomDialogPreview();
+      customDialog.showModal();
+    }
+
+    customDialogRows.addEventListener('click', e => {
+      const btn = e.target.closest('.step-dec, .step-inc');
+      if (!btn || !activeCustomDraft) return;
+      const key = btn.dataset.key;
+      const min = Number(btn.dataset.min);
+      const max = Number(btn.dataset.max);
+      const step = Number(btn.dataset.step) || 1;
+      const cur = Number(activeCustomDraft[key]) || 0;
+      const next = clampInt(cur + (btn.classList.contains('step-inc') ? step : -step), min, max);
+      activeCustomDraft[key] = next;
+      const input = customDialogRows.querySelector(`.step-input[data-key="${key}"]`);
+      if (input) input.value = String(next);
+      renderCustomDialogPreview();
+    });
+
+    customDialogRows.addEventListener('input', e => {
+      const input = e.target.closest('.step-input');
+      if (!input || !activeCustomDraft) return;
+      const key = input.dataset.key;
+      const min = Number(input.min);
+      const max = Number(input.max);
+      activeCustomDraft[key] = clampInt(input.value, min, max);
+      renderCustomDialogPreview();
+    });
+
+    document.getElementById('custom-dialog-clear').addEventListener('click', () => {
+      if (!activeCustomEv || !activeCustomDraft) return;
+      const spec = CUSTOM_DIALOG_SPECS[activeCustomEv];
+      for (const r of spec.rows) {
+        activeCustomDraft[r.key] = 0;
+        const input = customDialogRows.querySelector(`.step-input[data-key="${r.key}"]`);
+        if (input) input.value = '0';
+      }
+      renderCustomDialogPreview();
+    });
+
+    document.getElementById('custom-dialog-cancel').addEventListener('click', () => {
+      customDialog.close('cancel');
+    });
+
+    document.getElementById('custom-dialog-apply').addEventListener('click', () => {
+      if (!activeCustomEv || !activeCustomDraft) return;
+      customConfigs[activeCustomEv] = Object.assign({}, activeCustomDraft);
+      customCustomized[activeCustomEv] = true;
+      customActive[activeCustomEv] = true;
+      saveState();
+      computeSchedule();
+      customDialog.close('apply');
+    });
+
+    customDialog.addEventListener('close', () => {
+      activeCustomEv = null;
+      activeCustomDraft = null;
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      customDialog.addEventListener('click', event => {
+        if (event.target !== customDialog) return;
+        const rect = customDialog.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (isDialogContent) return;
+        customDialog.close();
+      });
+    }
+
+    els.editCustomBh.addEventListener('click', () => openCustomDialog('bh'));
+    els.editCustomGm.addEventListener('click', () => openCustomDialog('gm'));
+    els.editCustomAb.addEventListener('click', () => openCustomDialog('ab'));
+    els.editCustomTm.addEventListener('click', () => openCustomDialog('tm'));
+
+    [
+      ['bh', els.clearCustomBh],
+      ['gm', els.clearCustomGm],
+      ['ab', els.clearCustomAb],
+      ['tm', els.clearCustomTm]
+    ].forEach(([ev, btn]) => {
+      btn.addEventListener('click', () => {
+        customActive[ev] = false;
+        saveState();
+        computeSchedule();
+      });
+    });
+
     els.bhTarget.addEventListener('change', () => {
+      customActive.bh = false;
       populateBhCycles(els.bhCycle.value);
       saveState();
       computeSchedule();
     });
 
+    els.bhCycle.addEventListener('change', () => {
+      customActive.bh = false;
+      saveState();
+      computeSchedule();
+    });
+
+    els.gmMode.addEventListener('change', () => {
+      customActive.gm = false;
+      saveState();
+      computeSchedule();
+    });
+
+    els.abMode.addEventListener('change', () => {
+      customActive.ab = false;
+      saveState();
+      computeSchedule();
+    });
+
     els.tmTarget.addEventListener('change', () => {
+      customActive.tm = false;
       populateTmPaces(els.tmPace.value);
+      saveState();
+      computeSchedule();
+    });
+
+    els.tmPace.addEventListener('change', () => {
+      customActive.tm = false;
       saveState();
       computeSchedule();
     });
@@ -2406,6 +3550,8 @@
       [els.incAtk, 15000],
       [els.incBoss, 30000],
       [els.incFactory, 8232],
+      [els.incBlitzBullets, 2000],
+      [els.incBlitzSb, 100000],
       [els.startingCrystal, Infinity],
       [els.extraGb, Infinity]
     ].forEach(([el, maxVal]) => {
@@ -2415,7 +3561,13 @@
       });
     });
 
-    [els.incVs, els.incAtk, els.incBoss, els.incFactory, els.startingCrystal, els.extraGb, els.horizonRotations, els.bhCycle, els.gmMode, els.abMode, els.tmPace].forEach(el => {
+    els.incBlitzBullets.addEventListener('input', () => {
+      populateBhCycles(els.bhCycle.value);
+      saveState();
+      computeSchedule();
+    });
+
+    [els.incVs, els.incAtk, els.incBoss, els.incFactory, els.incBlitzSb, els.startingCrystal, els.extraGb, els.horizonRotations, els.bhCycle, els.tmPace].forEach(el => {
       el.addEventListener('input', () => {
         saveState();
         computeSchedule();
