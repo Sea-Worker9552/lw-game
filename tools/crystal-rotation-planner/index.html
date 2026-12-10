@@ -152,6 +152,7 @@
       background: var(--surface);
       color: var(--text);
       transition: border-color 0.15s, background-color 0.15s;
+      touch-action: manipulation;
     }
 
     button:hover { border-color: var(--accent); }
@@ -225,6 +226,7 @@
 
     .inline-field {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
     }
@@ -263,6 +265,7 @@
       display: grid;
       gap: 0.65rem;
       align-content: start;
+      min-inline-size: 0;
     }
 
     legend {
@@ -274,6 +277,7 @@
     .field {
       display: grid;
       gap: 0.25rem;
+      min-inline-size: 0;
     }
 
     label {
@@ -293,6 +297,7 @@
       background: var(--surface-alt);
       color: var(--text);
       inline-size: 100%;
+      touch-action: manipulation;
     }
 
     .hint {
@@ -440,8 +445,25 @@
 
     .table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 0.5rem;
+    }
+
+    .schedule-table td.action-cell {
+      min-inline-size: 185px;
+    }
+
+    .schedule-table th:first-child,
+    .schedule-table td:first-child {
+      white-space: nowrap;
+    }
+
+    .mobile-scroll-hint {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
     }
 
     table {
@@ -609,6 +631,9 @@
       padding: 1.25rem;
       max-inline-size: min(96vw, 1080px);
       inline-size: 100%;
+      max-block-size: min(92vh, 92dvh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
@@ -790,6 +815,7 @@
     }
 
     .info-btn {
+      position: relative;
       display: inline-grid;
       place-items: center;
       inline-size: 1.15rem;
@@ -803,6 +829,12 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       flex-shrink: 0;
+    }
+
+    .info-btn::after {
+      content: '';
+      position: absolute;
+      inset: -0.65rem;
     }
 
     .info-btn:hover {
@@ -842,7 +874,7 @@
       position-try: flip-block;
       margin: unset;
       padding: 0.5rem 0.75rem;
-      max-inline-size: 300px;
+      max-inline-size: min(300px, calc(100vw - 16px));
       border: 1px solid var(--border);
       border-radius: 0.5rem;
       background: var(--surface);
@@ -864,6 +896,151 @@
 
     .info-popover[popover]:is(:popover-open, .\:popover-open) {
       display: block;
+    }
+
+    @media (max-width: 900px) {
+      .mobile-scroll-hint {
+        display: block;
+      }
+
+      .schedule-table th:first-child,
+      .schedule-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        box-shadow: inset -1px 0 0 var(--border);
+      }
+
+      .schedule-table th:first-child {
+        z-index: 2;
+        background: var(--surface-alt);
+      }
+
+      .schedule-table td:first-child {
+        background: var(--surface);
+      }
+
+      .schedule-table tr.cycle-even td:first-child {
+        background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface));
+      }
+    }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      input[type="number"],
+      input[type="text"],
+      select {
+        font-size: 1rem;
+      }
+
+      button {
+        min-block-size: 2.5rem;
+      }
+
+      .chip-btn {
+        padding: 0.4rem 0.68rem;
+        min-block-size: 2.25rem;
+        font-size: 0.82rem;
+      }
+
+      .stepper button {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        font-size: 1.05rem;
+      }
+
+      .stepper input[type="number"] {
+        inline-size: 4.75rem;
+        min-block-size: 2.5rem;
+      }
+
+      .info-btn {
+        min-block-size: 0;
+        inline-size: 1.3rem;
+        block-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-block: 1rem 2rem;
+        padding-inline: 0.75rem;
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 0.85rem 0.9rem;
+      }
+
+      .income-grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 0.65rem;
+      }
+
+      .header-actions {
+        inline-size: 100%;
+      }
+
+      .header-actions button {
+        flex: 1 1 auto;
+      }
+
+      dialog {
+        padding: 0.95rem;
+        max-inline-size: calc(100vw - 1rem);
+      }
+
+      .dialog-head {
+        gap: 0.5rem;
+      }
+
+      .dialog-head h2 {
+        font-size: 1.02rem;
+      }
+
+      .custom-preview {
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      }
+
+      .dialog-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .dialog-actions-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .dialog-actions button {
+        inline-size: 100%;
+      }
+
+      table {
+        font-size: 0.82rem;
+      }
+
+      th, td {
+        padding: 0.45rem 0.55rem;
+      }
+
+      .info-popover[popover] {
+        left: 50%;
+        transform: translateX(-50%);
+        inline-size: min(340px, calc(100vw - 16px));
+        max-inline-size: calc(100vw - 16px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .custom-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+
+      .custom-row .stepper {
+        align-self: flex-end;
+      }
     }
   </style>
 </head>
@@ -1103,8 +1280,9 @@
           </select>
         </div>
       </div>
+      <p class="mobile-scroll-hint">Swipe table horizontally to view all columns &rarr;</p>
       <div class="table-wrap">
-        <table>
+        <table class="schedule-table">
           <caption>All crystal income inputs are weekly; your weekly total accrues each week across the 4-week rotation.</caption>
           <thead>
             <tr>
@@ -1133,6 +1311,7 @@
         <button type="submit">Close</button>
       </form>
     </div>
+    <p class="mobile-scroll-hint">Swipe table horizontally to compare all columns &rarr;</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -1887,10 +2066,18 @@
         const gbPart = c.extraGb > 0 ? ` + ${fmt(c.extraGb)} GB` : '';
         const targetPart = c.spendTarget > 0 ? ` • Target ${fmt(c.spendTarget)}` : ' • Bank only';
         els.bhSummaryHint.textContent = `Custom: ${fmt(c.totalBullets)} bullets/event (${fmt(c.crystalCost)} crystal${gbPart}, ${c.sbPacks} SB)${targetPart}`;
+      } else if (bhActive) {
+        const avgT1 = (bhPlan.t1Total / bhCycle).toFixed(1).replace(/\.0$/, '');
+        const avgT2 = (bhNetT2Total / bhCycle).toFixed(1).replace(/\.0$/, '');
+        const avgCost = bhNetTotalCost / bhCycle;
+        const avgGb = bhExtGbTotal / bhCycle;
+        const packTxt = (bhPlan.t1Total === 0 && bhNetT2Total === 0)
+          ? '0 packs/event'
+          : `${avgT1} × 5k${bhNetT2Total > 0 ? ` + ${avgT2} × 10k` : ''}/event`;
+        const gbTxt = avgGb > 0 ? ` + ${fmt(avgGb)} Extra GB/event` : '';
+        els.bhSummaryHint.innerHTML = `${packTxt}${gbTxt} (${fmt(avgCost)} crystal/event)<br>${formatBhJammerBadge(bhRisk)}`;
       } else {
-        els.bhSummaryHint.innerHTML = bhActive
-          ? `${bhPlan.t1Total} × 5k${bhNetT2Total > 0 ? ` + ${bhNetT2Total} × 10k` : ''}${bhExtGbTotal > 0 ? ` + ${fmt(bhExtGbTotal)} Extra Gold Bricks` : ''} (${fmt(bhNetTotalCost)} crystal)<br>${formatBhJammerBadge(bhRisk)}`
-          : 'Choose a milestone &amp; cycle length';
+        els.bhSummaryHint.innerHTML = 'Choose a milestone &amp; cycle length';
       }
 
       const gmElq = getElqMilestoneRewards(alloc.gmGb);
@@ -3019,7 +3206,7 @@
           <td>Wk ${r.week}</td>
           ${cycleCell}
           <td><span class="ev-tag ${evClass}">${r.event}</span></td>
-          <td>
+          <td class="action-cell">
             <div class="action-main">${r.main}</div>
             <div class="action-sub">${r.sub}</div>
           </td>
@@ -3636,6 +3823,9 @@
 
     if (!HTMLButtonElement.prototype.hasOwnProperty('interestForElement')) {
       const infoButtons = document.querySelectorAll('button.info-btn[interestfor]');
+      const finePointer = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(hover: hover) and (pointer: fine)')
+        : { matches: true };
       infoButtons.forEach(btn => {
         const tip = document.getElementById(btn.getAttribute('interestfor'));
         if (!tip) return;
@@ -3652,12 +3842,22 @@
           showTip(btn, tip);
         };
 
-        btn.addEventListener('mouseenter', openTip);
-        btn.addEventListener('focus', openTip);
-        btn.addEventListener('mouseleave', scheduleHide);
+        btn.addEventListener('mouseenter', () => {
+          if (finePointer.matches) openTip();
+        });
+        btn.addEventListener('focus', () => {
+          if (btn.matches(':focus-visible')) openTip();
+        });
+        btn.addEventListener('mouseleave', () => {
+          if (finePointer.matches) scheduleHide();
+        });
         btn.addEventListener('blur', scheduleHide);
-        tip.addEventListener('mouseenter', () => cancelTipHide(tip));
-        tip.addEventListener('mouseleave', scheduleHide);
+        tip.addEventListener('mouseenter', () => {
+          if (finePointer.matches) cancelTipHide(tip);
+        });
+        tip.addEventListener('mouseleave', () => {
+          if (finePointer.matches) scheduleHide();
+        });
       });
 
       document.addEventListener('keydown', event => {
@@ -3670,12 +3870,7 @@
     if (!('commandForElement' in HTMLButtonElement.prototype)) {
       document.addEventListener('click', event => {
         const btn = event.target.closest('button.info-btn[commandfor][command="toggle-popover"]');
-        if (!btn) {
-          if (!supportsPopover && !event.target.closest('.info-popover')) {
-            document.querySelectorAll('.info-popover').forEach(hideTip);
-          }
-          return;
-        }
+        if (!btn) return;
         const tip = document.getElementById(btn.getAttribute('commandfor'));
         if (!tip) return;
         cancelTipHide(tip);
@@ -3688,6 +3883,21 @@
           showTip(btn, tip);
         }
       });
+    }
+
+    document.addEventListener('click', event => {
+      if (event.target.closest('.info-popover') || event.target.closest('button.info-btn')) return;
+      document.querySelectorAll('.info-popover').forEach(tip => {
+        if (isTipOpen(tip)) hideTip(tip);
+      });
+    });
+
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.info-popover').forEach(tip => {
+          if (isTipOpen(tip)) hideTip(tip);
+        });
+      }, { passive: true });
     }
 
     loadState();
