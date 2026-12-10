@@ -367,6 +367,23 @@
       text-shadow: 0 1px 2px #000000;
     }
 
+    .rewards-stored-pip {
+      position: absolute;
+      top: 0;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #ef4444;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .rewards-stored-pip[hidden] {
+      display: none;
+    }
+
     /* Milestone Progress Strip (Levels 1-20 & Round 1/5) */
     .milestone-strip {
       position: relative;
@@ -722,15 +739,6 @@
       left: 93.5%;
     }
 
-    .round-banner-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 20px;
-      margin-top: 1px;
-    }
-
     .round-banner-text {
       text-align: center;
       font-size: 0.86rem;
@@ -741,41 +749,7 @@
         1.2px -1.2px 0 #1e293b,
         -1.2px 1.2px 0 #1e293b,
         1.2px 1.2px 0 #1e293b;
-      margin-top: 0;
-    }
-
-    .claim-all-ms-btn {
-      position: absolute;
-      right: 2px;
-      top: 50%;
-      translate: 0 -50%;
-      rotate: 0deg;
-      scale: 1;
-      padding: 2px 9px;
-      font-family: inherit;
-      font-size: 0.66rem;
-      font-weight: 900;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-      border: 1.5px solid #fef08a;
-      color: #ffffff;
-      text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.7);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 8px rgba(250, 204, 21, 0.55);
-      cursor: pointer;
-      transition: scale 0.12s ease, filter 0.12s ease;
-    }
-
-    .claim-all-ms-btn:hover {
-      filter: brightness(1.08);
-      scale: 1.04;
-    }
-
-    .claim-all-ms-btn:active {
-      scale: 0.96;
-    }
-
-    .claim-all-ms-btn[hidden] {
-      display: none;
+      margin-top: 1px;
     }
 
     /* Hex Board Container */
@@ -2454,7 +2428,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       gap: 10px;
       max-width: 100%;
     }
@@ -2520,6 +2494,37 @@
       box-shadow:
         0 0 20px rgba(52, 211, 153, 0.5),
         0 8px 18px rgba(0, 0, 0, 0.52);
+    }
+
+    .congrats-item-tile.rarity-blue {
+      background: linear-gradient(180deg, #60a5fa 0%, #0284c7 55%, #0369a1 100%);
+      border-color: #bae6fd;
+      box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.5),
+        0 8px 18px rgba(0, 0, 0, 0.52);
+    }
+
+    .congrats-item-tile.rarity-purple {
+      background: linear-gradient(180deg, #e879f9 0%, #a855f7 55%, #7e22ce 100%);
+      border-color: #f5d0fe;
+      box-shadow:
+        0 0 20px rgba(192, 132, 252, 0.5),
+        0 8px 18px rgba(0, 0, 0, 0.52);
+    }
+
+    .congrats-tile-cap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      font-size: 0.65rem;
+      font-weight: 900;
+      line-height: 16px;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
     }
 
     .congrats-tile-qty {
@@ -3051,6 +3056,9 @@
       position: relative;
       width: 54px;
       height: 54px;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
       border-radius: 6px;
       border: 2px solid rgba(15, 23, 42, 0.28);
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
@@ -3058,6 +3066,21 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      translate: 0px;
+      rotate: 0deg;
+      scale: 1;
+      transition: scale 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .record-item-tile:hover {
+      scale: 1.06;
+    }
+
+    .record-item-tile.is-selected {
+      scale: 1.07;
+      outline: 2.5px solid #0f172a;
+      box-shadow: 0 0 0 2px #fde047, 0 4px 10px rgba(0, 0, 0, 0.35);
+      z-index: 2;
     }
 
     .record-item-tile.green { background: linear-gradient(180deg, #34d399 0%, #059669 100%); }
@@ -3099,6 +3122,50 @@
         -1.3px 1.3px 0 #0f172a,
         1.3px 1.3px 0 #0f172a,
         0 1.5px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    .record-item-info-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #f8fafc;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .record-item-info-card[hidden] {
+      display: none;
+    }
+
+    .record-item-info-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .record-item-info-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #fef08a;
+    }
+
+    .record-item-info-qty {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .record-item-info-desc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #e2e8f0;
     }
 
     .record-items-used-row {
@@ -3472,6 +3539,7 @@
 
             <!-- Right-Side Rewards Crate Button -->
             <button type="button" class="range-rewards-btn" id="openRewardsBtn" aria-label="View Collected Rewards">
+              <span class="rewards-stored-pip" id="rewardsStoredPip" hidden aria-hidden="true"></span>
               <svg width="56" height="44" viewBox="0 0 64 52" aria-hidden="true">
                 <rect x="8" y="20" width="38" height="26" rx="4" fill="#d97706" stroke="#451a03" stroke-width="2.2"/>
                 <rect x="6" y="14" width="42" height="9" rx="3" fill="#f59e0b" stroke="#451a03" stroke-width="2.2"/>
@@ -3544,10 +3612,7 @@
               </div>
             </div>
 
-            <div class="round-banner-row">
-              <div class="round-banner-text" id="roundBannerText">Current Round: 1/5</div>
-              <button type="button" class="claim-all-ms-btn" id="claimAllMilestonesBtn" hidden>Claim All</button>
-            </div>
+            <div class="round-banner-text" id="roundBannerText">Current Round: 1/5</div>
           </div>
         </div>
 
@@ -3784,8 +3849,8 @@
             <div class="t-val" id="teleWeights">w = 1 / std = 110</div>
           </div>
           <div class="tele-tile">
-            <div class="t-lbl">Ammo Used (Level / Run)</div>
-            <div class="t-val" id="teleAmmoUsed">0 / 0</div>
+            <div class="t-lbl">Ammo Used (Level / Round / Event)</div>
+            <div class="t-val" id="teleAmmoUsed">0 / 0 / 0</div>
           </div>
         </div>
       </section>
@@ -3998,6 +4063,14 @@
                 No rewards earned yet.
               </div>
               <div class="record-items-grid" id="recordEarnedGrid" hidden></div>
+            </div>
+
+            <div class="record-item-info-card" id="recordItemInfoCard" hidden aria-live="polite">
+              <div class="record-item-info-head">
+                <span class="record-item-info-name" id="recordItemInfoName"></span>
+                <span class="record-item-info-qty" id="recordItemInfoQty"></span>
+              </div>
+              <div class="record-item-info-desc" id="recordItemInfoDesc"></div>
             </div>
 
             <div class="record-items-used-row">
@@ -4260,6 +4333,17 @@
         };
       }
 
+      function createEmptyShootingBucket() {
+        return {
+          ore: 0,
+          ceramic: 0,
+          speedup5m: 0,
+          coinChests: 0,
+          resin: 0,
+          majorChests: 0
+        };
+      }
+
       function createFreshState(startingAmmo = 127) {
         return {
           ammo: Math.max(0, Math.floor(Number(startingAmmo) || 0)),
@@ -4280,6 +4364,7 @@
           milestonesClaimedKeys: {}, // e.g. "r1_lv5": true
           stats: {
             ammoUsed: 0,
+            ammoThisRound: 0,
             levelsCompleted: 0,
             majorHits: 0,
             stdHits: 0,
@@ -4295,6 +4380,8 @@
             majorCeramic: 0,
             majorChests: 0
           },
+          storedShooting: createEmptyShootingBucket(),
+          claimedShooting: createEmptyShootingBucket(),
           milestones: {
             ore1k: 0,
             luckyOre2: 0,
@@ -4362,6 +4449,23 @@
           }
           if (typeof parsed.skipSilverConfirm !== "boolean") {
             parsed.skipSilverConfirm = false;
+          }
+          if (parsed.stats && typeof parsed.stats.ammoThisRound !== "number") {
+            parsed.stats.ammoThisRound = parsed.round === 1 ? (parsed.stats.ammoUsed || 0) : (parsed.board.ammoThisLevel || 0);
+          }
+          if (!parsed.storedShooting || typeof parsed.storedShooting !== "object") {
+            parsed.storedShooting = createEmptyShootingBucket();
+          }
+          if (!parsed.claimedShooting || typeof parsed.claimedShooting !== "object") {
+            const nm = parsed.nonMilestone || {};
+            parsed.claimedShooting = {
+              ore: (nm.majorOre || 0) + (nm.boardOre || 0),
+              ceramic: (nm.ceramic || 0) + (nm.majorCeramic || 0),
+              speedup5m: nm.speedup5m || 0,
+              coinChests: nm.coinChests || 0,
+              resin: nm.resin || 0,
+              majorChests: nm.majorChests || 0
+            };
           }
           return parsed;
         } catch {
@@ -4527,6 +4631,7 @@
         if (state.round < 5) {
           state.round += 1;
           state.level = 1;
+          state.stats.ammoThisRound = 0;
           const nextDefault = state.setAsDefault ? state.defaultPrizeId : null;
           state.board = createFreshBoard(nextDefault);
         } else {
@@ -4586,20 +4691,66 @@
         return MILESTONE_REWARDS.find((m) => m.level === levelJustEntered) || null;
       }
 
+      function getStoredShootingTiles() {
+        const s = state.storedShooting || createEmptyShootingBucket();
+        return [
+          { kind: "shooting", color: "green", iconType: "ore", qty: s.ore, title: "Upgrade Ore" },
+          { kind: "shooting", color: "orange", iconType: "ceramic", qty: s.ceramic, title: "Dielectric Ceramic" },
+          { kind: "shooting", color: "green", iconType: "speedup", qty: s.speedup5m, title: "5m Speed-up", cap: "5m" },
+          { kind: "shooting", color: "blue", iconType: "coin", qty: s.coinChests, title: "Level-tied Coin Chest (SR)" },
+          { kind: "shooting", color: "purple", iconType: "resin", qty: s.resin, title: "Synthetic Resin" },
+          { kind: "shooting", color: "purple", iconType: "choice_chest", qty: s.majorChests, title: "Choice Chest" }
+        ].filter((t) => t.qty > 0);
+      }
+
+      function claimStoredShootingRewards() {
+        const tiles = getStoredShootingTiles();
+        if (tiles.length === 0) return [];
+        const s = state.storedShooting;
+        const c = state.claimedShooting;
+        c.ore += s.ore;
+        c.ceramic += s.ceramic;
+        c.speedup5m += s.speedup5m;
+        c.coinChests += s.coinChests;
+        c.resin += s.resin;
+        c.majorChests += s.majorChests;
+        state.storedShooting = createEmptyShootingBucket();
+        addLog("task", "Claim", "Claimed Shooting Range Rewards", `${tiles.length} reward type(s) moved to Earned`);
+        return tiles;
+      }
+
       function applyOutcomeReward(outcome) {
         if (outcome.kind === "major") {
           state.stats.majorHits += 1;
-          if (outcome.id === "ore_2500") state.nonMilestone.majorOre += outcome.qty;
-          else if (outcome.id === "ceramic_80") state.nonMilestone.majorCeramic += outcome.qty;
-          else if (outcome.id === "chest_10") state.nonMilestone.majorChests += outcome.qty;
+          if (outcome.id === "ore_2500") {
+            state.nonMilestone.majorOre += outcome.qty;
+            state.storedShooting.ore += outcome.qty;
+          } else if (outcome.id === "ceramic_80") {
+            state.nonMilestone.majorCeramic += outcome.qty;
+            state.storedShooting.ceramic += outcome.qty;
+          } else if (outcome.id === "chest_10") {
+            state.nonMilestone.majorChests += outcome.qty;
+            state.storedShooting.majorChests += outcome.qty;
+          }
           addLog("major", "Major Prize", `${outcome.name} ×${outcome.qty.toLocaleString()}`, outcome.pity ? "Pity Guarantee" : `Hit after ${state.board.fails} fails`);
         } else {
           state.stats.stdHits += 1;
-          if (outcome.iconType === "ore") state.nonMilestone.boardOre += outcome.qty;
-          else if (outcome.iconType === "coin") state.nonMilestone.coinChests += outcome.qty;
-          else if (outcome.iconType === "resin") state.nonMilestone.resin += outcome.qty;
-          else if (outcome.iconType === "speedup") state.nonMilestone.speedup5m += outcome.qty;
-          else if (outcome.iconType === "ceramic") state.nonMilestone.ceramic += outcome.qty;
+          if (outcome.iconType === "ore") {
+            state.nonMilestone.boardOre += outcome.qty;
+            state.storedShooting.ore += outcome.qty;
+          } else if (outcome.iconType === "coin") {
+            state.nonMilestone.coinChests += outcome.qty;
+            state.storedShooting.coinChests += outcome.qty;
+          } else if (outcome.iconType === "resin") {
+            state.nonMilestone.resin += outcome.qty;
+            state.storedShooting.resin += outcome.qty;
+          } else if (outcome.iconType === "speedup") {
+            state.nonMilestone.speedup5m += outcome.qty;
+            state.storedShooting.speedup5m += outcome.qty;
+          } else if (outcome.iconType === "ceramic") {
+            state.nonMilestone.ceramic += outcome.qty;
+            state.storedShooting.ceramic += outcome.qty;
+          }
           addLog("std", "Board Tile", `${outcome.name} ${outcome.label}`, `Fail #${state.board.fails + 1}`);
         }
       }
@@ -5003,6 +5154,7 @@
 
         state.ammo -= 1;
         state.stats.ammoUsed += 1;
+        state.stats.ammoThisRound += 1;
         state.board.ammoThisLevel += 1;
         triggerShootingRangeFx();
 
@@ -5154,6 +5306,7 @@
           while (state.board.phase === "flipped" && state.ammo > 0) {
             state.ammo -= 1;
             state.stats.ammoUsed += 1;
+            state.stats.ammoThisRound += 1;
             state.board.ammoThisLevel += 1;
             const outcome = drawWeightedOutcome();
             applyOutcomeReward(outcome);
@@ -5191,6 +5344,7 @@
         while (state.board.phase === "flipped" && state.ammo > 0) {
           state.ammo -= 1;
           state.stats.ammoUsed += 1;
+          state.stats.ammoThisRound += 1;
           state.board.ammoThisLevel += 1;
           const outcome = drawWeightedOutcome();
           applyOutcomeReward(outcome);
@@ -5356,6 +5510,18 @@
       }
 
       function buildCongratsTileHtml(item) {
+        if (item.kind === "shooting") {
+          const itemName = `${item.title} ×${item.qty.toLocaleString()}`;
+          const capHtml = item.cap ? `<span class="congrats-tile-cap">${item.cap}</span>` : "";
+          return `
+            <button type="button" class="congrats-item-tile rarity-${item.color}" data-item-name="${itemName}" title="${itemName}">
+              ${capHtml}
+              ${itemIconSvg(item.iconType, 44)}
+              <span class="congrats-tile-qty">${formatRecordQty(item.qty)}</span>
+            </button>
+          `;
+        }
+
         if (item.kind === "ammo") {
           const itemName = `Bullseye Ammo ×${item.qty}`;
           return `
@@ -5438,8 +5604,12 @@
         if (typeof payload === "number") {
           items = [{ kind: "ammo", qty: payload }];
         } else if (Array.isArray(payload)) {
-          const order = [20, 10, 15, 5];
-          items = [...payload].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
+          if (payload.every((it) => it && typeof it.level === "number")) {
+            const order = [20, 10, 15, 5];
+            items = [...payload].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
+          } else {
+            items = [...payload];
+          }
         }
         if (items.length === 0) return;
 
@@ -5489,8 +5659,36 @@
         dialog.showModal();
       }
 
+      const RECORD_ITEM_DESCRIPTIONS = {
+        ore: "Essential material used to enhance and upgrade Hero Gear levels.",
+        ceramic: "Rare crafting material used to forge and promote UR Hero Gear.",
+        speedup: "Reduces construction, research, healing, or unit training time by 5 minutes.",
+        coin: "Open to receive Gold Coins scaled to your Headquarters level.",
+        resin: "Advanced material used to craft and upgrade Hero Gear.",
+        choice_chest: "Open to choose your preferred Hero Gear or resource upgrade reward.",
+        lucky_ore: "Open for a chance to obtain bonus amounts of Upgrade Ore.",
+        boost_chest: "Open to choose between Gear Blueprints, Dielectric Ceramic, or Upgrade Ore.",
+        mythic_bp: "Mythic blueprint required to promote UR Gear from 4-Star to Mythic tier."
+      };
+
+      function clearRecordItemInfo() {
+        const card = document.getElementById("recordItemInfoCard");
+        const nameEl = document.getElementById("recordItemInfoName");
+        const qtyEl = document.getElementById("recordItemInfoQty");
+        const descEl = document.getElementById("recordItemInfoDesc");
+        if (card) card.hidden = true;
+        if (nameEl) nameEl.textContent = "";
+        if (qtyEl) qtyEl.textContent = "";
+        if (descEl) descEl.textContent = "";
+        const pane = document.getElementById("rewardsRecordPane");
+        if (pane) {
+          pane.querySelectorAll(".record-item-tile.is-selected").forEach((el) => el.classList.remove("is-selected"));
+        }
+      }
+
       function setRewardsTab(tabName) {
         rewardsTab = tabName;
+        clearRecordItemInfo();
         const isRecord = tabName === "record";
         const isSummary = tabName === "summary";
         const isLog = tabName === "log";
@@ -5513,36 +5711,34 @@
 
       function formatRecordQty(n) {
         if (n >= 1000) {
-          return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K`;
+          return `${(n / 1000).toFixed(1)}K`;
         }
         return String(n);
       }
 
       function recordTileHtml(tile) {
         const capHtml = tile.cap ? `<span class="record-tile-cap">${tile.cap}</span>` : "";
+        const desc = RECORD_ITEM_DESCRIPTIONS[tile.iconType] || tile.title;
         return `
-          <div class="record-item-tile ${tile.color}${tile.cap ? " has-cap" : ""}" title="${tile.title}: ${tile.qty.toLocaleString()}">
+          <button type="button" class="record-item-tile ${tile.color}${tile.cap ? " has-cap" : ""}" data-item-title="${tile.title}" data-item-qty="${tile.qty}" data-item-desc="${desc}" title="${tile.title}: ${tile.qty.toLocaleString()}">
             ${capHtml}
             ${itemIconSvg(tile.iconType, 34)}
             <span class="record-tile-qty">${formatRecordQty(tile.qty)}</span>
-          </div>
+          </button>
         `;
       }
 
       function renderRewardsModal() {
+        clearRecordItemInfo();
         const exp = expectedTotalsForLevels(state.stats.levelsCompleted, state.defaultPrizeId || "ore_2500");
         const nm = state.nonMilestone;
         const ms = state.milestones;
+        const cs = state.claimedShooting || createEmptyShootingBucket();
         const totalActualOre = nm.majorOre + nm.boardOre;
 
         // 1. Render Authentic "Shooting Range Record" Tab
-        const unclaimedMs = getUnclaimedMilestonesForCurrentRound();
-        const storedTiles = unclaimedMs.map((m) => {
-          if (m.level === 5) return { color: "green", iconType: "ore", qty: 1000, title: "Lv.5 Upgrade Ore" };
-          if (m.level === 10) return { color: "blue", iconType: "lucky_ore", qty: 2, title: "Lv.10 Upgrade Ore Lucky Chest" };
-          if (m.level === 15) return { color: "orange", iconType: "boost_chest", qty: 6, title: "Lv.15 Gear Boost Choice Chest" };
-          return { color: "red", iconType: "mythic_bp", qty: 2, title: "Lv.20 Gear Blueprint (MR)" };
-        });
+        // Rewards Stored: unclaimed shooting range rewards (board tiles + major prizes)
+        const storedTiles = getStoredShootingTiles();
 
         const storedGrid = document.getElementById("recordStoredGrid");
         const storedEmpty = document.getElementById("recordStoredEmpty");
@@ -5562,18 +5758,18 @@
           claimStoredBtn.hidden = true;
         }
 
-        const totalEarnedOre = totalActualOre + ms.ore1k * 1000;
-        const totalEarnedCeramic = nm.ceramic + nm.majorCeramic;
+        // Rewards Earned: claimed milestones + claimed shooting rewards ONLY
+        const totalEarnedOre = cs.ore + ms.ore1k * 1000;
         const earnedCandidates = [
           { color: "green", iconType: "ore", qty: totalEarnedOre, title: "Upgrade Ore" },
-          { color: "blue", iconType: "lucky_ore", qty: ms.luckyOre2 * 2, title: "Upgrade Ore Lucky Chest" },
+          { color: "orange", iconType: "lucky_ore", qty: ms.luckyOre2 * 2, title: "Upgrade Ore Lucky Chest" },
           { color: "orange", iconType: "boost_chest", qty: ms.boostChoice6 * 6, title: "Gear Boost Choice Chest" },
-          { color: "purple", iconType: "choice_chest", qty: nm.majorChests, title: "Choice Chest" },
           { color: "red", iconType: "mythic_bp", qty: ms.mythicBp2 * 2, title: "Gear Blueprint (MR)" },
-          { color: "orange", iconType: "ceramic", qty: totalEarnedCeramic, title: "Dielectric Ceramic" },
-          { color: "green", iconType: "speedup", qty: nm.speedup5m, title: "5m Speed-up", cap: "5m" },
-          { color: "blue", iconType: "coin", qty: nm.coinChests, title: "Level-tied Coin Chest (SR)" },
-          { color: "purple", iconType: "resin", qty: nm.resin, title: "Synthetic Resin" }
+          { color: "purple", iconType: "choice_chest", qty: cs.majorChests, title: "Choice Chest" },
+          { color: "orange", iconType: "ceramic", qty: cs.ceramic, title: "Dielectric Ceramic" },
+          { color: "green", iconType: "speedup", qty: cs.speedup5m, title: "5m Speed-up", cap: "5m" },
+          { color: "blue", iconType: "coin", qty: cs.coinChests, title: "Level-tied Coin Chest (SR)" },
+          { color: "purple", iconType: "resin", qty: cs.resin, title: "Synthetic Resin" }
         ].filter((t) => t.qty > 0);
 
         const earnedGrid = document.getElementById("recordEarnedGrid");
@@ -5590,6 +5786,7 @@
 
         document.getElementById("recordItemsUsedVal").textContent = state.stats.ammoUsed.toLocaleString();
 
+        const totalActualCeramic = nm.ceramic + nm.majorCeramic;
         // 2. Render Detailed Summary (Debug) Tab
         const nmRows = [
           ["Upgrade Ore (Major Prize)", nm.majorOre.toLocaleString(), Math.round(exp.majorOre).toLocaleString()],
@@ -5597,7 +5794,7 @@
           ["Total Upgrade Ore (Non-Milestone)", totalActualOre.toLocaleString(), exp.totalOre.toFixed(1)],
           ["Level-tied Coin Chest (SR)", nm.coinChests.toLocaleString(), exp.coinChests.toFixed(2)],
           ["Synthetic Resin", nm.resin.toLocaleString(), exp.resin.toFixed(2)],
-          ["Dielectric Ceramic", totalEarnedCeramic.toLocaleString(), exp.ceramic.toFixed(2)],
+          ["Dielectric Ceramic", totalActualCeramic.toLocaleString(), exp.ceramic.toFixed(2)],
           ["5m Speed-ups (Total Mins)", `${nm.speedup5m} (${nm.speedup5m * 5}m)`, `${exp.speedup5m.toFixed(2)} (${(exp.speedup5m * 5).toFixed(1)}m)`],
           ["Choice Chest ×10 (if chosen)", nm.majorChests.toLocaleString(), exp.choiceChests.toFixed(1)]
         ];
@@ -5797,11 +5994,9 @@
           }
         });
 
-        const unclaimedMs = getUnclaimedMilestonesForCurrentRound();
-        const claimAllBtn = document.getElementById("claimAllMilestonesBtn");
-        if (claimAllBtn) {
-          claimAllBtn.hidden = unclaimedMs.length === 0;
-          claimAllBtn.textContent = unclaimedMs.length > 1 ? `Claim All (${unclaimedMs.length})` : "Claim";
+        const rewardsPip = document.getElementById("rewardsStoredPip");
+        if (rewardsPip) {
+          rewardsPip.hidden = getStoredShootingTiles().length === 0;
         }
 
         // Board status pill & footer buttons
@@ -5994,7 +6189,7 @@
         document.getElementById("teleWeights").textContent = isPity
           ? "Pity Triggered"
           : `w = ${w} / std = ${stdW}`;
-        document.getElementById("teleAmmoUsed").textContent = `${state.board.ammoThisLevel} / ${state.stats.ammoUsed}`;
+        document.getElementById("teleAmmoUsed").textContent = `${state.board.ammoThisLevel} / ${state.stats.ammoThisRound} / ${state.stats.ammoUsed}`;
 
         document.getElementById("sideLevelsClearedPill").textContent = `${state.stats.levelsCompleted} Lvls Cleared`;
         document.getElementById("autoStopLv20Toggle").checked = Boolean(state.autoStopOnLv20);
@@ -6287,7 +6482,7 @@
       document.getElementById("rewardsTabSummaryBtn").addEventListener("click", () => setRewardsTab("summary"));
       document.getElementById("rewardsTabLogBtn").addEventListener("click", () => setRewardsTab("log"));
       document.getElementById("recordClaimStoredBtn").addEventListener("click", () => {
-        const claimed = claimAllUnlockedMilestones();
+        const claimed = claimStoredShootingRewards();
         if (claimed.length > 0) {
           saveState();
           renderAll();
@@ -6295,7 +6490,33 @@
         }
       });
 
-      document.getElementById("claimAllMilestonesBtn").addEventListener("click", handleClaimAllMilestonesClick);
+      document.getElementById("rewardsRecordPane").addEventListener("click", (e) => {
+        const target = e.target;
+        const tile = target && target.closest ? target.closest(".record-item-tile") : null;
+        if (tile) {
+          if (tile.classList.contains("is-selected")) {
+            clearRecordItemInfo();
+            return;
+          }
+          clearRecordItemInfo();
+          tile.classList.add("is-selected");
+          const card = document.getElementById("recordItemInfoCard");
+          const nameEl = document.getElementById("recordItemInfoName");
+          const qtyEl = document.getElementById("recordItemInfoQty");
+          const descEl = document.getElementById("recordItemInfoDesc");
+          if (nameEl) nameEl.textContent = tile.dataset.itemTitle || "";
+          if (qtyEl) qtyEl.textContent = `×${Number(tile.dataset.itemQty || 0).toLocaleString()}`;
+          if (descEl) descEl.textContent = tile.dataset.itemDesc || "";
+          if (card) card.hidden = false;
+          return;
+        }
+        if (target && target.closest && (target.closest("#recordItemInfoCard") || target.closest("#recordClaimStoredBtn"))) {
+          return;
+        }
+        clearRecordItemInfo();
+      });
+
+      document.getElementById("rewardsDialog").addEventListener("close", clearRecordItemInfo);
 
       // Milestone bar interactive claim & inspect clicks (1-click claims all unlocked milestones so far)
       document.querySelectorAll(".milestone-tile-btn").forEach((btn) => {
