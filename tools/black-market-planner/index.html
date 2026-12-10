@@ -470,6 +470,136 @@
       margin: 0 auto;
     }
 
+    .menace-dialog-hint {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .menace-stage {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+
+    .menace-viewport.is-zoomed .menace-stage {
+      display: block;
+      width: max-content;
+      margin: 0 auto;
+    }
+
+    .menace-hotspots {
+      position: absolute;
+      inset: 0;
+    }
+
+    .menace-hotspot {
+      position: absolute;
+      border-radius: 4px;
+      cursor: inherit;
+      transition: background 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .menace-hotspot:hover {
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.95);
+    }
+
+    .menace-hotspot.is-selected {
+      background: rgba(56, 189, 248, 0.24);
+      box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.98);
+    }
+
+    .hint-touch {
+      display: none;
+    }
+
+    .menace-touch-bar {
+      margin-top: 8px;
+      padding: 10px 38px 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+
+    .menace-touch-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+
+    @media (hover: none) {
+      .menace-wrap:hover .menace-popover {
+        opacity: 0;
+        visibility: hidden;
+        display: none;
+      }
+      .hint-desktop {
+        display: none;
+      }
+      .hint-touch {
+        display: inline;
+      }
+    }
+
+    .menace-tooltip {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      max-width: 310px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+
+    .mt-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .mt-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+    }
+
+    .mt-title {
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .mt-meta {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mt-row {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .mt-row strong {
+      color: var(--text-main);
+    }
+
     /* Top Inputs Grid (Full-width horizontal 3-column bar) */
     .budget-grid {
       display: grid;
@@ -834,6 +964,236 @@
       border: 1px solid var(--border-subtle);
     }
 
+    /* Sticky Running Totals Bar in Section 2 */
+    .prio-totals-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .prio-bucket-box {
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .prio-bucket-box.is-must {
+      background: var(--must-bg);
+      border-color: var(--must-border);
+    }
+
+    .prio-bucket-box.is-nice {
+      background: var(--nice-bg);
+      border-color: var(--nice-border);
+    }
+
+    .prio-bucket-box.is-leftover {
+      background: var(--leftover-bg);
+      border-color: var(--leftover-border);
+    }
+
+    .prio-bucket-box.is-over {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .prio-bucket-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .prio-bucket-box.is-must .prio-bucket-label { color: var(--must-text); }
+    .prio-bucket-box.is-nice .prio-bucket-label { color: var(--nice-text); }
+    .prio-bucket-box.is-leftover .prio-bucket-label { color: var(--leftover-text); }
+    .prio-bucket-box.is-over .prio-bucket-label { color: var(--danger-text); }
+
+    .prio-bucket-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .prio-bucket-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 10px 10px 36px;
+      }
+      .page-header,
+      .card {
+        padding: 12px;
+        border-radius: 13px;
+      }
+      .num-input,
+      .search-input,
+      .plan-tier-select {
+        font-size: 16px;
+      }
+      .filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tab-group {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+      .tab-btn {
+        padding: 8px 6px;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+
+      /* 5B: Compact single-line sticky bucket bar in Section 2 */
+      .prio-totals-bar {
+        position: sticky;
+        top: 4px;
+        z-index: 20;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 5px 6px;
+      }
+      .prio-totals-bar .prio-bucket-box {
+        padding: 4px 5px;
+        gap: 1px;
+      }
+      .prio-totals-bar .prio-bucket-label {
+        font-size: 0.56rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .prio-totals-bar .prio-bucket-val {
+        font-size: 0.74rem;
+        white-space: nowrap;
+      }
+      .prio-totals-bar .prio-bucket-sub,
+      .prio-totals-bar .cash-unit {
+        display: none;
+      }
+
+      /* #1: Section 2 Table -> Stacked Mobile Cards */
+      .table-wrap {
+        overflow-x: visible;
+        border: none;
+        background: transparent;
+      }
+      .table-wrap table,
+      .table-wrap tbody {
+        display: block;
+        width: 100%;
+      }
+      .table-wrap thead {
+        display: none;
+      }
+      .table-wrap tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+      }
+      .table-wrap tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      .table-wrap tbody td {
+        display: block;
+        padding: 0;
+        border-bottom: none;
+      }
+      .col-item {
+        order: 1;
+        flex: 1 1 calc(100% - 92px);
+        min-width: 0;
+      }
+      .col-cost {
+        order: 2;
+        flex: 0 0 auto;
+        font-size: 0.88rem;
+      }
+      .col-cost::after {
+        content: " Cash";
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .col-store {
+        order: 3;
+      }
+      .col-odds {
+        order: 4;
+        font-size: 0.72rem;
+      }
+      .col-odds::before {
+        content: "Odds ";
+        color: var(--text-dim);
+        font-weight: 600;
+      }
+      .col-rolls {
+        order: 5;
+        font-size: 0.72rem;
+      }
+      .col-rolls::before {
+        content: "Rolls ";
+        color: var(--text-dim);
+        font-weight: 600;
+      }
+      .col-expcost {
+        order: 6;
+        font-size: 0.72rem;
+      }
+      .col-expcost::before {
+        content: "Full ";
+        color: var(--text-dim);
+        font-weight: 600;
+      }
+      .col-prio {
+        order: 7;
+        flex: 0 0 100%;
+        margin-top: 2px;
+      }
+      .col-prio .prio-group {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 5px;
+        padding: 4px;
+      }
+      .col-prio .prio-btn {
+        padding: 9px 6px;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+    }
+
     /* Item Table */
     .table-wrap {
       overflow-x: auto;
@@ -995,31 +1355,55 @@
     .tier-leftover-hdr { background: var(--leftover-bg); color: var(--leftover-text); border: 1px solid var(--leftover-border); }
 
     .plan-total-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--bg-surface-soft);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      font-size: 0.82rem;
     }
 
-    .plan-total-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--text-muted);
+    .plan-total-bar.is-sticky {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
-    .plan-total-val {
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
+    @media (max-width: 900px) {
+      .plan-total-bar.is-sticky {
+        position: sticky;
+        top: 4px;
+        z-index: 20;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        padding: 5px 6px;
+      }
+      .plan-total-bar.is-sticky .prio-bucket-box {
+        padding: 4px 5px;
+        gap: 1px;
+      }
+      .plan-total-bar.is-sticky .prio-bucket-label {
+        font-size: 0.54rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .plan-total-bar.is-sticky .prio-bucket-val {
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+      .plan-total-bar.is-sticky .prio-bucket-sub,
+      .plan-total-bar.is-sticky .cash-unit {
+        display: none;
+      }
+      .plan-total-bar:not(.is-sticky) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .plan-total-bar:not(.is-sticky) .plan-total-spend-card {
+        grid-column: 1 / -1;
+      }
     }
 
     .plan-row {
@@ -1180,9 +1564,23 @@
         grid-template-columns: auto 1fr;
         gap: 8px;
       }
+      .drag-handle {
+        display: none;
+      }
+      .move-btns {
+        flex-direction: row;
+        gap: 5px;
+      }
+      .move-btn {
+        min-width: 36px;
+        min-height: 34px;
+        font-size: 0.82rem;
+        padding: 6px 10px;
+      }
       .plan-tier-select {
         grid-column: 1 / -1;
-        justify-self: start;
+        width: 100%;
+        min-height: 38px;
       }
       .plan-row-right {
         grid-column: 1 / -1;
@@ -1199,6 +1597,51 @@
     .status-full { color: var(--must-text); }
     .status-partial { color: var(--leftover-text); }
     .status-none { color: var(--danger-text); }
+
+    .plan-row.is-partial {
+      border-left: 3px solid var(--leftover);
+    }
+
+    .plan-pace-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .plan-pace-bar {
+      width: 112px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--bg-surface-soft);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .plan-pace-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--leftover);
+    }
+
+    .plan-pace-pill {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--leftover-bg);
+      color: var(--leftover-text);
+      border: 1px solid var(--leftover-border);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 780px) {
+      .plan-pace-wrap {
+        align-items: flex-start;
+      }
+    }
 
     .empty-msg {
       font-size: 0.78rem;
@@ -1391,6 +1834,8 @@
         <input type="search" id="item-search" class="search-input" placeholder="Search items (e.g. Blueprint, EW, Decor)...">
       </div>
 
+      <div id="prio-totals-bar" class="prio-totals-bar" aria-live="polite"></div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -1400,6 +1845,7 @@
               <th class="num-right">Cost</th>
               <th class="num-right">Odds / Slot</th>
               <th class="num-right">Exp. Rolls</th>
+              <th class="num-right">Exp. Cost</th>
               <th>Priority</th>
             </tr>
           </thead>
@@ -1464,6 +1910,14 @@
 
       <details class="free-details">
         <summary>
+          <span>🛒 Purchased Items Breakdown (<span id="paid-items-count">0</span> item types • <span id="paid-buys-count">0</span> buys)</span>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">Click to expand</span>
+        </summary>
+        <div class="free-grid" id="paid-grid"></div>
+      </details>
+
+      <details class="free-details">
+        <summary>
           <span>🎁 Free Slot Bonus Expectations (<span id="free-boards-count">225</span> boards)</span>
           <span style="font-size: 0.72rem; color: var(--text-muted);">Click to expand</span>
         </summary>
@@ -1481,7 +1935,7 @@
         </div>
       </div>
 
-      <div id="plan-total-top" class="plan-total-bar"></div>
+      <div id="plan-total-top" class="plan-total-bar is-sticky" aria-live="polite"></div>
 
       <div id="plan-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
 
@@ -1491,7 +1945,13 @@
 
   <dialog id="menace-dialog" class="menace-dialog">
     <div class="menace-dialog-head">
-      <span>Menace — Season 1 Black Market Graphic</span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span>Menace — Season 1 Black Market Graphic</span>
+        <span class="menace-dialog-hint">
+          <span class="hint-desktop">Hover any boxed square to identify item • Click to zoom • Drag to pan</span>
+          <span class="hint-touch">Tap any boxed square to identify item • Use + / − to zoom • Swipe to pan</span>
+        </span>
+      </div>
       <div class="menace-zoom-controls">
         <button type="button" class="btn" id="menace-zoom-out" aria-label="Zoom out">−</button>
         <span id="menace-zoom-label" class="menace-zoom-label">Fit</span>
@@ -1501,8 +1961,13 @@
       </div>
     </div>
     <div id="menace-viewport" class="menace-viewport is-fit">
-      <img id="menace-full-img" alt="Season 1 Black Market guide graphic by Menace" draggable="false">
+      <div id="menace-stage" class="menace-stage">
+        <img id="menace-full-img" alt="Season 1 Black Market guide graphic by Menace" draggable="false">
+        <div id="menace-hotspots" class="menace-hotspots"></div>
+      </div>
     </div>
+    <div id="menace-touch-bar" class="menace-touch-bar" hidden></div>
+    <div id="menace-tooltip" class="menace-tooltip" role="tooltip" hidden></div>
   </dialog>
 
   <script>
@@ -1693,6 +2158,26 @@
       return Number(n).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function formatPacingRatio(rate) {
+      if (rate <= 0) return '0 of every 10';
+      if (rate < 0.08) {
+        return `1 of every ${Math.max(2, Math.round(1 / rate))}`;
+      }
+      for (let d = 2; d <= 10; d++) {
+        const n = Math.round(rate * d);
+        if (n >= 1 && n < d && Math.abs(n / d - rate) <= 0.035) {
+          const g = gcd(n, d);
+          return `${n / g} of every ${d / g}`;
+        }
+      }
+      const n = Math.max(1, Math.min(9, Math.round(rate * 10)));
+      return `${n} of every 10`;
+    }
+
     function estimateRefreshDiamonds(refreshes) {
       const fullDays = Math.floor(refreshes / 8);
       const rem = refreshes % 8;
@@ -1755,6 +2240,8 @@
             plannedBuys,
             plannedCash,
             plannedUnits: plannedBuys * item.qty,
+            fullUnits: item.expRolls * item.qty,
+            buyRate: item.expRolls > 0 ? Math.min(1, plannedBuys / item.expRolls) : 0,
             cashAfter: remainingCash,
             status
           });
@@ -1769,14 +2256,36 @@
       const freeDiamonds = freeStats.filter(f => f.category === 'diamond').reduce((acc, f) => acc + f.expUnits, 0);
       const freeEW = freeStats.filter(f => f.category === 'ew').reduce((acc, f) => acc + f.expUnits, 0);
       const freeDecos = freeStats.filter(f => f.category === 'deco').reduce((acc, f) => acc + f.expUnits, 0);
+      const freeUrShards = freeStats.filter(f => f.category === 'shard').reduce((acc, f) => acc + f.expUnits, 0);
       const freeSpeedupMins = freeStats.filter(f => f.category === 'speedup').reduce((acc, f) => acc + f.expUnits * 5, 0);
 
       const allPlanned = [...allocatedRows.must, ...allocatedRows.nice, ...allocatedRows.leftover];
-      const paidEW = allPlanned.filter(x => x.category === 'ew').reduce((s, x) => s + x.plannedUnits, 0);
-      const paidBP = allPlanned.filter(x => x.category === 'bp').reduce((s, x) => s + x.plannedUnits, 0);
-      const paidDecos = allPlanned.filter(x => x.category === 'deco').reduce((s, x) => s + x.plannedUnits, 0);
-      const paidDecorComps = allPlanned.filter(x => x.category === 'decorComp').reduce((s, x) => s + x.plannedUnits, 0);
-      const paidChips = allPlanned.filter(x => x.category === 'chip').reduce((s, x) => s + x.plannedUnits, 0);
+      const paidRows = allPlanned.filter(x => x.plannedBuys > 0);
+      const paidEW = paidRows.filter(x => x.category === 'ew').reduce((s, x) => s + x.plannedUnits, 0);
+      const paidBP = paidRows.filter(x => x.category === 'bp').reduce((s, x) => s + x.plannedUnits, 0);
+      const paidDecos = paidRows.filter(x => x.category === 'deco').reduce((s, x) => s + x.plannedUnits, 0);
+      const paidDecorComps = paidRows.filter(x => x.category === 'decorComp').reduce((s, x) => s + x.plannedUnits, 0);
+      const paidChipsUR = paidRows.filter(x => ['d1', 'd2', 'r4', 'r5'].includes(x.id)).reduce((s, x) => s + x.plannedUnits, 0);
+      const paidChipsSSR = paidRows.filter(x => ['d8', 'r6'].includes(x.id)).reduce((s, x) => s + x.plannedUnits, 0);
+      const paidChips = paidChipsUR + paidChipsSSR;
+      const paidUrShards = paidRows.filter(x => ['d5', 'r2'].includes(x.id)).reduce((s, x) => s + x.plannedUnits, 0);
+      const paidSpeedupMins = paidRows.reduce((s, x) => {
+        if (x.id === 'd22' || x.id === 'd23') return s + x.plannedUnits * 5;
+        if (x.id === 'r12') return s + x.plannedUnits * 60;
+        return s;
+      }, 0);
+
+      const otherMap = new Map();
+      paidRows.forEach(x => {
+        if (x.category !== 'other') return;
+        if (['d5', 'r2', 'd22', 'd23', 'r12'].includes(x.id)) return;
+        const label = x.unitLabel === 'Chests' ? x.name : x.unitLabel;
+        const prev = otherMap.get(label) || { label, units: 0, buys: 0 };
+        prev.units += x.plannedUnits;
+        prev.buys += x.plannedBuys;
+        otherMap.set(label, prev);
+      });
+      const otherPaidTotals = Array.from(otherMap.values());
 
       return {
         boards,
@@ -1791,12 +2300,19 @@
         freeDiamonds,
         freeEW,
         freeDecos,
+        freeUrShards,
         freeSpeedupMins,
+        paidRows,
         paidEW,
         paidBP,
         paidDecos,
         paidDecorComps,
-        paidChips
+        paidChips,
+        paidChipsUR,
+        paidChipsSSR,
+        paidUrShards,
+        paidSpeedupMins,
+        otherPaidTotals
       };
     }
 
@@ -1851,21 +2367,75 @@
       }
 
       const haulEl = document.getElementById('haul-grid');
-      const haulItems = [
-        { label: 'EW Shards (Paid + Free)', val: `${fmtDec(data.paidEW + data.freeEW)}`, sub: `${fmtDec(data.paidEW)} paid + ${fmtDec(data.freeEW)} free` },
-        { label: 'UR Gear Blueprints', val: `${fmtDec(data.paidBP)}`, sub: `${fmtDec(data.paidBP / 5)} Gear Stars (at 5/star)` },
-        { label: 'UR Decorations / Chests', val: `${fmtDec(data.paidDecos + data.freeDecos)}`, sub: `${fmtDec(data.paidDecos)} paid + ${fmtDec(data.freeDecos)} free` },
-        { label: 'Universal Decor Comps', val: `${fmtNum(data.paidDecorComps)}`, sub: 'Permanent stat upgrades' },
-        { label: 'Drone Skill Chips', val: `${fmtDec(data.paidChips)}`, sub: 'UR / SSR chips selected' },
-        { label: 'Free Diamonds & Speedups', val: `${fmtNum(data.freeDiamonds)} 💎`, sub: `+ ${fmtNum(data.freeSpeedupMins)} mins speedups` }
-      ];
-      haulEl.innerHTML = haulItems.map(h => `
-        <div class="haul-pill">
-          <span class="haul-pill-name">${h.label}</span>
-          <span class="haul-pill-val">${h.val}</span>
-          <span class="kpi-sub">${h.sub}</span>
-        </div>
-      `).join('');
+      const haulItems = [];
+      if (data.paidEW + data.freeEW > 0) {
+        haulItems.push({ label: 'EW Shards (Paid + Free)', val: `${fmtDec(data.paidEW + data.freeEW)}`, sub: `${fmtDec(data.paidEW)} paid + ${fmtDec(data.freeEW)} free` });
+      }
+      if (data.paidBP > 0) {
+        haulItems.push({ label: 'UR Gear Blueprints', val: `${fmtDec(data.paidBP)}`, sub: `${fmtDec(data.paidBP / 5)} Gear Stars (at 5/star)` });
+      }
+      if (data.paidDecos + data.freeDecos > 0) {
+        haulItems.push({ label: 'UR Decorations / Chests', val: `${fmtDec(data.paidDecos + data.freeDecos)}`, sub: `${fmtDec(data.paidDecos)} paid + ${fmtDec(data.freeDecos)} free` });
+      }
+      if (data.paidDecorComps > 0) {
+        haulItems.push({ label: 'Universal Decor Comps', val: `${fmtNum(data.paidDecorComps)}`, sub: `~${fmtDec(data.paidDecorComps / 150)} UR upgrades` });
+      }
+      if (data.paidChips > 0) {
+        const chipParts = [];
+        if (data.paidChipsUR > 0) chipParts.push(`${fmtDec(data.paidChipsUR)} UR`);
+        if (data.paidChipsSSR > 0) chipParts.push(`${fmtDec(data.paidChipsSSR)} SSR`);
+        haulItems.push({ label: 'Drone Skill Chips', val: `${fmtDec(data.paidChips)}`, sub: chipParts.join(' + ') });
+      }
+      if (data.paidUrShards + data.freeUrShards > 0) {
+        haulItems.push({ label: 'UR Hero Shards', val: `${fmtDec(data.paidUrShards + data.freeUrShards)}`, sub: `${fmtDec(data.paidUrShards)} paid + ${fmtDec(data.freeUrShards)} free` });
+      }
+      data.otherPaidTotals.forEach(o => {
+        if (o.units > 0) {
+          haulItems.push({ label: o.label, val: fmtNum(o.units), sub: `~${fmtDec(o.buys)} paid buys` });
+        }
+      });
+      const totalSpeedupMins = data.freeSpeedupMins + data.paidSpeedupMins;
+      if (data.freeDiamonds > 0 || totalSpeedupMins > 0) {
+        const spSub = data.paidSpeedupMins > 0
+          ? `+ ${fmtNum(totalSpeedupMins)} mins (${fmtNum(data.paidSpeedupMins)} paid + ${fmtNum(data.freeSpeedupMins)} free)`
+          : `+ ${fmtNum(data.freeSpeedupMins)} mins speedups`;
+        haulItems.push({ label: 'Free Diamonds & Speedups', val: `${fmtNum(data.freeDiamonds)} 💎`, sub: spSub });
+      }
+
+      if (haulItems.length === 0) {
+        haulEl.innerHTML = `<div class="empty-msg">No expected items yet — increase refreshes or select items above.</div>`;
+      } else {
+        haulEl.innerHTML = haulItems.map(h => `
+          <div class="haul-pill">
+            <span class="haul-pill-name">${h.label}</span>
+            <span class="haul-pill-val">${h.val}</span>
+            <span class="kpi-sub">${h.sub}</span>
+          </div>
+        `).join('');
+      }
+
+      const paidTotalBuys = data.paidRows.reduce((s, r) => s + r.plannedBuys, 0);
+      document.getElementById('paid-items-count').textContent = fmtNum(data.paidRows.length);
+      document.getElementById('paid-buys-count').textContent = fmtDec(paidTotalBuys);
+      const paidGrid = document.getElementById('paid-grid');
+      if (data.paidRows.length === 0) {
+        paidGrid.innerHTML = `<div class="empty-msg">No purchased items funded yet.</div>`;
+      } else {
+        paidGrid.innerHTML = data.paidRows.map(r => `
+          <div class="free-chip">
+            <div class="free-chip-left">
+              <img class="item-icon-free" src="${ITEM_ICONS[r.id] || ''}" alt="${r.name}">
+              <span style="color: var(--text-main); font-weight: 600;">
+                <span class="store-badge ${r.store === 'discount' ? 'badge-discount' : 'badge-regular'}" style="margin-right: 4px;">${r.store === 'discount' ? 'Disc' : 'Reg'}</span>${r.qty}× ${r.name}
+              </span>
+            </div>
+            <span style="text-align: right; white-space: nowrap;">
+              <strong style="color: var(--cash);">${fmtDec(r.plannedUnits)}</strong>
+              <span style="color: var(--text-muted); font-size: 0.69rem;">(~${fmtDec(r.plannedBuys)}×)</span>
+            </span>
+          </div>
+        `).join('');
+      }
 
       const freeGrid = document.getElementById('free-grid');
       freeGrid.innerHTML = data.freeStats.map(f => `
@@ -1877,6 +2447,37 @@
           <span style="color: var(--text-muted); white-space: nowrap; font-weight: 700;">~${fmtDec(f.expRolls)}×</span>
         </div>
       `).join('');
+
+      // Running Bucket Totals Bar in Section 2
+      const mustCount = data.allocatedRows.must.length;
+      const niceCount = data.allocatedRows.nice.length;
+      const leftoverCount = data.allocatedRows.leftover.length;
+      const totalSelected = mustCount + niceCount + leftoverCount;
+      const combinedNeeded = data.tierNeeded.must + data.tierNeeded.nice + data.tierNeeded.leftover;
+      const mustOver = data.tierNeeded.must > data.spendable;
+
+      document.getElementById('prio-totals-bar').innerHTML = `
+        <div class="prio-bucket-box ${mustOver ? 'is-over' : 'is-must'}">
+          <span class="prio-bucket-label">Must Have Needed</span>
+          <span class="prio-bucket-val">~${fmtNum(data.tierNeeded.must)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">${mustCount} item${mustCount === 1 ? '' : 's'}${mustOver ? ` • Over by ${fmtNum(data.tierNeeded.must - data.spendable)}` : ' • 100% fits'}</span>
+        </div>
+        <div class="prio-bucket-box is-nice">
+          <span class="prio-bucket-label">Nice to Have Needed</span>
+          <span class="prio-bucket-val">~${fmtNum(data.tierNeeded.nice)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">${niceCount} item${niceCount === 1 ? '' : 's'} • Cumul: ~${fmtNum(data.tierNeeded.must + data.tierNeeded.nice)}</span>
+        </div>
+        <div class="prio-bucket-box is-leftover">
+          <span class="prio-bucket-label">Leftover Only Needed</span>
+          <span class="prio-bucket-val">~${fmtNum(data.tierNeeded.leftover)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">${leftoverCount} item${leftoverCount === 1 ? '' : 's'}</span>
+        </div>
+        <div class="prio-bucket-box">
+          <span class="prio-bucket-label">All Selected vs. Budget</span>
+          <span class="prio-bucket-val">~${fmtNum(combinedNeeded)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">${totalSelected} selected • Budget: ${fmtNum(data.spendable)}</span>
+        </div>
+      `;
 
       // Store Items Table with Icons
       const tbody = document.getElementById('items-tbody');
@@ -1893,12 +2494,12 @@
         const unitCost = (item.cost / item.qty).toFixed(item.cost / item.qty >= 10 ? 0 : 2);
         return `
           <tr>
-            <td>
+            <td class="col-store">
               <span class="store-badge ${item.store === 'discount' ? 'badge-discount' : 'badge-regular'}">
                 ${item.store === 'discount' ? 'Discount' : 'Regular'}
               </span>
             </td>
-            <td>
+            <td class="col-item">
               <div class="item-cell-flex">
                 <img class="item-icon" src="${ITEM_ICONS[item.id] || ''}" alt="${item.name}">
                 <div class="item-name-cell">
@@ -1907,10 +2508,11 @@
                 </div>
               </div>
             </td>
-            <td class="num-right" style="font-weight: 700; color: var(--cash);">${fmtNum(item.cost)}</td>
-            <td class="num-right" style="color: var(--text-muted);">${item.dispOdds}</td>
-            <td class="num-right" style="font-weight: 700;">~${fmtDec(item.expRolls)}</td>
-            <td>
+            <td class="col-cost num-right" style="font-weight: 700; color: var(--cash);">${fmtNum(item.cost)}</td>
+            <td class="col-odds num-right" style="color: var(--text-muted);">${item.dispOdds}</td>
+            <td class="col-rolls num-right" style="font-weight: 700;">~${fmtDec(item.expRolls)}</td>
+            <td class="col-expcost num-right" style="color: var(--text-muted); font-weight: 700;">~${fmtNum(item.fullCost)}</td>
+            <td class="col-prio">
               <div class="prio-group" role="group" aria-label="Priority for ${item.name}">
                 <button type="button" class="prio-btn ${item.tier === 'must' ? 'active' : ''}" data-id="${item.id}" data-tier="must">Must Have</button>
                 <button type="button" class="prio-btn ${item.tier === 'nice' ? 'active' : ''}" data-id="${item.id}" data-tier="nice">Nice to Have</button>
@@ -1940,21 +2542,38 @@
           listHtml = `<div class="empty-msg">No items assigned to this tier.</div>`;
         } else {
           listHtml = `<div class="plan-item-list">` + rows.map((r, idx) => {
+            const buyPct = r.status === 'full'
+              ? 100
+              : (r.status === 'partial' ? Math.min(99, Math.max(1, Math.round(r.buyRate * 100))) : 0);
+
             let statusText = '';
             let statusCls = '';
+            let subHtml = '';
+            let paceHtml = '';
+
             if (r.status === 'full') {
-              statusText = `Buy all ~${fmtDec(r.expRolls)} rolled`;
+              statusText = `Buy ALL (~${fmtDec(r.expRolls)} / ~${fmtDec(r.expRolls)} • 100%)`;
               statusCls = 'status-full';
+              subHtml = `${fmtNum(r.cost)} Cash ea • Buy all ~${fmtDec(r.expRolls)} seen → <strong>${fmtDec(r.plannedUnits)} ${r.unitLabel}</strong>`;
             } else if (r.status === 'partial') {
-              statusText = `Buy ${fmtNum(Math.floor(r.plannedBuys))} of ~${fmtDec(r.expRolls)} rolled`;
+              const paceText = formatPacingRatio(r.buyRate);
+              statusText = `Buy ${fmtNum(Math.floor(r.plannedBuys))} / ~${fmtDec(r.expRolls)} (${buyPct}%)`;
               statusCls = 'status-partial';
+              subHtml = `${fmtNum(r.cost)} Cash ea • Buy <strong>${fmtNum(Math.floor(r.plannedBuys))} / ~${fmtDec(r.expRolls)}</strong> seen → <strong>${fmtDec(r.plannedUnits)}</strong> / ~${fmtDec(r.fullUnits)} ${r.unitLabel}`;
+              paceHtml = `
+                <div class="plan-pace-wrap" title="Only buy roughly ${buyPct}% of appearances so you keep enough cash for 100% Buy-All items.">
+                  <div class="plan-pace-bar"><div class="plan-pace-fill" style="width:${buyPct}%;"></div></div>
+                  <span class="plan-pace-pill">Pace: ~${paceText} seen</span>
+                </div>
+              `;
             } else {
-              statusText = `Unfunded (0 / ~${fmtDec(r.expRolls)} rolled)`;
+              statusText = `Unfunded (0 / ~${fmtDec(r.expRolls)} • 0%)`;
               statusCls = 'status-none';
+              subHtml = `${fmtNum(r.cost)} Cash ea • 0 / ~${fmtDec(r.expRolls)} seen → <strong>0</strong> / ~${fmtDec(r.fullUnits)} ${r.unitLabel}`;
             }
 
             return `
-              <div class="plan-row" draggable="true" data-id="${r.id}" data-tier="${tm.key}">
+              <div class="plan-row ${r.status === 'partial' ? 'is-partial' : ''}" draggable="true" data-id="${r.id}" data-tier="${tm.key}">
                 <div class="plan-order-ctrl">
                   <span class="drag-handle" title="Drag to reorder within this tier">⋮⋮</span>
                   <span class="rank-pill">#${idx + 1}</span>
@@ -1970,9 +2589,7 @@
                       <span class="store-badge ${r.store === 'discount' ? 'badge-discount' : 'badge-regular'}">${r.store === 'discount' ? 'Disc' : 'Reg'}</span>
                       <span>${r.qty}× ${r.name}</span>
                     </div>
-                    <div class="plan-row-sub">
-                      ${fmtNum(r.cost)} Cash ea • ~${fmtDec(r.expRolls)} rolls → <strong>${fmtDec(r.plannedUnits)} ${r.unitLabel}</strong>
-                    </div>
+                    <div class="plan-row-sub">${subHtml}</div>
                   </div>
                 </div>
                 <select class="plan-tier-select" data-tier-select="${r.id}" aria-label="Priority tier for ${r.name}">
@@ -1984,6 +2601,7 @@
                 <div class="plan-row-right">
                   <span class="plan-cash">${fmtNum(r.plannedCash)} Cash</span>
                   <span class="plan-status ${statusCls}">${statusText}</span>
+                  ${paceHtml}
                   <span class="plan-rem">${fmtNum(r.cashAfter)} Cash left after</span>
                 </div>
               </div>
@@ -2003,16 +2621,30 @@
       }).join('');
 
       const totalBarHtml = `
-        <div>
-          <strong>Total Cash Spend:</strong>
-          <span class="plan-total-val" style="color: var(--cash); margin-left: 6px;">${fmtNum(data.plannedTotal)} / ${fmtNum(data.spendable)} Cash</span>
-          <span style="color: var(--text-muted); font-size: 0.76rem; margin-left: 4px;">(${pct}%)</span>
+        <div class="prio-bucket-box ${mustOver ? 'is-over' : 'is-must'}">
+          <span class="prio-bucket-label">Must Have</span>
+          <span class="prio-bucket-val">${fmtNum(data.tierTotals.must)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">of ~${fmtNum(data.tierNeeded.must)} needed</span>
         </div>
-        <div class="plan-total-metrics">
-          <span>Must: <span class="plan-total-val">${fmtNum(data.tierTotals.must)}</span></span>
-          <span>Nice: <span class="plan-total-val">${fmtNum(data.tierTotals.nice)}</span></span>
-          <span>Leftover Tier: <span class="plan-total-val">${fmtNum(data.tierTotals.leftover)}</span></span>
-          <span>Unspent: <span class="plan-total-val">${fmtNum(data.remainingCash)} Cash</span></span>
+        <div class="prio-bucket-box is-nice">
+          <span class="prio-bucket-label">Nice to Have</span>
+          <span class="prio-bucket-val">${fmtNum(data.tierTotals.nice)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">of ~${fmtNum(data.tierNeeded.nice)} needed</span>
+        </div>
+        <div class="prio-bucket-box is-leftover">
+          <span class="prio-bucket-label">Leftover Only</span>
+          <span class="prio-bucket-val">${fmtNum(data.tierTotals.leftover)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">of ~${fmtNum(data.tierNeeded.leftover)} needed</span>
+        </div>
+        <div class="prio-bucket-box">
+          <span class="prio-bucket-label">Unspent</span>
+          <span class="prio-bucket-val">${fmtNum(data.remainingCash)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">Carries over</span>
+        </div>
+        <div class="prio-bucket-box plan-total-spend-card">
+          <span class="prio-bucket-label">Total Spend</span>
+          <span class="prio-bucket-val" style="color: var(--cash);">${fmtNum(data.plannedTotal)}<span class="cash-unit"> Cash</span></span>
+          <span class="prio-bucket-sub">${pct}% of ${fmtNum(data.spendable)} budget</span>
         </div>
       `;
       document.getElementById('plan-total-top').innerHTML = totalBarHtml;
@@ -2257,8 +2889,161 @@
 
     const menaceDialog = document.getElementById('menace-dialog');
     const menaceViewport = document.getElementById('menace-viewport');
+    const menaceStage = document.getElementById('menace-stage');
     const menaceFullImg = document.getElementById('menace-full-img');
+    const menaceHotspots = document.getElementById('menace-hotspots');
+    const menaceTooltip = document.getElementById('menace-tooltip');
+    const menaceTouchBar = document.getElementById('menace-touch-bar');
     const menaceZoomLabel = document.getElementById('menace-zoom-label');
+    const isTouchUi = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    let lastPointerType = 'mouse';
+
+    function clearMenaceTouchSelection() {
+      menaceHotspots.querySelectorAll('.menace-hotspot.is-selected').forEach(el => el.classList.remove('is-selected'));
+      menaceTouchBar.hidden = true;
+      menaceTouchBar.innerHTML = '';
+    }
+
+    menaceTouchBar.addEventListener('click', e => {
+      if (e.target.closest('.menace-touch-close')) clearMenaceTouchSelection();
+    });
+
+    // Verified % bounding boxes [id, left%, top%, width%, height%] on 1485x2640 Menace Graphic
+    const MENACE_BOXES = [
+      ["f1", 5.72, 38.86, 13.8, 4.55], ["f2", 19.93, 38.86, 13.87, 4.55],
+      ["f3", 5.72, 43.56, 13.8, 4.55], ["f4", 19.93, 43.56, 13.87, 4.55],
+      ["f5", 5.72, 48.22, 13.8, 4.55], ["f6", 19.93, 48.22, 13.87, 4.55],
+      ["f7", 5.72, 52.92, 13.8, 4.55], ["f8", 19.93, 52.92, 13.87, 4.55],
+      ["f9", 5.72, 57.54, 13.8, 4.55], ["f10", 19.93, 57.54, 13.87, 4.55],
+      ["f11", 5.72, 62.23, 13.8, 4.55], ["f12", 19.93, 62.23, 13.87, 4.55],
+      ["f13", 5.72, 66.89, 13.8, 4.55], ["f14", 19.93, 66.89, 13.87, 4.55],
+      ["f15", 5.72, 71.55, 13.8, 4.28], ["f16", 19.93, 71.55, 13.87, 4.28],
+      ["f17", 5.72, 75.83, 13.8, 4.43], ["f18", 19.93, 75.83, 13.87, 4.43],
+      ["d1", 35.35, 38.71, 14.61, 4.77], ["d2", 50.03, 38.71, 14.61, 4.77],
+      ["d3", 35.35, 43.52, 14.61, 4.66], ["d4", 50.03, 43.52, 14.61, 4.66],
+      ["d5", 35.35, 48.22, 14.61, 4.73], ["d6", 50.03, 48.22, 14.61, 4.73],
+      ["d7", 35.35, 52.99, 14.61, 4.62], ["d8", 50.03, 52.99, 14.61, 4.62],
+      ["d9", 35.35, 57.65, 14.61, 4.47], ["d10", 50.03, 57.65, 14.61, 4.47],
+      ["d11", 35.35, 62.16, 14.61, 4.62], ["d12", 50.03, 62.16, 14.61, 4.62],
+      ["d13", 35.35, 66.82, 14.61, 4.66], ["d14", 50.03, 66.82, 14.61, 4.66],
+      ["d15", 35.35, 71.52, 14.61, 4.58], ["d16", 50.03, 71.52, 14.61, 4.58],
+      ["d17", 35.35, 76.14, 14.61, 4.51], ["d18", 50.03, 76.14, 14.61, 4.51],
+      ["d19", 35.35, 80.68, 14.61, 4.58], ["d20", 50.03, 80.68, 14.61, 4.58],
+      ["d21", 35.35, 85.3, 14.61, 4.7], ["d22", 50.03, 85.3, 14.61, 4.7],
+      ["d23", 35.35, 90.04, 14.61, 4.77],
+      ["r1", 65.05, 38.6, 14.61, 4.85], ["r2", 79.73, 38.6, 14.61, 4.85],
+      ["r3", 65.05, 43.48, 14.61, 4.7], ["r4", 79.73, 43.48, 14.61, 4.7],
+      ["r5", 65.05, 48.22, 14.61, 4.7], ["r6", 79.73, 48.22, 14.61, 4.7],
+      ["r7", 65.05, 52.95, 14.61, 4.43], ["r8", 79.73, 52.95, 14.61, 4.43],
+      ["r9", 65.05, 57.42, 14.61, 4.55], ["r10", 79.73, 57.42, 14.61, 4.55],
+      ["r11", 65.05, 62.01, 14.61, 4.62], ["r12", 79.73, 62.01, 14.61, 4.62],
+      ["r13", 65.05, 66.67, 14.61, 4.62], ["r14", 79.73, 66.67, 14.61, 4.62],
+      ["r15", 65.05, 71.33, 14.61, 4.73]
+    ];
+
+    const MENACE_NOTES = {
+      d1: '🟡 Yellow — Hard to get for F2P',
+      d2: '🔴 Red — No (Random UR chip)',
+      d3: '🟡 Yellow — Unlock for S2 / OK to lv 3',
+      d4: '🟡 Yellow — Unlock / OK to lv 3',
+      d6: '🟢 Green — Top priority',
+      d7: '🟡 Yellow — Conditional buy (600 tier)',
+      d8: '🟡 Yellow — Optional SSR chip',
+      d14: '🟡 Yellow — Expensive, but OKAY if needed',
+      d16: '🟡 Yellow — Good value Decor Components',
+      d17: '🟡 Yellow — Conditional buy (800 tier)',
+      r1: '🟡 Yellow — Graphic shows 5× for 4,000 (800 ea); your store sells 1× for 800',
+      r3: '🟢 Green — Top priority',
+      r4: '🟡 Yellow — Hard to get for F2P',
+      r5: '🔴 Red — No (Random UR chip)',
+      r8: '🟡 Yellow — Conditional buy'
+    };
+
+    const TIER_LABELS = {
+      must: 'Must Have',
+      nice: 'Nice to Have',
+      leftover: 'Leftover Only',
+      skip: 'Do Not Buy'
+    };
+
+    function renderMenaceHotspots() {
+      menaceHotspots.innerHTML = MENACE_BOXES.map(([id, l, t, w, h]) =>
+        `<div class="menace-hotspot" data-id="${id}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;"></div>`
+      ).join('');
+    }
+
+    function renderMenaceTooltipContent(id) {
+      const storeItem = STORE_ITEMS.find(x => x.id === id);
+      if (storeItem) {
+        const storeLabel = storeItem.store === 'discount' ? 'Discount' : 'Regular';
+        const note = MENACE_NOTES[id] || (storeItem.menace === 'must' ? '🟢 Green — Top priority' : storeItem.menace === 'nice' ? '🟡 Yellow — Situational' : '🔴 Red — No / Skip');
+        const userTier = state.priorities[id] || 'skip';
+        return `
+          <div class="mt-head">
+            <img class="mt-icon" src="${ITEM_ICONS[id] || ''}" alt="${storeItem.name}">
+            <div>
+              <div class="mt-title">${storeItem.qty}× ${storeItem.name}</div>
+              <div class="mt-meta">${storeLabel} • ${fmtNum(storeItem.cost)} Cash • ${storeItem.dispOdds}</div>
+            </div>
+          </div>
+          <div class="mt-row"><strong>Menace:</strong> ${note}</div>
+          <div class="mt-row"><strong>Your Plan:</strong> ${TIER_LABELS[userTier]}</div>
+        `;
+      }
+      const freeItem = FREE_ITEMS.find(x => x.id === id);
+      if (freeItem) {
+        const pctOdds = ((freeItem.weight / 225) * 100).toFixed(2) + '%';
+        return `
+          <div class="mt-head">
+            <img class="mt-icon" src="${ITEM_ICONS[id] || ''}" alt="${freeItem.name}">
+            <div>
+              <div class="mt-title">${freeItem.qty}× ${freeItem.name}</div>
+              <div class="mt-meta">Free Slot • 0 Cash • ${pctOdds}</div>
+            </div>
+          </div>
+          <div class="mt-row"><strong>Menace:</strong> 🎁 Free — Always claim before refreshing</div>
+        `;
+      }
+      return '';
+    }
+
+    function positionMenaceTooltip(clientX, clientY) {
+      const pad = 14;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = menaceTooltip.getBoundingClientRect();
+      let left = clientX + pad;
+      let top = clientY + pad;
+      if (left + rect.width > vw - 10) left = Math.max(10, clientX - rect.width - pad);
+      if (top + rect.height > vh - 10) top = Math.max(10, clientY - rect.height - pad);
+      menaceTooltip.style.left = `${left}px`;
+      menaceTooltip.style.top = `${top}px`;
+    }
+
+    let hoveredHotspotId = null;
+    menaceHotspots.addEventListener('mouseover', e => {
+      if (panState.active) return;
+      const spot = e.target.closest('.menace-hotspot');
+      if (!spot) return;
+      const id = spot.dataset.id;
+      if (id !== hoveredHotspotId) {
+        hoveredHotspotId = id;
+        menaceTooltip.innerHTML = renderMenaceTooltipContent(id);
+      }
+      menaceTooltip.hidden = false;
+      positionMenaceTooltip(e.clientX, e.clientY);
+    });
+
+    menaceHotspots.addEventListener('mousemove', e => {
+      if (panState.active || menaceTooltip.hidden) return;
+      positionMenaceTooltip(e.clientX, e.clientY);
+    });
+
+    menaceHotspots.addEventListener('mouseleave', () => {
+      hoveredHotspotId = null;
+      menaceTooltip.hidden = true;
+    });
+
     const ZOOM_STEPS = [1, 1.4, 1.8, 2.4, 3.2, 4.0];
     let zoomIdx = 0;
     let fitBaseWidth = 420;
@@ -2297,21 +3082,34 @@
     }
 
     document.getElementById('menace-zoom-btn').addEventListener('click', () => {
+      clearMenaceTouchSelection();
       menaceDialog.showModal();
       applyMenaceZoom(0);
     });
     document.getElementById('menace-zoom-in').addEventListener('click', () => applyMenaceZoom(zoomIdx + 1, 0.5, 0.5));
     document.getElementById('menace-zoom-out').addEventListener('click', () => applyMenaceZoom(zoomIdx - 1, 0.5, 0.5));
     document.getElementById('menace-zoom-fit').addEventListener('click', () => applyMenaceZoom(0));
-    document.getElementById('menace-dialog-close').addEventListener('click', () => menaceDialog.close());
+    document.getElementById('menace-dialog-close').addEventListener('click', () => {
+      menaceTooltip.hidden = true;
+      clearMenaceTouchSelection();
+      menaceDialog.close();
+    });
     menaceDialog.addEventListener('click', e => {
-      if (e.target === menaceDialog) menaceDialog.close();
+      if (e.target === menaceDialog) {
+        menaceTooltip.hidden = true;
+        clearMenaceTouchSelection();
+        menaceDialog.close();
+      }
     });
 
-    // Pan by dragging when zoomed; click toggles Fit <-> 2.4x centered on click
+    // Pan by dragging when zoomed; desktop click toggles Fit <-> 2.4x, touch tap inspects item
     let panState = { active: false, moved: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0 };
+    menaceStage.addEventListener('pointerdown', e => {
+      lastPointerType = e.pointerType || 'mouse';
+    });
     menaceViewport.addEventListener('mousedown', e => {
       if (zoomIdx === 0 || e.button !== 0) return;
+      menaceTooltip.hidden = true;
       panState = {
         active: true,
         moved: false,
@@ -2336,9 +3134,22 @@
       menaceViewport.classList.remove('is-dragging');
     });
 
-    menaceFullImg.addEventListener('click', e => {
+    menaceStage.addEventListener('click', e => {
       if (panState.moved) {
         panState.moved = false;
+        return;
+      }
+      if (lastPointerType === 'touch' || isTouchUi()) {
+        const spot = e.target.closest('.menace-hotspot');
+        if (spot) {
+          menaceHotspots.querySelectorAll('.menace-hotspot.is-selected').forEach(el => el.classList.remove('is-selected'));
+          spot.classList.add('is-selected');
+          menaceTouchBar.innerHTML = renderMenaceTooltipContent(spot.dataset.id) +
+            '<button type="button" class="btn menace-touch-close" aria-label="Close item details">✕</button>';
+          menaceTouchBar.hidden = false;
+        } else {
+          clearMenaceTouchSelection();
+        }
         return;
       }
       if (zoomIdx === 0) {
@@ -2374,6 +3185,7 @@
     // Init
     loadState();
     applyTheme(state.theme);
+    renderMenaceHotspots();
     document.getElementById('menace-preview-img').src = MENACE_GRAPHIC_SRC;
     document.getElementById('menace-full-img').src = MENACE_GRAPHIC_SRC;
     document.getElementById('cash-input').value = formatCashInputValue(state.cash);
