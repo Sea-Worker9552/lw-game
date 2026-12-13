@@ -1412,7 +1412,7 @@
       border-radius: 12px;
       padding: 10px 14px;
       display: grid;
-      grid-template-columns: auto 1fr auto auto;
+      grid-template-columns: 96px minmax(0, 1fr) 136px 220px;
       align-items: center;
       gap: 12px;
       transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
@@ -1530,6 +1530,7 @@
       background: var(--bg-panel-elevated);
       color: var(--text-main);
       cursor: pointer;
+      width: 100%;
     }
 
     .plan-row-right {
@@ -1538,7 +1539,8 @@
       flex-direction: column;
       gap: 2px;
       flex-shrink: 0;
-      min-width: 155px;
+      width: 100%;
+      min-width: 0;
     }
 
     .plan-cash {
@@ -1600,6 +1602,7 @@
 
     .plan-row.is-partial {
       border-left: 3px solid var(--leftover);
+      padding-left: 12px;
     }
 
     .plan-pace-wrap {
