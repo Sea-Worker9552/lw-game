@@ -342,7 +342,7 @@
     .menace-popover {
       position: absolute;
       top: calc(100% + 8px);
-      right: 0;
+      left: 0;
       z-index: 60;
       padding: 8px;
       border-radius: 12px;
@@ -1721,6 +1721,336 @@
         grid-template-columns: 1fr;
       }
     }
+    [hidden] {
+      display: none !important;
+    }
+
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mode-tab {
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mode-tab:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-main);
+    }
+
+    .mode-tab-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .mode-tab-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .mode-tab[data-mode-opt="plan"].active {
+      background: var(--nice-bg);
+      border-color: var(--nice-border);
+      color: var(--nice-text);
+    }
+
+    .mode-tab[data-mode-opt="live"].active {
+      background: var(--must-bg);
+      border-color: var(--must-border);
+      color: var(--must-text);
+    }
+
+    .section-presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tab {
+        padding: 9px 8px;
+      }
+      .mode-tab-title {
+        font-size: 0.84rem;
+      }
+      .mode-tab-sub {
+        font-size: 0.66rem;
+      }
+    }
+
+    .live-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .live-sticky-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 25;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .live-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .live-stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-stat-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .live-stat-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .live-btn-roll {
+      font-family: inherit;
+      background: var(--nice-bg);
+      border: 1px solid var(--nice-border);
+      color: var(--nice-text);
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .live-btn-roll:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .live-btn-roll:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .live-actions-col {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .live-adjust-drawer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .live-cash-input {
+      width: 120px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .live-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .live-item-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .live-item-row.is-partial {
+      border-left: 3px solid var(--leftover);
+    }
+
+    .live-item-row.is-offplan {
+      border-left: 3px solid var(--nice);
+    }
+
+    .live-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      min-width: 38px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--bg-btn-hover);
+    }
+
+    .step-btn-buy {
+      background: var(--must-bg);
+      border-color: var(--must-border);
+      color: var(--must-text);
+    }
+
+    .step-btn-buy:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .step-btn-skip {
+      background: var(--leftover-bg);
+      border-color: var(--leftover-border);
+      color: var(--leftover-text);
+      font-size: 0.76rem;
+      min-height: 32px;
+      padding: 5px 9px;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .live-count-val {
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .signal-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .sig-buy { background: var(--must-bg); color: var(--must-text); border: 1px solid var(--must-border); }
+    .sig-pace { background: var(--leftover-bg); color: var(--leftover-text); border: 1px solid var(--leftover-border); }
+    .sig-skip { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+
+    .offplan-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .offplan-select {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .free-log-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 780px) {
+      .live-top-grid {
+        grid-template-columns: 1fr;
+      }
+      .live-sticky-bar {
+        position: static;
+      }
+      .offplan-select,
+      .live-cash-input {
+        font-size: 16px;
+      }
+      .live-item-controls {
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--border-row);
+        padding-top: 8px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1735,19 +2065,6 @@
         <p>Configure your Black Market Cash, remaining refreshes, and 4-tier item priorities to generate an odds-based buying plan.</p>
       </div>
       <div class="header-controls">
-        <div class="preset-bar">
-          <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Presets:</span>
-          <button type="button" class="btn" id="preset-ew-bp-deco">EW + Blueprints + Decos</button>
-          <div class="menace-wrap">
-            <button type="button" class="btn btn-menace-main" id="preset-menace">Menace Graphic</button>
-            <button type="button" class="btn btn-menace-zoom" id="menace-zoom-btn" title="View full-size Menace Graphic" aria-label="View full-size Menace Graphic">🔍</button>
-            <div class="menace-popover" role="tooltip">
-              <img id="menace-preview-img" alt="Season 1 Black Market guide graphic by Menace">
-              <div class="menace-popover-cap">Click 🔍 to view full size</div>
-            </div>
-          </div>
-          <button type="button" class="btn" id="preset-clear">Clear All</button>
-        </div>
         <div class="theme-switch" role="group" aria-label="Color theme">
           <button type="button" class="theme-btn" data-theme-opt="system">System</button>
           <button type="button" class="theme-btn" data-theme-opt="light">Light</button>
@@ -1756,6 +2073,18 @@
       </div>
     </header>
 
+    <nav class="mode-nav" role="tablist" aria-label="App mode">
+      <button type="button" class="mode-tab active" data-mode-opt="plan" role="tab" aria-selected="true">
+        <span class="mode-tab-title">📐 Plan Mode</span>
+        <span class="mode-tab-sub">Set budget, item priorities &amp; expected haul</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode-opt="live" role="tab" aria-selected="false">
+        <span class="mode-tab-title">⚡ Live Run Mode</span>
+        <span class="mode-tab-sub">Track refreshes, buys, cash &amp; live pacing</span>
+      </button>
+    </nav>
+
+    <div id="plan-view" class="live-stack">
     <!-- 1. Budget & Refreshes -->
     <section class="card">
       <div class="card-title">
@@ -1775,6 +2104,7 @@
               <button type="button" class="chip" data-cash="18050">18,050 (F2P)</button>
               <button type="button" class="chip" data-cash="34050">34,050 (+16k)</button>
               <button type="button" class="chip" data-cash="50000">50,000</button>
+              <button type="button" class="chip" data-cash="60000">60,000</button>
             </div>
           </div>
         </div>
@@ -1822,6 +2152,20 @@
       <div class="card-title">
         <span>2. Item Priorities / Spending Priorities</span>
         <span class="card-subtitle">Discount (2 slots/board) &amp; Regular (3 slots/board)</span>
+      </div>
+
+      <div class="preset-bar section-presets-bar" id="preset-bar">
+        <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Spending Presets:</span>
+        <button type="button" class="btn" id="preset-ew-bp-deco">EW + Blueprints + Decos</button>
+        <div class="menace-wrap">
+          <button type="button" class="btn btn-menace-main" id="preset-menace">Menace Graphic</button>
+          <button type="button" class="btn btn-menace-zoom" id="menace-zoom-btn" title="View full-size Menace Graphic" aria-label="View full-size Menace Graphic">🔍</button>
+          <div class="menace-popover" role="tooltip">
+            <img id="menace-preview-img" alt="Season 1 Black Market guide graphic by Menace">
+            <div class="menace-popover-cap">Click 🔍 to view full size</div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="preset-clear">Clear All</button>
       </div>
 
       <div class="filter-toolbar">
@@ -1941,6 +2285,86 @@
 
       <div id="plan-total-bottom" class="plan-total-bar"></div>
     </section>
+    </div><!-- /#plan-view -->
+
+    <!-- Live Run Mode -->
+    <div id="live-view" class="live-stack" hidden>
+      <!-- Sticky Live Control Bar -->
+      <section class="live-sticky-bar" aria-label="Live Run Controls">
+        <div class="live-top-grid">
+          <div class="live-stat-box">
+            <div class="live-stat-meta">
+              <span class="kpi-label">Live Cash Remaining</span>
+              <span class="live-stat-val" id="live-cash-val" style="color: var(--cash);">50,000</span>
+              <span class="kpi-sub" id="live-spent-sub">0 spent this run</span>
+            </div>
+            <button type="button" class="btn" id="live-toggle-cash-adj">± Adjust Cash</button>
+          </div>
+
+          <div class="live-stat-box">
+            <div class="live-stat-meta">
+              <span class="kpi-label">Refreshes Remaining</span>
+              <span class="live-stat-val" id="live-ref-val">224</span>
+              <span class="kpi-sub" id="live-ref-sub">0 used this run</span>
+            </div>
+            <div class="live-counter">
+              <button type="button" class="live-btn-roll" id="live-ref-minus">Roll (−1)</button>
+              <button type="button" class="step-btn" id="live-ref-plus" title="Undo a refresh mistake (+1)">+1</button>
+            </div>
+          </div>
+
+          <div class="live-actions-col">
+            <button type="button" class="btn" id="live-undo-btn" disabled>↩ Undo</button>
+            <button type="button" class="btn" id="live-reset-btn">Reset Run</button>
+          </div>
+        </div>
+
+        <div id="live-cash-adjust-row" class="live-adjust-drawer" hidden>
+          <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted);">Cash Adjustment:</span>
+          <input type="number" id="live-cash-delta" class="live-cash-input" value="500" min="0" step="50" aria-label="Cash adjustment amount">
+          <button type="button" class="btn btn-active" id="live-cash-add">+ Add</button>
+          <button type="button" class="btn" id="live-cash-sub">− Sub</button>
+          <button type="button" class="btn" id="live-cash-set">Set Exact</button>
+          <button type="button" class="chip" data-live-cash-quick="500">+500</button>
+          <button type="button" class="chip" data-live-cash-quick="1000">+1,000</button>
+          <button type="button" class="chip" data-live-cash-quick="-500">−500</button>
+        </div>
+
+        <div id="live-health-banner" class="alert-banner"></div>
+      </section>
+
+      <!-- Live Planned Checklist -->
+      <section class="card">
+        <div class="card-title">
+          <span>⚡ Live Shopping Checklist</span>
+          <span class="card-subtitle">Tap +1 when bought (or −1 to fix a mistake) — cash &amp; pacing update in real time</span>
+        </div>
+        <div id="live-checklist" style="display: flex; flex-direction: column; gap: 16px;"></div>
+      </section>
+
+      <!-- Off-Plan Purchases -->
+      <section class="card">
+        <div class="card-title">
+          <span>🛍️ Buy Off-Plan Item (Not in Plan)</span>
+          <span class="card-subtitle">Log an item marked Do Not Buy to deduct Cash &amp; recalculate remaining pace</span>
+        </div>
+        <div class="offplan-bar">
+          <select id="offplan-select" class="offplan-select" aria-label="Choose an off-plan item to buy"></select>
+          <button type="button" class="step-btn step-btn-buy" id="offplan-buy-btn">+1 Buy Off-Plan</button>
+        </div>
+        <div id="live-offplan-list" class="live-item-list"></div>
+      </section>
+
+      <!-- Session Summary & Free Jackpots -->
+      <section class="card">
+        <div class="card-title">
+          <span>📊 Session Summary &amp; Free Slot Jackpots</span>
+          <span class="card-subtitle">Optional quick-log for notable Free Slot drops</span>
+        </div>
+        <div class="kpi-grid" id="live-session-kpis"></div>
+        <div class="free-log-grid" id="live-free-grid"></div>
+      </section>
+    </div><!-- /#live-view -->
   </div>
 
   <dialog id="menace-dialog" class="menace-dialog">
@@ -2076,7 +2500,20 @@
 
     const DEFAULT_ORDER = [...STORE_ITEMS].sort((a, b) => a.rank - b.rank).map(x => x.id);
 
+    function createEmptyLiveState() {
+      return {
+        refreshesUsed: 0,
+        bought: {},
+        skipped: {},
+        freeClaimed: {},
+        totalCashSpent: 0,
+        cashAdjustments: 0,
+        history: []
+      };
+    }
+
     let state = {
+      mode: 'plan',
       theme: 'system',
       cash: 50000,
       refreshes: 224,
@@ -2085,8 +2522,26 @@
       filter: 'all',
       search: '',
       priorities: PRESET_EW_BP_DECO(),
-      order: [...DEFAULT_ORDER]
+      order: [...DEFAULT_ORDER],
+      live: createEmptyLiveState()
     };
+
+    function applyMode(mode) {
+      const valid = mode === 'live' ? 'live' : 'plan';
+      state.mode = valid;
+      const isLive = valid === 'live';
+      document.getElementById('plan-view').hidden = isLive;
+      document.getElementById('live-view').hidden = !isLive;
+      document.querySelectorAll('[data-mode-opt]').forEach(btn => {
+        const active = btn.dataset.modeOpt === valid;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (!isLive) {
+        document.getElementById('cash-input').value = formatCashInputValue(state.cash);
+        document.getElementById('refresh-input').value = state.refreshes;
+      }
+    }
 
     function applyTheme(mode) {
       const valid = ['system', 'light', 'dark'].includes(mode) ? mode : 'system';
@@ -2102,6 +2557,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
+        if (['plan', 'live'].includes(parsed.mode)) state.mode = parsed.mode;
         if (['system', 'light', 'dark'].includes(parsed.theme)) state.theme = parsed.theme;
         if (typeof parsed.cash === 'number') state.cash = parsed.cash;
         if (typeof parsed.refreshes === 'number') state.refreshes = parsed.refreshes;
@@ -2129,6 +2585,18 @@
           });
           state.order = cleaned;
         }
+        if (parsed.live && typeof parsed.live === 'object') {
+          const base = createEmptyLiveState();
+          state.live = {
+            refreshesUsed: Math.max(0, Number(parsed.live.refreshesUsed) || 0),
+            bought: parsed.live.bought && typeof parsed.live.bought === 'object' ? { ...parsed.live.bought } : {},
+            skipped: parsed.live.skipped && typeof parsed.live.skipped === 'object' ? { ...parsed.live.skipped } : {},
+            freeClaimed: parsed.live.freeClaimed && typeof parsed.live.freeClaimed === 'object' ? { ...parsed.live.freeClaimed } : {},
+            totalCashSpent: Math.max(0, Number(parsed.live.totalCashSpent) || 0),
+            cashAdjustments: Number(parsed.live.cashAdjustments) || 0,
+            history: Array.isArray(parsed.live.history) ? parsed.live.history.slice(-50) : base.history
+          };
+        }
       } catch (e) {
         // Ignore storage errors
       }
@@ -2137,13 +2605,15 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
           theme: state.theme,
           cash: state.cash,
           refreshes: state.refreshes,
           includeCurrentBoard: state.includeCurrentBoard,
           betReserve: state.betReserve,
           priorities: state.priorities,
-          order: state.order
+          order: state.order,
+          live: state.live
         }));
       } catch (e) {
         // Ignore storage errors
@@ -2650,6 +3120,328 @@
       document.getElementById('plan-total-top').innerHTML = totalBarHtml;
       document.getElementById('plan-total-bottom').innerHTML = totalBarHtml;
       updatePresetButtons();
+
+      const cashInputNow = document.getElementById('cash-input');
+      if (document.activeElement !== cashInputNow) {
+        cashInputNow.value = formatCashInputValue(state.cash);
+      }
+      const refInputNow = document.getElementById('refresh-input');
+      if (document.activeElement !== refInputNow) {
+        refInputNow.value = state.refreshes;
+      }
+
+      renderLive(data);
+    }
+
+    const LIVE_FREE_IDS = ['f4', 'f8', 'f1', 'f2', 'f14', 'f15'];
+
+    function pushLiveUndoSnapshot() {
+      state.live.history.push({
+        cash: state.cash,
+        refreshes: state.refreshes,
+        refreshesUsed: state.live.refreshesUsed,
+        totalCashSpent: state.live.totalCashSpent,
+        cashAdjustments: state.live.cashAdjustments,
+        bought: { ...state.live.bought },
+        skipped: { ...state.live.skipped },
+        freeClaimed: { ...state.live.freeClaimed }
+      });
+      if (state.live.history.length > 50) state.live.history.shift();
+    }
+
+    function liveAdjustRefresh(delta) {
+      if (delta < 0 && state.refreshes <= 0) return;
+      pushLiveUndoSnapshot();
+      state.refreshes = Math.max(0, state.refreshes + delta);
+      state.live.refreshesUsed = Math.max(0, state.live.refreshesUsed - delta);
+      saveState();
+      render();
+    }
+
+    function liveAdjustBuy(itemId, delta) {
+      const item = STORE_ITEMS.find(x => x.id === itemId);
+      if (!item) return;
+      const cur = state.live.bought[itemId] || 0;
+      if (delta < 0 && cur <= 0) return;
+      pushLiveUndoSnapshot();
+      const next = Math.max(0, cur + delta);
+      if (next === 0) delete state.live.bought[itemId];
+      else state.live.bought[itemId] = next;
+      if (delta > 0) {
+        state.cash = Math.max(0, state.cash - item.cost);
+        state.live.totalCashSpent += item.cost;
+      } else {
+        state.cash += item.cost;
+        state.live.totalCashSpent = Math.max(0, state.live.totalCashSpent - item.cost);
+      }
+      saveState();
+      render();
+    }
+
+    function liveAdjustSkip(itemId, delta) {
+      const cur = state.live.skipped[itemId] || 0;
+      if (delta < 0 && cur <= 0) return;
+      pushLiveUndoSnapshot();
+      const next = Math.max(0, cur + delta);
+      if (next === 0) delete state.live.skipped[itemId];
+      else state.live.skipped[itemId] = next;
+      saveState();
+      render();
+    }
+
+    function liveAdjustFree(freeId, delta) {
+      const cur = state.live.freeClaimed[freeId] || 0;
+      if (delta < 0 && cur <= 0) return;
+      pushLiveUndoSnapshot();
+      const next = Math.max(0, cur + delta);
+      if (next === 0) delete state.live.freeClaimed[freeId];
+      else state.live.freeClaimed[freeId] = next;
+      saveState();
+      render();
+    }
+
+    function liveAdjustCash(delta) {
+      if (!delta) return;
+      pushLiveUndoSnapshot();
+      state.cash = Math.max(0, state.cash + delta);
+      state.live.cashAdjustments += delta;
+      saveState();
+      render();
+    }
+
+    function liveSetExactCash(val) {
+      const clean = Math.max(0, Math.round(Number(val) || 0));
+      pushLiveUndoSnapshot();
+      state.live.cashAdjustments += (clean - state.cash);
+      state.cash = clean;
+      saveState();
+      render();
+    }
+
+    function liveUndo() {
+      const snap = state.live.history.pop();
+      if (!snap) return;
+      state.cash = snap.cash;
+      state.refreshes = snap.refreshes;
+      state.live.refreshesUsed = snap.refreshesUsed;
+      state.live.totalCashSpent = snap.totalCashSpent;
+      state.live.cashAdjustments = snap.cashAdjustments;
+      state.live.bought = { ...snap.bought };
+      state.live.skipped = { ...snap.skipped };
+      state.live.freeClaimed = { ...snap.freeClaimed };
+      saveState();
+      render();
+    }
+
+    function liveReset() {
+      if (!window.confirm('Reset all Live Run counters (bought, skipped, refreshes used, free jackpots)? Your item priorities and current Cash / Refreshes will stay as-is.')) return;
+      state.live = createEmptyLiveState();
+      saveState();
+      render();
+    }
+
+    function renderLive(data) {
+      document.getElementById('live-cash-val').textContent = fmtNum(state.cash);
+      document.getElementById('live-spent-sub').textContent = `${fmtNum(state.live.totalCashSpent)} spent this run${state.betReserve > 0 ? ` • ${fmtNum(state.betReserve)} float` : ''}`;
+      document.getElementById('live-ref-val').textContent = fmtNum(state.refreshes);
+      document.getElementById('live-ref-sub').textContent = `${fmtNum(state.live.refreshesUsed)} used this run`;
+      document.getElementById('live-ref-minus').disabled = state.refreshes <= 0;
+      document.getElementById('live-undo-btn').disabled = state.live.history.length === 0;
+
+      // Health Banner
+      const healthEl = document.getElementById('live-health-banner');
+      const mustDeficit = data.tierNeeded.must - data.spendable;
+      if (mustDeficit > 0) {
+        healthEl.className = 'alert-banner alert-danger visible';
+        healthEl.textContent = `Shortfall Alert: Remaining Must-Have items need ~${fmtNum(data.tierNeeded.must)} Cash, which is ~${fmtNum(mustDeficit)} over your ${fmtNum(data.spendable)} spendable Cash. Skip Nice/Leftover items until covered.`;
+      } else if (data.tierNeeded.must + data.tierNeeded.nice > data.spendable) {
+        healthEl.className = 'alert-banner alert-warn visible';
+        healthEl.textContent = `On Track for Must-Haves (${fmtNum(data.spendable - data.tierNeeded.must)} Cash left for Nice/Leftover) — follow the live PACE badges below.`;
+      } else {
+        healthEl.className = 'alert-banner visible';
+        healthEl.style.background = 'var(--must-bg)';
+        healthEl.style.border = '1px solid var(--must-border)';
+        healthEl.style.color = 'var(--must-text)';
+        healthEl.textContent = `On Track: All remaining Must-Have & Nice-to-Have items are 100% funded (~${fmtNum(data.remainingCash)} projected leftover Cash).`;
+      }
+
+      // Live Checklist grouped by Tier
+      const checklistEl = document.getElementById('live-checklist');
+      const tierMeta = [
+        { key: 'must', title: 'Tier 1: Must Have', cls: 'tier-must-hdr' },
+        { key: 'nice', title: 'Tier 2: Nice to Have', cls: 'tier-nice-hdr' },
+        { key: 'leftover', title: 'Tier 3: Buy Only With Leftover Cash', cls: 'tier-leftover-hdr' }
+      ];
+
+      checklistEl.innerHTML = tierMeta.map(tm => {
+        const rows = data.allocatedRows[tm.key];
+        if (rows.length === 0) return '';
+
+        const itemsHtml = rows.map(r => {
+          const bought = state.live.bought[r.id] || 0;
+          const skipped = state.live.skipped[r.id] || 0;
+          const seen = bought + skipped;
+          const buyPct = r.status === 'full' ? 100 : (r.status === 'partial' ? Math.min(99, Math.max(1, Math.round(r.buyRate * 100))) : 0);
+
+          let sigHtml = '';
+          if (r.status === 'full') {
+            sigHtml = `<span class="signal-pill sig-buy">BUY ALL</span>`;
+          } else if (r.status === 'partial') {
+            const paceText = formatPacingRatio(r.buyRate);
+            let cue = '';
+            if (seen > 0) {
+              const actualRate = bought / seen;
+              cue = actualRate <= r.buyRate ? ' → BUY NEXT' : ' → SKIP NEXT';
+            }
+            sigHtml = `<span class="signal-pill sig-pace">PACE: ~${paceText} (${buyPct}%)${cue}</span>`;
+          } else {
+            sigHtml = `<span class="signal-pill sig-skip">SKIP (UNFUNDED)</span>`;
+          }
+
+          const expSoFar = state.live.refreshesUsed * r.slots * (r.weight / r.denom);
+          const expSoFarStr = state.live.refreshesUsed > 0 ? ` • Exp so far: ~${fmtDec(expSoFar)}` : '';
+          const showSkipCtrl = r.status === 'partial' || skipped > 0;
+
+          return `
+            <div class="live-item-row ${r.status === 'partial' ? 'is-partial' : ''}">
+              <div class="plan-row-main">
+                <img class="item-icon-plan" src="${ITEM_ICONS[r.id] || ''}" alt="${r.name}">
+                <div class="plan-row-left">
+                  <div class="plan-row-title">
+                    <span class="store-badge ${r.store === 'discount' ? 'badge-discount' : 'badge-regular'}">${r.store === 'discount' ? 'Disc' : 'Reg'}</span>
+                    <span>${r.qty}× ${r.name}</span>
+                    <span style="color: var(--cash); font-size: 0.78rem;">(${fmtNum(r.cost)} Cash)</span>
+                    ${sigHtml}
+                  </div>
+                  <div class="plan-row-sub">
+                    Bought: <strong>${bought}</strong> (${fmtNum(bought * r.qty)} ${r.unitLabel}) • Rem. exp: ~${fmtDec(r.expRolls)}${expSoFarStr}${seen > 0 && showSkipCtrl ? ` • Seen: ${seen} (${Math.round((bought / seen) * 100)}%)` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="live-item-controls">
+                ${showSkipCtrl ? `
+                  <div class="live-counter" title="Track skipped appearances">
+                    <button type="button" class="step-btn step-btn-skip" data-live-skip="${r.id}" data-delta="-1" ${skipped <= 0 ? 'disabled' : ''}>−1</button>
+                    <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Skip: ${skipped}</span>
+                    <button type="button" class="step-btn step-btn-skip" data-live-skip="${r.id}" data-delta="1">Skip +1</button>
+                  </div>
+                ` : ''}
+                <div class="live-counter">
+                  <button type="button" class="step-btn" data-live-buy="${r.id}" data-delta="-1" ${bought <= 0 ? 'disabled' : ''} aria-label="Remove 1 ${r.name}">−1</button>
+                  <span class="live-count-val">${bought}</span>
+                  <button type="button" class="step-btn step-btn-buy" data-live-buy="${r.id}" data-delta="1" aria-label="Buy 1 ${r.name}">+1 Bought</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="plan-section">
+            <div class="plan-tier-header ${tm.cls}">
+              <span>${tm.title}</span>
+              <span>Rem. Need: ~${fmtNum(data.tierNeeded[tm.key])} Cash</span>
+            </div>
+            <div class="live-item-list">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('') || `<div class="empty-msg">No planned items selected. Switch to 📐 Plan to select your priority items.</div>`;
+
+      // Off-Plan Select & List
+      const offplanSelect = document.getElementById('offplan-select');
+      const prevOffplanVal = offplanSelect.value;
+      const skipItems = STORE_ITEMS.filter(x => (state.priorities[x.id] || 'skip') === 'skip');
+      const discSkip = skipItems.filter(x => x.store === 'discount');
+      const regSkip = skipItems.filter(x => x.store === 'regular');
+      offplanSelect.innerHTML = `
+        <optgroup label="Discount Tab (Do Not Buy)">
+          ${discSkip.map(x => `<option value="${x.id}">[Disc] ${x.qty}× ${x.name} — ${fmtNum(x.cost)} Cash</option>`).join('')}
+        </optgroup>
+        <optgroup label="Regular Tab (Do Not Buy)">
+          ${regSkip.map(x => `<option value="${x.id}">[Reg] ${x.qty}× ${x.name} — ${fmtNum(x.cost)} Cash</option>`).join('')}
+        </optgroup>
+      `;
+      if (prevOffplanVal && skipItems.some(x => x.id === prevOffplanVal)) {
+        offplanSelect.value = prevOffplanVal;
+      }
+      document.getElementById('offplan-buy-btn').disabled = skipItems.length === 0;
+
+      const offplanBought = skipItems.filter(x => (state.live.bought[x.id] || 0) > 0);
+      const offplanListEl = document.getElementById('live-offplan-list');
+      if (offplanBought.length === 0) {
+        offplanListEl.innerHTML = `<div class="empty-msg">No off-plan items bought during this run.</div>`;
+      } else {
+        offplanListEl.innerHTML = offplanBought.map(x => {
+          const cnt = state.live.bought[x.id] || 0;
+          return `
+            <div class="live-item-row is-offplan">
+              <div class="plan-row-main">
+                <img class="item-icon-plan" src="${ITEM_ICONS[x.id] || ''}" alt="${x.name}">
+                <div class="plan-row-left">
+                  <div class="plan-row-title">
+                    <span class="store-badge ${x.store === 'discount' ? 'badge-discount' : 'badge-regular'}">${x.store === 'discount' ? 'Disc' : 'Reg'}</span>
+                    <span>${x.qty}× ${x.name}</span>
+                    <span style="color: var(--cash); font-size: 0.78rem;">(${fmtNum(x.cost)} Cash ea)</span>
+                  </div>
+                  <div class="plan-row-sub">
+                    Off-Plan Spent: <strong>${fmtNum(cnt * x.cost)} Cash</strong> • ${fmtNum(cnt * x.qty)} ${x.unitLabel}
+                  </div>
+                </div>
+              </div>
+              <div class="live-counter">
+                <button type="button" class="step-btn" data-live-buy="${x.id}" data-delta="-1">−1</button>
+                <span class="live-count-val">${cnt}</span>
+                <button type="button" class="step-btn step-btn-buy" data-live-buy="${x.id}" data-delta="1">+1</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Session Summary KPIs & Free Jackpots
+      const totalPaidBuys = Object.values(state.live.bought).reduce((s, v) => s + (Number(v) || 0), 0);
+      const offplanSpend = offplanBought.reduce((s, x) => s + (state.live.bought[x.id] || 0) * x.cost, 0);
+      document.getElementById('live-session-kpis').innerHTML = `
+        <div class="kpi-box">
+          <span class="kpi-label">Refreshes Used</span>
+          <span class="kpi-val">${fmtNum(state.live.refreshesUsed)}</span>
+          <span class="kpi-sub">${fmtNum(state.refreshes)} remaining</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Total Cash Spent</span>
+          <span class="kpi-val" style="color: var(--cash);">${fmtNum(state.live.totalCashSpent)}</span>
+          <span class="kpi-sub">${fmtNum(state.cash)} remaining</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Paid Buys Logged</span>
+          <span class="kpi-val">${fmtNum(totalPaidBuys)}</span>
+          <span class="kpi-sub">Across all tiers</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Off-Plan Spend</span>
+          <span class="kpi-val">${fmtNum(offplanSpend)}</span>
+          <span class="kpi-sub">${offplanBought.length} off-plan type${offplanBought.length === 1 ? '' : 's'}</span>
+        </div>
+      `;
+
+      const freeLogEl = document.getElementById('live-free-grid');
+      freeLogEl.innerHTML = LIVE_FREE_IDS.map(fid => {
+        const f = FREE_ITEMS.find(x => x.id === fid);
+        const cnt = state.live.freeClaimed[fid] || 0;
+        return `
+          <div class="free-chip">
+            <div class="free-chip-left">
+              <img class="item-icon-free" src="${ITEM_ICONS[fid] || ''}" alt="${f.name}">
+              <span style="color: var(--text-main); font-weight: 600;">${f.qty}× ${f.name}</span>
+            </div>
+            <div class="live-counter" style="gap: 4px;">
+              <button type="button" class="step-btn" style="min-width:28px;min-height:26px;padding:2px 6px;font-size:0.74rem;" data-live-free="${fid}" data-delta="-1" ${cnt <= 0 ? 'disabled' : ''}>−</button>
+              <span style="min-width:18px;text-align:center;font-weight:800;font-size:0.8rem;">${cnt}</span>
+              <button type="button" class="step-btn step-btn-buy" style="min-width:28px;min-height:26px;padding:2px 6px;font-size:0.74rem;" data-live-free="${fid}" data-delta="1">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function matchesPreset(presetMap) {
@@ -3182,9 +3974,69 @@
       }
     });
 
+    // Mode Switcher & Live Run Event Wiring
+    document.querySelectorAll('[data-mode-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyMode(btn.dataset.modeOpt);
+        saveState();
+      });
+    });
+
+    document.getElementById('live-ref-minus').addEventListener('click', () => liveAdjustRefresh(-1));
+    document.getElementById('live-ref-plus').addEventListener('click', () => liveAdjustRefresh(1));
+    document.getElementById('live-undo-btn').addEventListener('click', liveUndo);
+    document.getElementById('live-reset-btn').addEventListener('click', liveReset);
+
+    document.getElementById('live-toggle-cash-adj').addEventListener('click', () => {
+      const row = document.getElementById('live-cash-adjust-row');
+      row.hidden = !row.hidden;
+    });
+
+    document.getElementById('live-cash-add').addEventListener('click', () => {
+      const amt = Math.max(0, Number(document.getElementById('live-cash-delta').value) || 0);
+      if (amt > 0) liveAdjustCash(amt);
+    });
+
+    document.getElementById('live-cash-sub').addEventListener('click', () => {
+      const amt = Math.max(0, Number(document.getElementById('live-cash-delta').value) || 0);
+      if (amt > 0) liveAdjustCash(-amt);
+    });
+
+    document.getElementById('live-cash-set').addEventListener('click', () => {
+      const val = Math.max(0, Number(document.getElementById('live-cash-delta').value) || 0);
+      liveSetExactCash(val);
+    });
+
+    document.querySelectorAll('[data-live-cash-quick]').forEach(btn => {
+      btn.addEventListener('click', () => liveAdjustCash(Number(btn.dataset.liveCashQuick)));
+    });
+
+    document.getElementById('offplan-buy-btn').addEventListener('click', () => {
+      const id = document.getElementById('offplan-select').value;
+      if (id) liveAdjustBuy(id, 1);
+    });
+
+    document.getElementById('live-view').addEventListener('click', e => {
+      const buyBtn = e.target.closest('[data-live-buy]');
+      if (buyBtn) {
+        liveAdjustBuy(buyBtn.dataset.liveBuy, Number(buyBtn.dataset.delta));
+        return;
+      }
+      const skipBtn = e.target.closest('[data-live-skip]');
+      if (skipBtn) {
+        liveAdjustSkip(skipBtn.dataset.liveSkip, Number(skipBtn.dataset.delta));
+        return;
+      }
+      const freeBtn = e.target.closest('[data-live-free]');
+      if (freeBtn) {
+        liveAdjustFree(freeBtn.dataset.liveFree, Number(freeBtn.dataset.delta));
+      }
+    });
+
     // Init
     loadState();
     applyTheme(state.theme);
+    applyMode(state.mode);
     renderMenaceHotspots();
     document.getElementById('menace-preview-img').src = MENACE_GRAPHIC_SRC;
     document.getElementById('menace-full-img').src = MENACE_GRAPHIC_SRC;
