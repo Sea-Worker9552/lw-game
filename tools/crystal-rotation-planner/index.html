@@ -1,185 +1,358 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Crystal Economy &amp; Event Rotation Optimizer</title>
+  <script>
+    (function() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('last_war_crystal_planner_v1') || '{}');
+        const raw = saved.themeMode === 'auto' ? 'system' : saved.themeMode;
+        const theme = ['system', 'light', 'dark'].includes(raw) ? raw : 'system';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'system';
+      }
+    })();
+  </script>
   <style>
     :root {
-      --bg-light: #f4f6f9;
-      --surface-light: #ffffff;
-      --surface-alt-light: #f0f3f7;
-      --text-light: #151b26;
-      --muted-light: #526075;
-      --border-light: #d7dee8;
-      --accent-light: #1d4ed8;
-      --accent-text-light: #ffffff;
-      --ok-light: #15803d;
-      --ok-bg-light: #dcfce7;
-      --warn-light: #b45309;
-      --warn-bg-light: #fef3c7;
-      --bad-light: #b91c1c;
-      --bad-bg-light: #fee2e2;
+      color-scheme: dark;
+      --bg-page: #09101d;
+      --bg-grad-1: rgba(74, 222, 128, 0.09);
+      --bg-grad-2: rgba(56, 189, 248, 0.10);
+      --bg-grad-3: rgba(251, 191, 36, 0.08);
+      --bg-card: rgba(19, 30, 51, 0.92);
+      --bg-panel-elevated: #1b2944;
+      --bg-btn-hover: #233557;
+      --bg-input: #0d1627;
+      --bg-surface-soft: rgba(255, 255, 255, 0.03);
+      --bg-surface-hover: rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --border-row: rgba(255, 255, 255, 0.05);
 
-      --bg-dark: #0e131b;
-      --surface-dark: #161e2b;
-      --surface-alt-dark: #1d2738;
-      --text-dark: #edf2f7;
-      --muted-dark: #9aa8bd;
-      --border-dark: #2a364b;
-      --accent-dark: #60a5fa;
-      --accent-text-dark: #0b1220;
-      --ok-dark: #4ade80;
-      --ok-bg-dark: #123322;
-      --warn-dark: #fbbf24;
-      --warn-bg-dark: #382810;
-      --bad-dark: #f87171;
-      --bad-bg-dark: #3b181c;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
 
-      --bg: var(--bg-light);
-      --surface: var(--surface-light);
-      --surface-alt: var(--surface-alt-light);
-      --text: var(--text-light);
-      --muted: var(--muted-light);
-      --border: var(--border-light);
-      --accent: var(--accent-light);
-      --accent-text: var(--accent-text-light);
-      --ok: var(--ok-light);
-      --ok-bg: var(--ok-bg-light);
-      --warn: var(--warn-light);
-      --warn-bg: var(--warn-bg-light);
-      --bad: var(--bad-light);
-      --bad-bg: var(--bad-bg-light);
+      --must: #22c55e;
+      --must-text: #86efac;
+      --must-bg: rgba(34, 197, 94, 0.14);
+      --must-border: rgba(34, 197, 94, 0.45);
 
-      color-scheme: light dark;
-      accent-color: var(--accent);
+      --nice: #38bdf8;
+      --nice-text: #7dd3fc;
+      --nice-bg: rgba(56, 189, 248, 0.14);
+      --nice-border: rgba(56, 189, 248, 0.45);
+
+      --leftover: #fbbf24;
+      --leftover-text: #fde68a;
+      --leftover-bg: rgba(251, 191, 36, 0.14);
+      --leftover-border: rgba(251, 191, 36, 0.45);
+
+      --danger: #ef4444;
+      --danger-text: #fca5a5;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.45);
+
+      --purple-text: #d8b4fe;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --purple-border: rgba(168, 85, 247, 0.45);
+
+      --font-ui: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Semantic aliases */
+      --bg: var(--bg-page);
+      --surface: var(--bg-card);
+      --surface-alt: var(--bg-input);
+      --text: var(--text-main);
+      --muted: var(--text-muted);
+      --border: var(--border-subtle);
+      --accent: var(--nice);
+      --accent-text: #09101d;
+      --ok: var(--must-text);
+      --ok-bg: var(--must-bg);
+      --warn: var(--leftover-text);
+      --warn-bg: var(--leftover-bg);
+      --bad: var(--danger-text);
+      --bad-bg: var(--danger-bg);
+      accent-color: var(--nice);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: var(--bg-dark);
-        --surface: var(--surface-dark);
-        --surface-alt: var(--surface-alt-dark);
-        --text: var(--text-dark);
-        --muted: var(--muted-dark);
-        --border: var(--border-dark);
-        --accent: var(--accent-dark);
-        --accent-text: var(--accent-text-dark);
-        --ok: var(--ok-dark);
-        --ok-bg: var(--ok-bg-dark);
-        --warn: var(--warn-dark);
-        --warn-bg: var(--warn-bg-dark);
-        --bad: var(--bad-dark);
-        --bad-bg: var(--bad-bg-dark);
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #f1f5f9;
+      --bg-grad-1: rgba(22, 163, 74, 0.08);
+      --bg-grad-2: rgba(2, 132, 199, 0.08);
+      --bg-grad-3: rgba(217, 119, 6, 0.06);
+      --bg-card: #ffffff;
+      --bg-panel-elevated: #e2e8f0;
+      --bg-btn-hover: #cbd5e1;
+      --bg-input: #f8fafc;
+      --bg-surface-soft: rgba(15, 23, 42, 0.03);
+      --bg-surface-hover: rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --border-row: rgba(15, 23, 42, 0.07);
+
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+
+      --must: #16a34a;
+      --must-text: #15803d;
+      --must-bg: rgba(22, 163, 74, 0.11);
+      --must-border: rgba(22, 163, 74, 0.40);
+
+      --nice: #0284c7;
+      --nice-text: #0369a1;
+      --nice-bg: rgba(2, 132, 199, 0.11);
+      --nice-border: rgba(2, 132, 199, 0.38);
+
+      --leftover: #d97706;
+      --leftover-text: #b45309;
+      --leftover-bg: rgba(217, 119, 6, 0.11);
+      --leftover-border: rgba(217, 119, 6, 0.38);
+
+      --danger: #dc2626;
+      --danger-text: #b91c1c;
+      --danger-bg: rgba(220, 38, 38, 0.09);
+      --danger-border: rgba(220, 38, 38, 0.35);
+
+      --purple-text: #6d28d9;
+      --purple-bg: rgba(109, 40, 217, 0.10);
+      --purple-border: rgba(109, 40, 217, 0.35);
+
+      --accent-text: #ffffff;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root[data-theme="system"] {
+        color-scheme: light;
+        --bg-page: #f1f5f9;
+        --bg-grad-1: rgba(22, 163, 74, 0.08);
+        --bg-grad-2: rgba(2, 132, 199, 0.08);
+        --bg-grad-3: rgba(217, 119, 6, 0.06);
+        --bg-card: #ffffff;
+        --bg-panel-elevated: #e2e8f0;
+        --bg-btn-hover: #cbd5e1;
+        --bg-input: #f8fafc;
+        --bg-surface-soft: rgba(15, 23, 42, 0.03);
+        --bg-surface-hover: rgba(15, 23, 42, 0.06);
+        --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07);
+        --border-subtle: rgba(15, 23, 42, 0.11);
+        --border-strong: rgba(15, 23, 42, 0.22);
+        --border-row: rgba(15, 23, 42, 0.07);
+
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #64748b;
+
+        --must: #16a34a;
+        --must-text: #15803d;
+        --must-bg: rgba(22, 163, 74, 0.11);
+        --must-border: rgba(22, 163, 74, 0.40);
+
+        --nice: #0284c7;
+        --nice-text: #0369a1;
+        --nice-bg: rgba(2, 132, 199, 0.11);
+        --nice-border: rgba(2, 132, 199, 0.38);
+
+        --leftover: #d97706;
+        --leftover-text: #b45309;
+        --leftover-bg: rgba(217, 119, 6, 0.11);
+        --leftover-border: rgba(217, 119, 6, 0.38);
+
+        --danger: #dc2626;
+        --danger-text: #b91c1c;
+        --danger-bg: rgba(220, 38, 38, 0.09);
+        --danger-border: rgba(220, 38, 38, 0.35);
+
+        --purple-text: #6d28d9;
+        --purple-bg: rgba(109, 40, 217, 0.10);
+        --purple-border: rgba(109, 40, 217, 0.35);
+
+        --accent-text: #ffffff;
       }
     }
-
-    @supports (color: light-dark(white, black)) {
-      :root {
-        --bg: light-dark(var(--bg-light), var(--bg-dark));
-        --surface: light-dark(var(--surface-light), var(--surface-dark));
-        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
-        --text: light-dark(var(--text-light), var(--text-dark));
-        --muted: light-dark(var(--muted-light), var(--muted-dark));
-        --border: light-dark(var(--border-light), var(--border-dark));
-        --accent: light-dark(var(--accent-light), var(--accent-dark));
-        --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
-        --ok: light-dark(var(--ok-light), var(--ok-dark));
-        --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
-        --warn: light-dark(var(--warn-light), var(--warn-dark));
-        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
-        --bad: light-dark(var(--bad-light), var(--bad-dark));
-        --bad-bg: light-dark(var(--bad-bg-light), var(--bad-bg-dark));
-      }
-    }
-
-    :root[data-theme="light"] { color-scheme: light; }
-    :root[data-theme="dark"] { color-scheme: dark; }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      min-height: 100dvh;
+      font-family: var(--font-ui);
+      background:
+        radial-gradient(circle at 14% 10%, var(--bg-grad-1), transparent 40%),
+        radial-gradient(circle at 86% 14%, var(--bg-grad-2), transparent 42%),
+        radial-gradient(circle at 50% 92%, var(--bg-grad-3), transparent 45%),
+        var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-inline-size: 1280px;
+      max-inline-size: 1320px;
       margin-inline: auto;
-      padding-block: 1.5rem 3rem;
-      padding-inline: 1rem;
+      padding-block: 18px 48px;
+      padding-inline: 16px;
       display: grid;
-      gap: 1.25rem;
+      gap: 16px;
     }
 
-    header {
+    .page-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
     }
 
-    h1 {
+    .title-group h1 {
       margin: 0;
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
       line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--must-bg);
+      color: var(--must-text);
+      border: 1px solid var(--must-border);
     }
 
     .subtitle {
-      margin: 0.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-main);
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .theme-btn.active {
+      background: var(--bg-panel-elevated);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     }
 
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 8px;
       align-items: center;
     }
 
     button {
       font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 0.45rem 0.85rem;
-      background: var(--surface);
-      color: var(--text);
-      transition: border-color 0.15s, background-color 0.15s;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 7px 12px;
+      background: var(--bg-panel-elevated);
+      color: var(--text-main);
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
       touch-action: manipulation;
     }
 
-    button:hover { border-color: var(--accent); }
+    button:hover {
+      background: var(--bg-btn-hover);
+      border-color: var(--border-strong);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
 
     button.primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-      font-weight: 600;
+      background: var(--nice-bg);
+      color: var(--nice-text);
+      border-color: var(--nice-border);
+      font-weight: 800;
+    }
+
+    button.primary:hover {
+      background: var(--nice-bg);
+      border-color: var(--nice);
+      filter: brightness(1.08);
     }
 
     button.preset-btn.active {
-      border-color: var(--accent);
-      background: var(--surface-alt);
-      font-weight: 600;
+      border-color: var(--nice-border);
+      background: var(--nice-bg);
+      color: var(--nice-text);
+      font-weight: 700;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
     }
 
     .card h2 {
       margin: 0 0 0.75rem;
-      font-size: 1.05rem;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.005em;
     }
 
     .presets-bar {
@@ -288,16 +461,27 @@
 
     input[type="number"],
     input[type="text"],
+    input[type="date"],
     select {
       font: inherit;
-      font-size: 0.92rem;
-      padding: 0.4rem 0.55rem;
-      border: 1px solid var(--border);
-      border-radius: 0.4rem;
-      background: var(--surface-alt);
-      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.48rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-input);
+      color: var(--text-main);
       inline-size: 100%;
+      outline: none;
+      transition: border-color 0.15s ease;
       touch-action: manipulation;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--nice);
     }
 
     .hint {
@@ -318,26 +502,32 @@
     }
 
     .chip-btn {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.22rem 0.52rem;
-      border-radius: 0.35rem;
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chip-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
     }
 
     .chip-btn.active {
-      border-color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 14%, var(--surface-alt));
-      color: var(--accent);
+      border-color: var(--nice-border);
+      background: var(--nice-bg);
+      color: var(--nice-text);
     }
 
     .gauge {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 0.6rem;
-      padding: 0.8rem 0.95rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
       display: grid;
       align-content: start;
       gap: 0.45rem;
@@ -374,9 +564,9 @@
       flex-shrink: 0;
     }
 
-    .badge.ok { background: var(--ok-bg); color: var(--ok); }
-    .badge.warn { background: var(--warn-bg); color: var(--warn); }
-    .badge.bad { background: var(--bad-bg); color: var(--bad); }
+    .badge.ok { background: var(--must-bg); color: var(--must-text); border: 1px solid var(--must-border); }
+    .badge.warn { background: var(--leftover-bg); color: var(--leftover-text); border: 1px solid var(--leftover-border); }
+    .badge.bad { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
 
     .bh-jammer-badge {
       display: inline-block;
@@ -392,36 +582,36 @@
       overflow: hidden;
       appearance: none;
       -webkit-appearance: none;
-      background: var(--border);
-      accent-color: var(--accent);
+      background: var(--bg-panel-elevated);
+      accent-color: var(--nice);
     }
 
     progress::-webkit-progress-bar {
-      background: var(--border);
+      background: var(--bg-panel-elevated);
       border-radius: 999px;
     }
 
     progress::-webkit-progress-value {
-      background: var(--accent);
+      background: var(--nice);
       border-radius: 999px;
     }
 
     progress::-moz-progress-bar {
-      background: var(--accent);
+      background: var(--nice);
       border-radius: 999px;
     }
 
-    progress.ok { accent-color: var(--ok); }
-    progress.ok::-webkit-progress-value { background: var(--ok); }
-    progress.ok::-moz-progress-bar { background: var(--ok); }
+    progress.ok { accent-color: var(--must); }
+    progress.ok::-webkit-progress-value { background: var(--must); }
+    progress.ok::-moz-progress-bar { background: var(--must); }
 
-    progress.warn { accent-color: var(--warn); }
-    progress.warn::-webkit-progress-value { background: var(--warn); }
-    progress.warn::-moz-progress-bar { background: var(--warn); }
+    progress.warn { accent-color: var(--leftover); }
+    progress.warn::-webkit-progress-value { background: var(--leftover); }
+    progress.warn::-moz-progress-bar { background: var(--leftover); }
 
-    progress.bad { accent-color: var(--bad); }
-    progress.bad::-webkit-progress-value { background: var(--bad); }
-    progress.bad::-moz-progress-bar { background: var(--bad); }
+    progress.bad { accent-color: var(--danger); }
+    progress.bad::-webkit-progress-value { background: var(--danger); }
+    progress.bad::-moz-progress-bar { background: var(--danger); }
 
     .gauge-breakdown {
       display: grid;
@@ -446,8 +636,9 @@
     .table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: var(--bg-input);
     }
 
     .schedule-table td.action-cell {
@@ -485,13 +676,18 @@
     th, td {
       padding: 0.55rem 0.75rem;
       text-align: start;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-row);
       vertical-align: top;
     }
 
     th {
-      background: var(--surface-alt);
-      font-weight: 700;
+      background: var(--bg-surface-soft);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
       white-space: nowrap;
     }
 
@@ -500,7 +696,11 @@
     }
 
     tr.cycle-even td {
-      background: color-mix(in srgb, var(--surface-alt) 55%, transparent);
+      background: var(--bg-surface-soft);
+    }
+
+    tbody tr:not(.month-reset-row):hover td:not(.cycle-cell) {
+      background: var(--bg-surface-hover);
     }
 
     td.cycle-cell {
@@ -529,27 +729,27 @@
     }
 
     .ev-bh {
-      color: light-dark(#1d4ed8, #93c5fd);
-      background: light-dark(#dbeafe, #172554);
-      border-color: light-dark(#93c5fd, #1e40af);
+      color: var(--nice-text);
+      background: var(--nice-bg);
+      border-color: var(--nice-border);
     }
 
     .ev-gm {
-      color: light-dark(#b45309, #fcd34d);
-      background: light-dark(#fef3c7, #422006);
-      border-color: light-dark(#fcd34d, #92400e);
+      color: var(--leftover-text);
+      background: var(--leftover-bg);
+      border-color: var(--leftover-border);
     }
 
     .ev-ab {
-      color: light-dark(#15803d, #86efac);
-      background: light-dark(#dcfce7, #143322);
-      border-color: light-dark(#86efac, #166534);
+      color: var(--must-text);
+      background: var(--must-bg);
+      border-color: var(--must-border);
     }
 
     .ev-tm {
-      color: light-dark(#6d28d9, #d8b4fe);
-      background: light-dark(#ede9fe, #2e1065);
-      border-color: light-dark(#c4b5fd, #6b21a8);
+      color: var(--purple-text);
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
     }
 
     .action-main { font-weight: 600; }
@@ -661,8 +861,39 @@
       color: var(--muted);
     }
 
-    #custom-event-dialog {
+    #custom-event-dialog,
+    #live-week-dialog {
       max-inline-size: min(96vw, 660px);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .row-action-btn {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      min-block-size: 0;
+    }
+
+    .row-action-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+    }
+
+    .row-action-btn.active {
+      background: var(--leftover-bg);
+      border-color: var(--leftover-border);
+      color: var(--leftover-text);
     }
 
     .custom-edit-btn {
@@ -854,6 +1085,22 @@
     #info-blitz-bullets { position-anchor: --info-blitz-bullets; }
     button[interestfor="info-blitz-sb"] { anchor-name: --info-blitz-sb; }
     #info-blitz-sb { position-anchor: --info-blitz-sb; }
+    button[interestfor="info-live-rem"] { anchor-name: --info-live-rem; }
+    #info-live-rem {
+      position-anchor: --info-live-rem;
+      max-inline-size: min(370px, calc(100vw - 16px));
+      left: auto;
+      right: anchor(right);
+      transform: none;
+    }
+    button[interestfor="info-live-rem-vs"] { anchor-name: --info-live-rem-vs; }
+    #info-live-rem-vs { position-anchor: --info-live-rem-vs; }
+    button[interestfor="info-live-rem-atk"] { anchor-name: --info-live-rem-atk; }
+    #info-live-rem-atk { position-anchor: --info-live-rem-atk; }
+    button[interestfor="info-live-rem-boss"] { anchor-name: --info-live-rem-boss; }
+    #info-live-rem-boss { position-anchor: --info-live-rem-boss; }
+    button[interestfor="info-live-rem-factory"] { anchor-name: --info-live-rem-factory; }
+    #info-live-rem-factory { position-anchor: --info-live-rem-factory; }
 
     .blitz-subrow {
       margin-top: 0.75rem;
@@ -894,8 +1141,216 @@
       color: var(--muted);
     }
 
+    .tip-list {
+      margin: 0.3rem 0 0;
+      padding-inline-start: 1.05rem;
+      display: grid;
+      gap: 0.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .tip-list strong {
+      color: var(--text);
+    }
+
     .info-popover[popover]:is(:popover-open, .\:popover-open) {
       display: block;
+    }
+
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mode-tab {
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mode-tab:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-main);
+      border-color: transparent;
+    }
+
+    .mode-tab-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .mode-tab-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .mode-tab[data-mode-opt="plan"].active,
+    .mode-tab[data-mode-opt="plan"][aria-selected="true"] {
+      background: var(--nice-bg);
+      border-color: var(--nice-border);
+      color: var(--nice-text);
+    }
+
+    .mode-tab[data-mode-opt="live"].active,
+    .mode-tab[data-mode-opt="live"][aria-selected="true"] {
+      background: var(--must-bg);
+      border-color: var(--must-border);
+      color: var(--must-text);
+    }
+
+    #plan-view,
+    #live-view {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    #plan-view[hidden],
+    #live-view[hidden] {
+      display: none;
+    }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .live-subblock {
+      margin-top: 0.85rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .live-subhead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .live-stashes {
+      margin-top: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface-alt);
+    }
+
+    .live-stashes summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .live-stashes[open] summary {
+      margin-block-end: 0.7rem;
+    }
+
+    .live-override-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .live-override-bar select {
+      inline-size: auto;
+      max-inline-size: 100%;
+    }
+
+    .live-active-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+    }
+
+    .verdict-banner {
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .verdict-banner.ok {
+      background: var(--must-bg);
+      border-color: var(--must-border);
+      color: var(--text-main);
+    }
+
+    .verdict-banner.warn {
+      background: var(--leftover-bg);
+      border-color: var(--leftover-border);
+      color: var(--text-main);
+    }
+
+    .verdict-banner.bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--text-main);
+    }
+
+    .verdict-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .verdict-list {
+      margin: 0.15rem 0 0;
+      padding-inline-start: 1.2rem;
+      font-size: 0.84rem;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    tr.month-reset-row td {
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface-alt));
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.75rem;
+      border-top: 2px solid var(--accent);
+    }
+
+    tr.live-issue td {
+      background: color-mix(in srgb, var(--bad-bg) 55%, var(--surface));
+    }
+
+    .live-meta-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 0.3rem;
+      margin-inline-start: 0.3rem;
+      vertical-align: middle;
     }
 
     @media (max-width: 900px) {
@@ -913,27 +1368,43 @@
 
       .schedule-table th:first-child {
         z-index: 2;
-        background: var(--surface-alt);
+        background: color-mix(in srgb, var(--bg-panel-elevated) 50%, var(--bg-input));
       }
 
       .schedule-table td:first-child {
-        background: var(--surface);
+        background: var(--bg-input);
       }
 
       .schedule-table tr.cycle-even td:first-child {
-        background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface));
+        background: color-mix(in srgb, var(--bg-panel-elevated) 45%, var(--bg-input));
+      }
+
+      .schedule-table tr.live-issue td:first-child {
+        background: color-mix(in srgb, var(--danger) 20%, var(--bg-input));
       }
     }
 
     @media (max-width: 768px), (pointer: coarse) {
       input[type="number"],
       input[type="text"],
+      input[type="date"],
       select {
         font-size: 1rem;
       }
 
       button {
         min-block-size: 2.5rem;
+      }
+
+      .theme-btn {
+        min-block-size: 0;
+        padding: 6px 10px;
+      }
+
+      .row-action-btn {
+        min-block-size: 2rem;
+        padding: 4px 10px;
+        font-size: 0.76rem;
       }
 
       .chip-btn {
@@ -967,13 +1438,28 @@
         gap: 1rem;
       }
 
+      .page-header,
       .card {
-        padding: 0.85rem 0.9rem;
+        padding: 12px;
+        border-radius: 13px;
       }
 
-      .income-grid {
+      .income-grid,
+      .live-grid {
         grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
         gap: 0.65rem;
+      }
+
+      .mode-tab {
+        padding: 9px 8px;
+      }
+
+      .mode-tab-title {
+        font-size: 0.84rem;
+      }
+
+      .mode-tab-sub {
+        font-size: 0.66rem;
       }
 
       .header-actions {
@@ -1025,9 +1511,16 @@
 
       .info-popover[popover] {
         left: 50%;
+        right: auto;
         transform: translateX(-50%);
         inline-size: min(340px, calc(100vw - 16px));
         max-inline-size: calc(100vw - 16px);
+      }
+
+      #info-live-rem {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
       }
     }
 
@@ -1046,18 +1539,39 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <h1>Crystal Economy &amp; Event Rotation Optimizer</h1>
-        <p class="subtitle">4-week loop: Bounty Hunter &rarr; Glittering Market &rarr; Bullseye Loot &rarr; Total Mobilization</p>
+    <header class="page-header">
+      <div class="title-group">
+        <h1>
+          Crystal Economy &amp; Event Rotation Optimizer
+          <span class="title-badge">4-Week Loop</span>
+        </h1>
+        <p class="subtitle">Bounty Hunter &rarr; Glittering Market &rarr; Bullseye Loot &rarr; Total Mobilization</p>
       </div>
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" aria-label="Toggle color theme">Theme: Auto</button>
-        <button type="button" id="reset-settings">Reset Settings</button>
-        <button type="button" id="export-csv" class="primary">Download Schedule (CSV)</button>
+      <div class="header-controls">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme-opt="system">System</button>
+          <button type="button" class="theme-btn" data-theme-opt="light">Light</button>
+          <button type="button" class="theme-btn" data-theme-opt="dark">Dark</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="reset-settings">Reset Settings</button>
+          <button type="button" id="export-csv" class="primary">Download CSV</button>
+        </div>
       </div>
     </header>
 
+    <nav class="mode-nav" role="tablist" aria-label="Planner mode">
+      <button type="button" class="mode-tab active" id="tab-plan" data-mode-opt="plan" role="tab" aria-selected="true" aria-controls="plan-view">
+        <span class="mode-tab-title">&#x1F4D0; Plan Mode</span>
+        <span class="mode-tab-sub">Steady-state income, milestones &amp; 4-week caps</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-live" data-mode-opt="live" role="tab" aria-selected="false" aria-controls="live-view">
+        <span class="mode-tab-title">&#x26A1; Live Mode</span>
+        <span class="mode-tab-sub">Current wallet, monthly resets &amp; real dates</span>
+      </button>
+    </nav>
+
+    <div id="plan-view" role="tabpanel" aria-labelledby="tab-plan">
     <section class="card" aria-label="Weekly Crystal Income">
       <h2>Weekly Crystal Income</h2>
       <p class="hint" style="margin: -0.45rem 0 0.75rem;">All income inputs below are <strong>per week</strong> (multiplied by 4 for each 4-week cycle).</p>
@@ -1258,7 +1772,7 @@
     </section>
 
     <section class="card" aria-label="Budget and store limit gauges" aria-live="polite">
-      <h2>Per-Rotation Averages &amp; Monthly Store Caps</h2>
+      <h2>Per Rotation Crystal Spend vs Monthly Crystal Shop Limits</h2>
       <div class="gauges-grid" id="gauges-grid"></div>
     </section>
 
@@ -1302,6 +1816,199 @@
         </table>
       </div>
     </section>
+    </div>
+
+    <div id="live-view" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <section class="card" aria-label="Live Snapshot">
+        <div class="section-head">
+          <h2>Live Snapshot (Right Now)</h2>
+          <div class="preset-chips">
+            <button type="button" id="live-sync-today" class="chip-btn">Sync Today</button>
+            <button type="button" id="live-advance-week" class="chip-btn">Advance 1 Week &rarr;</button>
+            <button type="button" id="live-reset" class="chip-btn">Reset Live</button>
+          </div>
+        </div>
+
+        <div class="live-grid">
+          <div class="field">
+            <label for="live-date">Today&rsquo;s Date</label>
+            <input type="date" id="live-date">
+          </div>
+          <div class="field">
+            <label for="live-event">Active Event This Week</label>
+            <select id="live-event">
+              <option value="0">Week 1: Bounty Hunter</option>
+              <option value="1">Week 2: Glittering Market</option>
+              <option value="2">Week 3: Bullseye Loot</option>
+              <option value="3">Week 4: Total Mobilization</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="live-horizon">Projection Length</label>
+            <select id="live-horizon">
+              <option value="8">8 weeks (2 rotations)</option>
+              <option value="12" selected>12 weeks (3 rotations)</option>
+              <option value="16">16 weeks (4 rotations)</option>
+              <option value="24">24 weeks (6 rotations)</option>
+            </select>
+          </div>
+        </div>
+        <div class="income-summary" id="live-calendar-hint" style="margin-top: 0.65rem;"></div>
+
+        <div class="live-subblock">
+          <div class="live-subhead"><span>Current Wallet &amp; Monthly Crystal Shop Caps Left (until 1st)</span></div>
+          <div class="live-grid">
+            <div class="field">
+              <label for="live-crystal">Crystals on Hand</label>
+              <input type="text" inputmode="numeric" id="live-crystal" value="0">
+            </div>
+            <div class="field">
+              <label for="live-sb">Silver Bricks on Hand</label>
+              <input type="text" inputmode="numeric" id="live-sb" value="0">
+            </div>
+            <div class="field">
+              <label for="live-gb">Gold Bricks on Hand</label>
+              <input type="text" inputmode="numeric" id="live-gb" value="0">
+            </div>
+            <div class="field">
+              <label for="live-cap-sb">SB Packs Left (max 50)</label>
+              <input type="text" inputmode="numeric" id="live-cap-sb" value="50">
+            </div>
+            <div class="field">
+              <label for="live-cap-vouchers">Vouchers Left (max 20)</label>
+              <input type="text" inputmode="numeric" id="live-cap-vouchers" value="20">
+            </div>
+            <div class="field">
+              <label for="live-cap-gb">GB Packs Left (max 24)</label>
+              <input type="text" inputmode="numeric" id="live-cap-gb" value="24">
+            </div>
+          </div>
+        </div>
+
+        <div class="live-subblock">
+          <div class="live-subhead">
+            <span>Remaining Crystal Income This Week (Before Monday)</span>
+            <div class="label-row">
+              <button type="button" id="live-reest-income" class="chip-btn">Auto-Estimate for Day</button>
+              <button type="button" class="info-btn" id="info-live-rem-btn" interestfor="info-live-rem" commandfor="info-live-rem" command="toggle-popover" aria-label="Auto-estimate math details">i</button>
+            </div>
+            <div id="info-live-rem" class="info-popover" popover="hint"></div>
+          </div>
+          <div class="live-grid">
+            <div class="field">
+              <div class="label-row">
+                <label for="live-rem-vs">VS Chests Left</label>
+                <button type="button" class="info-btn" interestfor="info-live-rem-vs" commandfor="info-live-rem-vs" command="toggle-popover" aria-label="VS Chests Left math">i</button>
+              </div>
+              <input type="text" inputmode="numeric" id="live-rem-vs" value="0">
+              <div id="info-live-rem-vs" class="info-popover" popover="hint"></div>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="live-rem-atk">Boss Attacks Left</label>
+                <button type="button" class="info-btn" interestfor="info-live-rem-atk" commandfor="info-live-rem-atk" command="toggle-popover" aria-label="Boss Attacks Left math">i</button>
+              </div>
+              <input type="text" inputmode="numeric" id="live-rem-atk" value="0">
+              <div id="info-live-rem-atk" class="info-popover" popover="hint"></div>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="live-rem-boss">Boss Damage Left</label>
+                <button type="button" class="info-btn" interestfor="info-live-rem-boss" commandfor="info-live-rem-boss" command="toggle-popover" aria-label="Boss Damage Left math">i</button>
+              </div>
+              <input type="text" inputmode="numeric" id="live-rem-boss" value="0">
+              <div id="info-live-rem-boss" class="info-popover" popover="hint"></div>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="live-rem-factory">Crystal Factory Left</label>
+                <button type="button" class="info-btn" interestfor="info-live-rem-factory" commandfor="info-live-rem-factory" command="toggle-popover" aria-label="Crystal Factory Left math">i</button>
+              </div>
+              <input type="text" inputmode="numeric" id="live-rem-factory" value="0">
+              <div id="info-live-rem-factory" class="info-popover" popover="hint"></div>
+            </div>
+          </div>
+          <div class="hint" id="live-rem-income-hint"></div>
+        </div>
+
+        <details class="live-stashes" id="live-stashes-details">
+          <summary>Banked Event Stashes (Optional &mdash; BH Bullets, Jammers, Bullseye, TM Vouchers)</summary>
+          <div class="live-grid">
+            <div class="field">
+              <label for="live-bh-bullets">BH Bullets on Hand</label>
+              <input type="text" inputmode="numeric" id="live-bh-bullets" value="0">
+            </div>
+            <div class="field">
+              <label for="live-bh-jammers">BH Signal Jammers on Hand</label>
+              <input type="text" inputmode="numeric" id="live-bh-jammers" value="0">
+            </div>
+            <div class="field">
+              <label for="live-ab-bullets">Bullseye Bullets on Hand</label>
+              <input type="text" inputmode="numeric" id="live-ab-bullets" value="0">
+            </div>
+            <div class="field">
+              <div class="label-row" style="justify-content: space-between; flex-wrap: wrap;">
+                <label for="live-tm-coupons">TM Vouchers on Hand</label>
+                <span class="hint" id="live-tm-vouchers-hint">= 0 coupons</span>
+              </div>
+              <input type="text" inputmode="numeric" id="live-tm-coupons" value="0">
+            </div>
+          </div>
+          <span class="hint" style="display: block; margin-top: 0.45rem;">Used to project exact milestone spend dates and Signal Jammer readiness (1 TM Voucher = 10 coupons). Leave 0 if starting fresh.</span>
+        </details>
+      </section>
+
+      <section class="card" aria-label="Active Event Remaining Packs and One-Off Override">
+        <div class="section-head">
+          <h2 id="live-active-title">Active Event &mdash; Remaining Packs</h2>
+          <span class="badge ok" id="live-override-badge">Matching Plan</span>
+        </div>
+        <div class="live-override-bar">
+          <button type="button" class="chip-btn" id="live-ov-plan">Match Plan Mode</button>
+          <button type="button" class="chip-btn" id="live-ov-done">Done This Week (0 left)</button>
+          <select id="live-ov-preset" aria-label="One-off override preset"></select>
+        </div>
+        <div class="live-active-grid" id="live-active-rows"></div>
+        <div class="live-subblock" id="live-active-action-wrap" hidden></div>
+        <div class="hint" id="live-active-summary" style="margin-top: 0.65rem;"></div>
+      </section>
+
+      <section class="card" aria-label="Live Feasibility Check" aria-live="polite">
+        <h2>Live Feasibility Check</h2>
+        <div class="verdict-banner ok" id="live-verdict"></div>
+        <div class="gauges-grid" id="live-gauges" style="margin-top: 0.85rem;"></div>
+      </section>
+
+      <section class="card" aria-label="Calendar-Dated Live Schedule">
+        <div class="section-head">
+          <h2>Calendar-Dated Live Schedule</h2>
+          <div class="label-row" style="flex-wrap: wrap; gap: 0.5rem;">
+            <span class="hint" id="live-plan-summary-hint"></span>
+            <button type="button" class="chip-btn" id="live-clear-all-overrides" hidden>Clear Week Overrides</button>
+          </div>
+        </div>
+        <p class="mobile-scroll-hint">Swipe table horizontally to view all columns &rarr;</p>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <caption>Crystal Shop caps (50 SB packs / 20 Vouchers / 24 GB packs) reset on the 1st of every calendar month. Events run Mon&ndash;Sat.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dates</th>
+                <th scope="col">Event</th>
+                <th scope="col">What To Do</th>
+                <th scope="col" class="num">Crystal Spend</th>
+                <th scope="col" class="num">SB Spent</th>
+                <th scope="col" class="num">Month Cap Left</th>
+                <th scope="col" class="num">Extra GB</th>
+                <th scope="col" class="num">End Crystal</th>
+                <th scope="col" class="num">End SB</th>
+              </tr>
+            </thead>
+            <tbody id="live-schedule-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
 
   <dialog id="options-dialog" closedby="any" aria-labelledby="options-dialog-title">
@@ -1353,6 +2060,31 @@
     </div>
   </dialog>
 
+  <dialog id="live-week-dialog" closedby="any" aria-labelledby="live-week-dialog-title">
+    <div class="dialog-head">
+      <h2 id="live-week-dialog-title">Customize Week</h2>
+      <form method="dialog">
+        <button type="submit">Close</button>
+      </form>
+    </div>
+    <p class="hint" id="live-week-dialog-subtitle" style="margin: 0 0 0.65rem;"></p>
+    <div class="live-override-bar">
+      <button type="button" class="chip-btn" id="live-wk-match-plan">Match Plan</button>
+      <button type="button" class="chip-btn" id="live-wk-zero">Skip / 0 Packs</button>
+      <select id="live-wk-preset" aria-label="One-off week preset"></select>
+    </div>
+    <div id="live-week-dialog-rows" class="custom-rows"></div>
+    <div id="live-week-dialog-action" class="custom-goal-row"></div>
+    <div id="live-week-dialog-preview" class="custom-preview"></div>
+    <div class="dialog-actions">
+      <button type="button" id="live-wk-revert">Revert to Plan</button>
+      <div class="dialog-actions-right">
+        <button type="button" id="live-wk-cancel">Cancel</button>
+        <button type="button" class="primary" id="live-wk-apply">Save Week Override</button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     const EVENTS = [
       'Bounty Hunter',
@@ -1394,13 +2126,12 @@
       gaugesGrid: document.getElementById('gauges-grid'),
       cheatGrid: document.getElementById('cheat-grid'),
       scheduleBody: document.getElementById('schedule-body'),
-      themeToggle: document.getElementById('theme-toggle'),
       resetSettings: document.getElementById('reset-settings'),
       exportCsv: document.getElementById('export-csv')
     };
 
     const STORAGE_KEY = 'last_war_crystal_planner_v1';
-    let themeMode = 'auto';
+    let themeMode = 'system';
     let currentRows = [];
 
     function fmt(n) {
@@ -2439,6 +3170,14 @@
       const bhSbMax = Math.max(...bhSbList);
 
       currentRows = rows;
+      lastPlanCtx = {
+        vsVal, atkVal, bossVal, factoryVal, weeklyIncome, rotIncome,
+        blitzBullets, blitzSb, extraGb, alloc,
+        bhActive, bhIsCustom, bhCustomEval, bhTarget, bhCycle, bhPlan, bhNetT2PerEv, bhExtGbPerEv,
+        gmMode, gmIsCustom, gmCustomEval,
+        abMode, abIsCustom, abCustomEval,
+        tmSkip, tmActive, tmIsCustom, tmCustomEval, tmPlan, tmNetVPerEv, tmNetGbPerEv, tmExtGbPerEv
+      };
       renderGauges({
         rotIncome,
         extraGbBudget: extraGb,
@@ -2470,6 +3209,7 @@
       });
       renderOptionsDialog(rotIncome, extraGb, blitzBullets, blitzSb);
       renderTable(rows);
+      if (typeof renderLiveMode === 'function') renderLiveMode();
     }
 
     function generateTopCandidates(rotIncome, extraGb = 0, blitzBullets = 0, blitzSb = 0) {
@@ -3222,14 +3962,12 @@
     }
 
     function applyTheme(mode) {
-      themeMode = mode || 'auto';
-      if (themeMode === 'auto') {
-        document.documentElement.removeAttribute('data-theme');
-        els.themeToggle.textContent = 'Theme: Auto';
-      } else {
-        document.documentElement.setAttribute('data-theme', themeMode);
-        els.themeToggle.textContent = `Theme: ${themeMode[0].toUpperCase()}${themeMode.slice(1)}`;
-      }
+      const normalized = mode === 'auto' ? 'system' : mode;
+      themeMode = ['system', 'light', 'dark'].includes(normalized) ? normalized : 'system';
+      document.documentElement.dataset.theme = themeMode;
+      document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeOpt === themeMode);
+      });
     }
 
     function saveState() {
@@ -3253,7 +3991,9 @@
           customConfigs,
           customCustomized,
           customActive,
-          themeMode
+          themeMode,
+          activeTab,
+          liveState
         }));
       } catch (_) {}
     }
@@ -3264,6 +4004,7 @@
         if (!raw) {
           populateBhCycles('');
           populateTmPaces('');
+          applyTheme('system');
           return;
         }
         const s = JSON.parse(raw);
@@ -3307,6 +4048,16 @@
           s.customActive && typeof s.customActive === 'object' ? s.customActive : {}
         );
         applyTheme(s.themeMode || 'auto');
+        if (s.liveState && typeof s.liveState === 'object') {
+          liveState = Object.assign(makeDefaultLiveState(), s.liveState);
+          if (s.liveState.tmVouchers === undefined && s.liveState.tmCoupons !== undefined) {
+            liveState.tmVouchers = Number(s.liveState.tmCoupons) || 0;
+          }
+          if (!liveState.weekOverrides || typeof liveState.weekOverrides !== 'object') {
+            liveState.weekOverrides = {};
+          }
+        }
+        applyActiveTab(s.activeTab === 'live' ? 'live' : 'plan');
       } catch (_) {
         populateBhCycles('');
         populateTmPaces('');
@@ -3337,6 +4088,30 @@
     }
 
     function exportCsv() {
+      if (activeTab === 'live' && lastLiveSim && lastLiveSim.rows) {
+        const headers = ['Dates', 'Event', 'Action', 'Details', 'CrystalSpend', 'SilverBricksSpent', 'SilverBricksBought', 'MonthCapLeft', 'ExtraGoldBricks', 'EndCrystal', 'EndSB', 'Issues'];
+        const lines = [headers.join(',')];
+        for (const r of lastLiveSim.rows) {
+          const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const capStr = `SB ${r.endCaps.sb}/50 | V ${r.endCaps.v}/20 | GB ${r.endCaps.gb}/24`;
+          lines.push([
+            esc(r.dateRange), esc(r.event), esc(r.main), esc(r.sub),
+            r.crystalCost, r.sbSpent, r.sbBought, esc(capStr),
+            r.newExtGb, Math.round(r.endCrystal), Math.round(r.endSb),
+            esc((r.issues || []).join('; '))
+          ].join(','));
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'last-war-live-schedule.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        return;
+      }
       const headers = ['Week', 'Cycle', 'Event', 'Action', 'Details', 'CrystalCost', 'SilverBrickPacks', 'Vouchers', 'GoldBrickPacks', 'ExtraGoldBricks', 'EndCrystal'];
       const lines = [headers.join(',')];
       for (const r of currentRows) {
@@ -3354,10 +4129,11 @@
       URL.revokeObjectURL(url);
     }
 
-    els.themeToggle.addEventListener('click', () => {
-      const next = themeMode === 'auto' ? 'dark' : (themeMode === 'dark' ? 'light' : 'auto');
-      applyTheme(next);
-      saveState();
+    document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeOpt);
+        saveState();
+      });
     });
 
     els.resetSettings.addEventListener('click', resetAllSettings);
@@ -3898,6 +4674,1744 @@
           if (isTipOpen(tip)) hideTip(tip);
         });
       }, { passive: true });
+    }
+
+    // ==================== LIVE MODE ====================
+    const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const SHOP_MAX_CAPS = { sb: 50, v: 20, gb: 24 };
+
+    function formatYmd(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseYmd(str) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+    }
+
+    function addDays(dt, n) {
+      return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n, 12, 0, 0);
+    }
+
+    function getIsoDow(dt) {
+      const d = dt.getDay();
+      return d === 0 ? 7 : d;
+    }
+
+    function getMondayOf(dt) {
+      return addDays(dt, -(getIsoDow(dt) - 1));
+    }
+
+    function formatShortDate(dt) {
+      return `${MONTH_NAMES[dt.getMonth()]} ${dt.getDate()}`;
+    }
+
+    function getNextMonthFirst(dt) {
+      return new Date(dt.getFullYear(), dt.getMonth() + 1, 1, 12, 0, 0);
+    }
+
+    function daysBetween(a, b) {
+      return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+
+    function estimateRemainingWeeklyIncome(dateStr, { vsVal, atkVal, bossVal, factoryVal }) {
+      const dt = parseYmd(dateStr);
+      const isoDow = getIsoDow(dt);
+      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const calDaysLeft = 8 - isoDow;
+      return {
+        vs: Math.round(vsVal * (eventDaysLeft / 6)),
+        atk: Math.round(atkVal * (eventDaysLeft / 6)),
+        boss: isoDow === 1 ? bossVal : 0,
+        factory: Math.round(factoryVal * (calDaysLeft / 7)),
+        eventDaysLeft,
+        calDaysLeft,
+        isoDow
+      };
+    }
+
+    function makeDefaultLiveState() {
+      return {
+        date: formatYmd(new Date()),
+        eventIdx: 0,
+        horizonWeeks: 12,
+        crystal: 0,
+        sb: 0,
+        gb: 0,
+        capSb: 50,
+        capVouchers: 20,
+        capGb: 24,
+        remIncomeManual: false,
+        remVs: 0,
+        remAtk: 0,
+        remBoss: 0,
+        remFactory: 0,
+        bhBullets: 0,
+        bhJammers: 0,
+        abBullets: 0,
+        tmVouchers: 0,
+        overrideMode: 'plan',
+        activePacks: null,
+        weekOverrides: {}
+      };
+    }
+
+    let activeTab = 'plan';
+    let lastPlanCtx = null;
+    let lastLiveSim = null;
+    let liveState = makeDefaultLiveState();
+
+    const liveEls = {
+      tabPlan: document.getElementById('tab-plan'),
+      tabLive: document.getElementById('tab-live'),
+      planView: document.getElementById('plan-view'),
+      liveView: document.getElementById('live-view'),
+      date: document.getElementById('live-date'),
+      event: document.getElementById('live-event'),
+      horizon: document.getElementById('live-horizon'),
+      calendarHint: document.getElementById('live-calendar-hint'),
+      crystal: document.getElementById('live-crystal'),
+      sb: document.getElementById('live-sb'),
+      gb: document.getElementById('live-gb'),
+      capSb: document.getElementById('live-cap-sb'),
+      capVouchers: document.getElementById('live-cap-vouchers'),
+      capGb: document.getElementById('live-cap-gb'),
+      remVs: document.getElementById('live-rem-vs'),
+      remAtk: document.getElementById('live-rem-atk'),
+      remBoss: document.getElementById('live-rem-boss'),
+      remFactory: document.getElementById('live-rem-factory'),
+      remIncomeHint: document.getElementById('live-rem-income-hint'),
+      reestIncome: document.getElementById('live-reest-income'),
+      infoRemBtn: document.getElementById('info-live-rem-btn'),
+      infoRemAll: document.getElementById('info-live-rem'),
+      infoRemVs: document.getElementById('info-live-rem-vs'),
+      infoRemAtk: document.getElementById('info-live-rem-atk'),
+      infoRemBoss: document.getElementById('info-live-rem-boss'),
+      infoRemFactory: document.getElementById('info-live-rem-factory'),
+      bhBullets: document.getElementById('live-bh-bullets'),
+      bhJammers: document.getElementById('live-bh-jammers'),
+      abBullets: document.getElementById('live-ab-bullets'),
+      tmCoupons: document.getElementById('live-tm-coupons'),
+      tmVouchersHint: document.getElementById('live-tm-vouchers-hint'),
+      syncToday: document.getElementById('live-sync-today'),
+      advanceWeek: document.getElementById('live-advance-week'),
+      resetLive: document.getElementById('live-reset'),
+      activeTitle: document.getElementById('live-active-title'),
+      overrideBadge: document.getElementById('live-override-badge'),
+      ovPlan: document.getElementById('live-ov-plan'),
+      ovDone: document.getElementById('live-ov-done'),
+      ovPreset: document.getElementById('live-ov-preset'),
+      activeRows: document.getElementById('live-active-rows'),
+      activeActionWrap: document.getElementById('live-active-action-wrap'),
+      activeSummary: document.getElementById('live-active-summary'),
+      verdict: document.getElementById('live-verdict'),
+      gauges: document.getElementById('live-gauges'),
+      planSummaryHint: document.getElementById('live-plan-summary-hint'),
+      clearAllOverrides: document.getElementById('live-clear-all-overrides'),
+      scheduleBody: document.getElementById('live-schedule-body'),
+      wkDialog: document.getElementById('live-week-dialog'),
+      wkTitle: document.getElementById('live-week-dialog-title'),
+      wkSubtitle: document.getElementById('live-week-dialog-subtitle'),
+      wkMatchPlan: document.getElementById('live-wk-match-plan'),
+      wkZero: document.getElementById('live-wk-zero'),
+      wkPreset: document.getElementById('live-wk-preset'),
+      wkRows: document.getElementById('live-week-dialog-rows'),
+      wkAction: document.getElementById('live-week-dialog-action'),
+      wkPreview: document.getElementById('live-week-dialog-preview'),
+      wkRevert: document.getElementById('live-wk-revert'),
+      wkCancel: document.getElementById('live-wk-cancel'),
+      wkApply: document.getElementById('live-wk-apply')
+    };
+
+    function applyActiveTab(tab) {
+      activeTab = tab === 'live' ? 'live' : 'plan';
+      const isLive = activeTab === 'live';
+      liveEls.planView.hidden = isLive;
+      liveEls.liveView.hidden = !isLive;
+      liveEls.tabPlan.classList.toggle('active', !isLive);
+      liveEls.tabLive.classList.toggle('active', isLive);
+      if (typeof liveEls.tabPlan.setAttribute === 'function') {
+        liveEls.tabPlan.setAttribute('aria-selected', isLive ? 'false' : 'true');
+        liveEls.tabLive.setAttribute('aria-selected', isLive ? 'true' : 'false');
+      }
+      if (isLive && typeof renderLiveMode === 'function') {
+        renderLiveMode();
+      }
+    }
+
+    function getPlannedEventPacks(evIdx, ctx, freeDaysCap = 6) {
+      const days = clampInt(freeDaysCap, 0, 6);
+      if (evIdx === 0) {
+        const blitzPlanDays = clampInt(Math.round((ctx ? ctx.blitzBullets : 480) / 80), 0, 6);
+        if (ctx && ctx.bhIsCustom && ctx.bhCustomEval) {
+          const c = ctx.bhCustomEval;
+          return {
+            freePacks: Math.min(c.freePacks, days * 2),
+            megaPacks: Math.min(c.megaPacks, days * 4),
+            blitzDays: Math.min(c.blitzDays, days),
+            t1: c.t1, t2: c.t2, gb2k: c.gb2k, gb5k: c.gb5k,
+            actionOverride: 'auto'
+          };
+        }
+        if (ctx && ctx.bhActive) {
+          const t1 = ctx.bhPlan.t1PerEv[0] || 0;
+          const t2 = ctx.bhNetT2PerEv[0] || 0;
+          const extGb = ctx.bhExtGbPerEv[0] || 0;
+          const gb5k = Math.min(6, Math.floor(extGb / 5000));
+          const gb2k = Math.min(6, Math.ceil(Math.max(0, extGb - gb5k * 5000) / 2000));
+          return {
+            freePacks: Math.min(12, days * 2),
+            megaPacks: Math.min(24, days * 4),
+            blitzDays: Math.min(blitzPlanDays, days),
+            t1, t2, gb2k, gb5k,
+            actionOverride: 'auto'
+          };
+        }
+        return {
+          freePacks: Math.min(12, days * 2),
+          megaPacks: Math.min(24, days * 4),
+          blitzDays: Math.min(blitzPlanDays, days),
+          t1: 0, t2: 0, gb2k: 0, gb5k: 0,
+          actionOverride: 'auto'
+        };
+      }
+      if (evIdx === 1) {
+        if (ctx && ctx.gmIsCustom && ctx.gmCustomEval) {
+          const c = ctx.gmCustomEval;
+          return {
+            freeDays: Math.min(c.freeDays, days),
+            t1: c.t1, t2: c.t2, gb2k: c.gb2k, gb5k: c.gb5k, gb10k: c.gb10k
+          };
+        }
+        if (ctx && ctx.gmMode) {
+          const gmGb = ctx.alloc.gmGb || 0;
+          const gb10k = Math.min(2, Math.floor(gmGb / 10000));
+          const rem1 = gmGb - gb10k * 10000;
+          const gb5k = Math.min(2, Math.floor(rem1 / 5000));
+          const rem2 = rem1 - gb5k * 5000;
+          const gb2k = Math.min(5, Math.ceil(rem2 / 2000));
+          return {
+            freeDays: Math.min(6, days),
+            t1: ctx.alloc.gmT1 || 0,
+            t2: ctx.alloc.gmT2Total || 0,
+            gb2k, gb5k, gb10k
+          };
+        }
+        return { freeDays: Math.min(6, days), t1: 0, t2: 0, gb2k: 0, gb5k: 0, gb10k: 0 };
+      }
+      if (evIdx === 2) {
+        const abDays = Math.min(5, days);
+        if (ctx && ctx.abIsCustom && ctx.abCustomEval) {
+          return { freeDays: Math.min(ctx.abCustomEval.freeDays, abDays), t1: ctx.abCustomEval.t1, actionOverride: 'auto' };
+        }
+        return { freeDays: abDays, t1: ctx ? (ctx.alloc.abT1 || 0) : 0, actionOverride: 'auto' };
+      }
+      if (ctx && ctx.tmIsCustom && ctx.tmCustomEval) {
+        const c = ctx.tmCustomEval;
+        return { vouchers: c.vouchers, gbPacks: c.gbPacks, extUnits: c.extUnits, actionOverride: 'auto' };
+      }
+      if (ctx && ctx.tmActive && !ctx.tmSkip && ctx.tmPlan) {
+        return {
+          vouchers: ctx.tmNetVPerEv[0] || 0,
+          gbPacks: ctx.tmNetGbPerEv[0] || 0,
+          extUnits: Math.round((ctx.tmExtGbPerEv[0] || 0) / 500),
+          actionOverride: 'auto'
+        };
+      }
+      return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'auto' };
+    }
+
+    function getZeroEventPacks(evIdx) {
+      if (evIdx === 0) return { freePacks: 0, megaPacks: 0, blitzDays: 0, t1: 0, t2: 0, gb2k: 0, gb5k: 0, actionOverride: 'none' };
+      if (evIdx === 1) return { freeDays: 0, t1: 0, t2: 0, gb2k: 0, gb5k: 0, gb10k: 0 };
+      if (evIdx === 2) return { freeDays: 0, t1: 0, actionOverride: 'none' };
+      return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'none' };
+    }
+
+    const LIVE_ACTIVE_SPECS = {
+      0: {
+        rows: [
+          { key: 'blitzDays', name: 'Bounty Blitz Days Left', meta: '+80 bullets & +5k SB/day (max 6)', min: 0, max: 6 },
+          { key: 'freePacks', name: 'Free Daily Bullet Packs Left', meta: '+10 bullets each (2/day, max 12)', min: 0, max: 12 },
+          { key: 'megaPacks', name: 'Mega Sale (500 Dia) Packs Left', meta: '+20 bullets each (4/day, max 24)', min: 0, max: 24 },
+          { key: 't1', name: '5k SB Bullet Packs Left', meta: '+80 bullets • 5,000 SB (max 6)', min: 0, max: 6 },
+          { key: 't2', name: '10k SB Bullet Packs Left', meta: '+100 bullets • 10,000 SB (max 6)', min: 0, max: 6 },
+          { key: 'gb2k', name: '2k GB Bullet Packs Left', meta: '+200 bullets • 2,000 GB (max 6)', min: 0, max: 6 },
+          { key: 'gb5k', name: '5k GB Bullet Packs Left', meta: '+500 bullets • 5,000 GB (max 6)', min: 0, max: 6 }
+        ],
+        presets: [
+          { value: '', label: '-- One-Off Override Preset --' },
+          { value: 'free-save', label: 'Free Only / Save (0 packs, spend 300)' },
+          { value: 'all-5k', label: 'All 5k Packs (6×5k)' },
+          { value: 'push-1000', label: 'Push 1,000 Now' },
+          { value: 'push-1400', label: 'Push 1,400 Now' },
+          { value: 'push-2000', label: 'Push 2,000 Now' },
+          { value: 'push-3000', label: 'Push 3,000 Now' }
+        ],
+        actionLabel: 'This Week’s BH Spend Action',
+        actions: [
+          { value: 'auto', label: 'Auto (Follow Plan / Banked Bullets)' },
+          { value: '3000', label: 'SPEND 3,000 Milestone Now' },
+          { value: '2000', label: 'SPEND 2,000 Milestone Now' },
+          { value: '1400', label: 'SPEND 1,400 Milestone Now' },
+          { value: '1000', label: 'SPEND 1,000 Milestone Now' },
+          { value: '300', label: 'SAVE (Spend 300, bank rest)' },
+          { value: '0', label: 'BANK ONLY (Spend 0)' },
+          { value: 'none', label: 'Already Done This Week' }
+        ]
+      },
+      1: {
+        rows: [
+          { key: 'freeDays', name: 'Free Daily Claim Days Left', meta: '+60 coins/day (max 6)', min: 0, max: 6 },
+          { key: 't1', name: '5k SB Glitter Packs Left', meta: '+80 coins • 5,000 SB (max 6)', min: 0, max: 6 },
+          { key: 't2', name: '10k SB Glitter Packs Left', meta: '+100 coins • 10,000 SB (max 15)', min: 0, max: 15 },
+          { key: 'gb2k', name: '2k GB Glitter Packs Left', meta: '+200 coins • 2,000 GB (max 5)', min: 0, max: 5 },
+          { key: 'gb5k', name: '5k GB Glitter Packs Left', meta: '+500 coins • 5,000 GB (max 2)', min: 0, max: 2 },
+          { key: 'gb10k', name: '10k GB Glitter Packs Left', meta: '+1,000 coins • 10,000 GB (max 2)', min: 0, max: 2 }
+        ],
+        presets: [
+          { value: '', label: '-- One-Off Override Preset --' },
+          { value: 'free', label: 'Free Only (0 packs)' },
+          { value: '400', label: '400 Milestone (1×5k)' },
+          { value: 'all-5k', label: 'All 5k Packs (6×5k)' },
+          { value: '1000-sb', label: '1,000 Milestone (6×5k + 2×10k)' },
+          { value: '1000-gb', label: '1,000 Milestone w/ 2k GB (6×5k + 1×2k GB)' },
+          { value: '4000', label: '4,000 Milestone (6×5k + 32k GB)' },
+          { value: '6000', label: '6,000 Milestone (6×5k + 12×10k + 40k GB)' }
+        ],
+        actionLabel: null,
+        actions: null
+      },
+      2: {
+        rows: [
+          { key: 'freeDays', name: 'Ammo Bonanza Days Left', meta: '+22 bullets/day (max 5)', min: 0, max: 5 },
+          { key: 't1', name: '5k SB Bullet Packs Left', meta: '+10 bullets • 5,000 SB (max 5)', min: 0, max: 5 }
+        ],
+        presets: [
+          { value: '', label: '-- One-Off Override Preset --' },
+          { value: 'free', label: 'Free Only (0 packs)' },
+          { value: '2', label: '2 Packs (10k SB)' },
+          { value: '3', label: '3 Packs (15k SB)' },
+          { value: '5', label: '5 Packs Max (25k SB)' }
+        ],
+        actionLabel: 'This Week’s Bullseye Action',
+        actions: [
+          { value: 'auto', label: 'Auto (Follow Plan)' },
+          { value: 'r1', label: 'Push Round 1 (~127 bullets)' },
+          { value: 'r2', label: 'Push Round 2 (~262 bullets)' },
+          { value: 'save', label: 'Save Bullets Only' },
+          { value: 'none', label: 'Already Done This Week' }
+        ]
+      },
+      3: {
+        rows: [
+          { key: 'vouchers', name: 'Vouchers Left to Buy', meta: '+10 coupons • 5,000 Crystal (max 20)', min: 0, max: 20 },
+          { key: 'gbPacks', name: '500 GB Packs Left to Buy', meta: '+10 coupons • 5,000 Crystal / 500 GB (max 24)', min: 0, max: 24 },
+          { key: 'extUnits', name: 'Extra GB Units Left (×500 GB)', meta: '+10 coupons • 500 Extra GB (max 67)', min: 0, max: 67 }
+        ],
+        presets: [
+          { value: '', label: '-- One-Off Override Preset --' },
+          { value: 'skip', label: 'Skip (0 packs)' },
+          { value: '70', label: '70 Coupons (7 Vouchers)' },
+          { value: '200', label: '200 Coupons (20 Vouchers)' },
+          { value: '400', label: '400 Coupons (20V + 20 GB)' },
+          { value: '600', label: '600 Coupons (20V + 24 GB + 16 Ext GB)' }
+        ],
+        actionLabel: 'This Week’s TM Action',
+        actions: [
+          { value: 'auto', label: 'Auto (Follow Plan / Banked Coupons)' },
+          { value: '600', label: 'Redeem 600 Coupons Now' },
+          { value: '400', label: 'Redeem 400 Coupons Now' },
+          { value: '200', label: 'Redeem 200 Coupons Now' },
+          { value: '70', label: 'Redeem 70 Coupons Now' },
+          { value: 'hold', label: 'Hold / Bank Only' },
+          { value: 'none', label: 'Already Done This Week' }
+        ]
+      }
+    };
+
+    function simulateLiveSchedule(planCtx, snap) {
+      const today = parseYmd(snap.date);
+      const isoDow = getIsoDow(today);
+      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const curMon = getMondayOf(today);
+      const horizon = clampInt(snap.horizonWeeks || 12, 4, 52);
+      const startEvIdx = clampInt(snap.eventIdx || 0, 0, 3);
+
+      let crystal = Number(snap.crystal) || 0;
+      const startSb = Math.max(0, Number(snap.sb) || 0);
+      let sbBag = startSb;
+      let gbBag = Math.max(0, Number(snap.gb) || 0);
+      let caps = {
+        sb: clampInt(snap.capSb ?? 50, 0, 50),
+        v: clampInt(snap.capVouchers ?? 20, 0, 20),
+        gb: clampInt(snap.capGb ?? 24, 0, 24)
+      };
+
+      let bhBullets = Math.max(0, Number(snap.bhBullets) || 0);
+      let bhJammers = Math.max(0, Number(snap.bhJammers) || 0);
+      let abBullets = Math.max(0, Number(snap.abBullets) || 0);
+      const startTmVouchers = Math.max(0, Number(snap.tmVouchers ?? snap.tmCoupons) || 0);
+      let tmCoupons = startTmVouchers * 10;
+
+      const startMonthKey = today.getFullYear() * 12 + today.getMonth();
+      let curMonthEndCaps = Object.assign({}, caps);
+      let prevSat = null;
+
+      const rows = [];
+      const allIssues = [];
+      const jammerWarnings = [];
+      let minCrystal = Infinity;
+      let minCrystalRow = null;
+      let totalNewExtGb4Wk = 0;
+      let totalNewExtGbAll = 0;
+      let totalSbFromBag = 0;
+      let totalSbSpent = 0;
+      let totalSbSpent4Wk = 0;
+      let totalSbEarned = 0;
+      let totalSbBought = 0;
+      let week0EndSnapshot = null;
+
+      let bhOccur = 0;
+      let tmOccur = 0;
+      let abOccur = 0;
+
+      for (let w = 0; w < horizon; w++) {
+        const evIdx = (startEvIdx + w) % 4;
+        const weekMon = addDays(curMon, w * 7);
+        const weekSat = addDays(weekMon, 5);
+        const weekKey = formatYmd(weekMon);
+        const evStart = w === 0 ? (isoDow <= 6 ? today : weekSat) : weekMon;
+        const dateRange = `${formatShortDate(weekMon)}–${formatShortDate(weekSat)}`;
+        const wkOv = (w > 0 && snap.weekOverrides && snap.weekOverrides[weekKey]) ? snap.weekOverrides[weekKey] : null;
+        const useExplicit = (w === 0) || Boolean(wkOv);
+        const explicitMode = w === 0 ? snap.overrideMode : (wkOv ? wkOv.mode : 'plan');
+        const subPrefix = w === 0 ? 'Remaining:' : 'Custom week:';
+
+        let resetBefore = null;
+        if (w > 0 && prevSat && (weekMon.getFullYear() !== prevSat.getFullYear() || weekMon.getMonth() !== prevSat.getMonth())) {
+          const firstOfMonth = new Date(weekMon.getFullYear(), weekMon.getMonth(), 1, 12, 0, 0);
+          resetBefore = formatShortDate(firstOfMonth);
+          caps = { sb: SHOP_MAX_CAPS.sb, v: SHOP_MAX_CAPS.v, gb: SHOP_MAX_CAPS.gb };
+        }
+
+        let midEventReset = null;
+        let midEventResetDetail = null;
+        if (evStart.getFullYear() !== weekSat.getFullYear() || evStart.getMonth() !== weekSat.getMonth()) {
+          const firstOfMonth = new Date(weekSat.getFullYear(), weekSat.getMonth(), 1, 12, 0, 0);
+          const prevDay = addDays(firstOfMonth, -1);
+          const resetDow = DAY_NAMES[getIsoDow(firstOfMonth) - 1];
+          const oldMonth = MONTH_NAMES[evStart.getMonth()];
+          midEventReset = formatShortDate(firstOfMonth);
+          midEventResetDetail = `${midEventReset} (Mid-Event, ${resetDow}): ${formatShortDate(evStart)}–${formatShortDate(prevDay)} uses ${oldMonth} caps; ${midEventReset}–${formatShortDate(weekSat)} resets to 50 SB / 20 V / 24 GB`;
+        }
+
+        const capResetDone = { sb: false, v: false, gb: false };
+        function consumeCap(key, need) {
+          if (need <= 0) return 0;
+          if (midEventReset && !capResetDone[key]) {
+            const fromOld = Math.min(Math.max(0, caps[key]), need);
+            caps[key] -= fromOld;
+            const rem = need - fromOld;
+            caps[key] = SHOP_MAX_CAPS[key] - rem;
+            capResetDone[key] = true;
+          } else {
+            caps[key] -= need;
+          }
+          return caps[key] < 0 ? Math.abs(caps[key]) : 0;
+        }
+
+        // Add weekly crystal income
+        const weekIncome = w === 0
+          ? ((Number(snap.remVs) || 0) + (Number(snap.remAtk) || 0) + (Number(snap.remBoss) || 0) + (Number(snap.remFactory) || 0))
+          : planCtx.weeklyIncome;
+        crystal += weekIncome;
+
+        const weekIssues = [];
+        let mainTxt = '';
+        let subTxt = '';
+        let crystalCost = 0;
+        let shopSbPacks = 0;
+        let sbFromBag = 0;
+        let sbSpent = 0;
+        let sbEarned = 0;
+        let sbBought = 0;
+        let extGbReq = 0;
+        let newExtGb = 0;
+        let vouchersReq = 0;
+        let gbPacksReq = 0;
+        const isOverride = (w === 0 && snap.overrideMode !== 'plan') || Boolean(wkOv);
+        let plannedPacks = getPlannedEventPacks(evIdx, planCtx, w === 0 ? eventDaysLeft : 6);
+
+        function spendSbPacks(grossSbCost) {
+          if (grossSbCost <= 0) return;
+          sbSpent += grossSbCost;
+          totalSbSpent += grossSbCost;
+          if (w < 4) totalSbSpent4Wk += grossSbCost;
+          const usedBag = Math.min(sbBag, grossSbCost);
+          sbBag -= usedBag;
+          sbFromBag += usedBag;
+          totalSbFromBag += usedBag;
+          const remSb = grossSbCost - usedBag;
+          const packs = Math.ceil(remSb / 5000);
+          sbBag += packs * 5000 - remSb;
+          shopSbPacks += packs;
+          sbBought += packs * 5000;
+          totalSbBought += packs * 5000;
+          const over = consumeCap('sb', packs);
+          if (over > 0) {
+            weekIssues.push(`Exceeds monthly SB shop cap by ${over} pack${over === 1 ? '' : 's'}`);
+          }
+          crystalCost += packs * 5000;
+          crystal -= packs * 5000;
+        }
+
+        function spendExtraGb(req) {
+          if (req <= 0) return;
+          extGbReq += req;
+          const fromBag = Math.min(gbBag, req);
+          gbBag -= fromBag;
+          newExtGb += (req - fromBag);
+        }
+
+        if (evIdx === 0) {
+          // Bounty Hunter
+          if (w > 0 && !planCtx.bhIsCustom && planCtx.bhActive) {
+            const idx = bhOccur % planCtx.bhCycle;
+            const pt1 = planCtx.bhPlan.t1PerEv[idx] || 0;
+            const pt2 = planCtx.bhNetT2PerEv[idx] || 0;
+            const pExt = planCtx.bhExtGbPerEv[idx] || 0;
+            const pGb5k = Math.min(6, Math.floor(pExt / 5000));
+            const pGb2k = Math.min(6, Math.ceil(Math.max(0, pExt - pGb5k * 5000) / 2000));
+            plannedPacks = {
+              freePacks: 12,
+              megaPacks: 24,
+              blitzDays: clampInt(Math.round((planCtx.blitzBullets || 0) / 80), 0, 6),
+              t1: pt1, t2: pt2, gb2k: pGb2k, gb5k: pGb5k,
+              actionOverride: 'auto'
+            };
+          }
+          const p = useExplicit
+            ? (w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs)
+            : null;
+          if (useExplicit) {
+            const blitzDays = clampInt(p.blitzDays ?? 0, 0, 6);
+            const blitzSbEarned = Math.round((planCtx.blitzSb || 0) * (blitzDays / 6));
+            sbBag += blitzSbEarned;
+            sbEarned += blitzSbEarned;
+            totalSbEarned += blitzSbEarned;
+            const freeBullets = clampInt(p.freePacks, 0, 12) * 10 + clampInt(p.megaPacks, 0, 24) * 20 + blitzDays * 80;
+            const t1 = clampInt(p.t1, 0, 6);
+            const t2 = clampInt(p.t2, 0, 6);
+            const gb2k = clampInt(p.gb2k, 0, 6);
+            const gb5k = clampInt(p.gb5k, 0, 6);
+            const boughtBullets = t1 * 80 + t2 * 100 + gb2k * 200 + gb5k * 500;
+            bhBullets += freeBullets + boughtBullets;
+            if (explicitMode !== 'done') {
+              bhJammers += w === 0 ? Math.round(24 * (eventDaysLeft / 6)) : 24;
+            }
+            spendSbPacks(t1 * 5000 + t2 * 10000);
+            spendExtraGb(gb2k * 2000 + gb5k * 5000);
+
+            const act = p.actionOverride || 'auto';
+            const planTarget = planCtx.bhIsCustom ? (planCtx.bhCustomEval?.spendTarget || 0) : (planCtx.bhTarget || 0);
+            if (act === 'none') {
+              mainTxt = w === 0 ? 'Already done this week (0 remaining)' : 'Skipped this week (0 packs)';
+            } else if (act === '0') {
+              mainTxt = `BANK: Save bullets (${fmt(bhBullets)} banked)`;
+            } else if (act === '300' || act === '1000' || act === '1400' || act === '2000' || act === '3000') {
+              const tgt = Number(act);
+              const spent = Math.min(bhBullets, tgt);
+              bhBullets -= spent;
+              if (tgt >= 1000) {
+                const jamNeed = Math.round(tgt / 40);
+                if (bhJammers < jamNeed) {
+                  jammerWarnings.push(`${dateRange} BH ${fmt(tgt)}: ~${jamNeed} jammers needed vs ${bhJammers} projected`);
+                }
+                bhJammers = Math.max(0, bhJammers - jamNeed);
+                mainTxt = `SPEND: Hit ${fmt(tgt)} milestone${spent < tgt ? ` (short ${fmt(tgt - spent)} bullets)` : ''}`;
+                if (spent < tgt) weekIssues.push(`Short ${fmt(tgt - spent)} BH bullets for ${fmt(tgt)} milestone`);
+              } else {
+                bhJammers = Math.max(0, bhJammers - 7);
+                mainTxt = 'SAVE: Hit 300 milestone, bank rest';
+              }
+            } else if (planTarget > 0 && bhBullets >= planTarget) {
+              const jamNeed = Math.round(planTarget / 40);
+              if (bhJammers < jamNeed) {
+                jammerWarnings.push(`${dateRange} BH ${fmt(planTarget)}: ~${jamNeed} jammers needed vs ${bhJammers} projected`);
+              }
+              bhJammers = Math.max(0, bhJammers - jamNeed);
+              bhBullets -= planTarget;
+              mainTxt = `SPEND: Hit ${fmt(planTarget)} milestone`;
+            } else if (planTarget > 300 && bhBullets >= 300) {
+              bhBullets -= 300;
+              bhJammers = Math.max(0, bhJammers - 7);
+              mainTxt = 'SAVE: Hit 300 milestone, bank rest';
+            } else {
+              mainTxt = `BANK: Save bullets (${fmt(bhBullets)} banked)`;
+            }
+            const parts = [];
+            if (t1 > 0) parts.push(`${t1}×5k`);
+            if (t2 > 0) parts.push(`${t2}×10k`);
+            if (gb2k > 0) parts.push(`${gb2k}×2k GB`);
+            if (gb5k > 0) parts.push(`${gb5k}×5k GB`);
+            subTxt = `${subPrefix} +${fmt(freeBullets)} free, ${parts.length ? parts.join(' + ') : '0 packs'} → Bank: ${fmt(bhBullets)} bullets`;
+          } else {
+            const blitzSbEarned = planCtx.blitzSb || 0;
+            sbBag += blitzSbEarned;
+            sbEarned += blitzSbEarned;
+            totalSbEarned += blitzSbEarned;
+            bhJammers += 24;
+            if (!planCtx.bhActive) {
+              mainTxt = 'No BH strategy selected';
+              subTxt = 'Configure in Plan Mode';
+            } else if (planCtx.bhIsCustom && planCtx.bhCustomEval) {
+              const c = planCtx.bhCustomEval;
+              bhBullets += c.totalBullets;
+              spendSbPacks(c.crystalCost);
+              spendExtraGb(c.extraGb);
+              if (c.spendTarget > 0 && bhBullets >= c.spendTarget) {
+                const jamNeed = Math.round(c.spendTarget / 40);
+                if (bhJammers < jamNeed) jammerWarnings.push(`${dateRange} BH ${fmt(c.spendTarget)}: ~${jamNeed} jammers needed vs ${bhJammers}`);
+                bhJammers = Math.max(0, bhJammers - jamNeed);
+                bhBullets -= c.spendTarget;
+                mainTxt = `SPEND (Custom): Hit ${fmt(c.spendTarget)} milestone`;
+              } else if (c.spendTarget > 300 && bhBullets >= 300) {
+                bhBullets -= 300;
+                bhJammers = Math.max(0, bhJammers - 7);
+                mainTxt = 'SAVE (Custom): Hit 300 milestone, bank rest';
+              } else {
+                mainTxt = `BANK (Custom): ${fmt(bhBullets)} bullets banked`;
+              }
+              subTxt = `+${fmt(c.totalBullets)} bullets → Bank: ${fmt(bhBullets)} bullets`;
+            } else {
+              const idx = bhOccur % planCtx.bhCycle;
+              const t1 = planCtx.bhPlan.t1PerEv[idx] || 0;
+              const t2 = planCtx.bhNetT2PerEv[idx] || 0;
+              const extGb = planCtx.bhExtGbPerEv[idx] || 0;
+              const bought = t1 * 80 + t2 * 100 + extGb / 10;
+              bhBullets += planCtx.bhPlan.freePerEv + bought;
+              spendSbPacks(t1 * 5000 + t2 * 10000);
+              spendExtraGb(extGb);
+              if (bhBullets >= planCtx.bhTarget) {
+                const jamNeed = Math.round(planCtx.bhTarget / 40);
+                if (bhJammers < jamNeed) jammerWarnings.push(`${dateRange} BH ${fmt(planCtx.bhTarget)}: ~${jamNeed} jammers needed vs ${bhJammers}`);
+                bhJammers = Math.max(0, bhJammers - jamNeed);
+                bhBullets -= planCtx.bhTarget;
+                mainTxt = `SPEND: Hit ${fmt(planCtx.bhTarget)} milestone`;
+              } else if (bhBullets >= 300) {
+                bhBullets -= 300;
+                bhJammers = Math.max(0, bhJammers - 7);
+                mainTxt = 'SAVE: Hit 300 milestone, bank rest';
+              } else {
+                mainTxt = `BANK: ${fmt(bhBullets)} bullets banked`;
+              }
+              subTxt = `+${fmt(planCtx.bhPlan.freePerEv)} free + ${fmt(bought)} bought → Bank: ${fmt(bhBullets)} bullets`;
+            }
+          }
+          bhOccur++;
+        } else if (evIdx === 1) {
+          // Glittering Market
+          if (useExplicit) {
+            const p = w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs;
+            const freeCoins = clampInt(p.freeDays, 0, 6) * 60;
+            const t1 = clampInt(p.t1, 0, 6);
+            const t2 = clampInt(p.t2, 0, 15);
+            const gb2k = clampInt(p.gb2k, 0, 5);
+            const gb5k = clampInt(p.gb5k, 0, 2);
+            const gb10k = clampInt(p.gb10k, 0, 2);
+            const boughtCoins = t1 * 80 + t2 * 100 + gb2k * 200 + gb5k * 500 + gb10k * 1000;
+            const totalCoins = freeCoins + boughtCoins;
+            spendSbPacks(t1 * 5000 + t2 * 10000);
+            spendExtraGb(gb2k * 2000 + gb5k * 5000 + gb10k * 10000);
+            const ms = [6000, 4000, 1000, 400, 100].find(m => totalCoins >= m) || 0;
+            mainTxt = explicitMode === 'done'
+              ? (w === 0 ? 'Already done this week (0 remaining)' : 'Skipped this week (0 packs)')
+              : (ms > 0 ? `Earn +${fmt(totalCoins)} coins (${fmt(ms)} milestone)` : `Earn +${fmt(totalCoins)} coins`);
+            subTxt = `${subPrefix} +${fmt(freeCoins)} free, +${fmt(boughtCoins)} from packs`;
+          } else if (!planCtx.gmIsCustom && !planCtx.gmMode) {
+            mainTxt = 'No GM strategy selected';
+            subTxt = 'Configure in Plan Mode';
+          } else if (planCtx.gmIsCustom && planCtx.gmCustomEval) {
+            const c = planCtx.gmCustomEval;
+            spendSbPacks(c.crystalCost);
+            spendExtraGb(c.extraGb);
+            mainTxt = c.milestone > 0 ? `Custom: ${fmt(c.milestone)} milestone (${fmt(c.totalCoins)} coins)` : `Custom: ${fmt(c.totalCoins)} coins`;
+            subTxt = `${c.t1}×5k + ${c.t2}×10k${c.extraGb > 0 ? ` + ${fmt(c.extraGb)} GB` : ''}`;
+          } else {
+            spendSbPacks(planCtx.alloc.gmCost);
+            spendExtraGb(planCtx.alloc.gmGb);
+            const ms = [6000, 4000, 1000, 400, 100].find(m => planCtx.alloc.gmCoinsTotal >= m) || 0;
+            mainTxt = `Hit ${fmt(ms)} milestone (${fmt(planCtx.alloc.gmCoinsTotal)} coins)`;
+            subTxt = `${planCtx.alloc.gmT1}×5k${planCtx.alloc.gmT2Total > 0 ? ` + ${planCtx.alloc.gmT2Total}×10k` : ''}${planCtx.alloc.gmGb > 0 ? ` + ${fmt(planCtx.alloc.gmGb)} GB` : ''}`;
+          }
+        } else if (evIdx === 2) {
+          // Bullseye Loot
+          if (useExplicit) {
+            const p = w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs;
+            const freeB = clampInt(p.freeDays, 0, 5) * 22;
+            const t1 = clampInt(p.t1, 0, 5);
+            const boughtB = t1 * 10;
+            abBullets += freeB + boughtB;
+            spendSbPacks(t1 * 5000);
+            const act = p.actionOverride || 'auto';
+            if (act === 'none') {
+              mainTxt = w === 0 ? 'Already done this week (0 remaining)' : 'Skipped this week (0 packs)';
+            } else if (act === 'save') {
+              mainTxt = `Save bullets (${fmt(abBullets)} banked)`;
+            } else if (act === 'r2' || (act === 'auto' && planCtx.abMode === 'max' && abBullets >= 262 && abOccur > 0 && abOccur % 5 === 0)) {
+              if (abBullets >= 262) { abBullets -= 262; mainTxt = 'Push Round 2 (~262 bullets)'; }
+              else { mainTxt = `Save for Round 2 (${fmt(abBullets)}/262)`; }
+            } else if (act === 'r1' || act === 'auto') {
+              if (abBullets >= 127) { abBullets -= 127; mainTxt = 'Reach Round 1 (~127 bullets)'; }
+              else { mainTxt = `Save bullets (${fmt(abBullets)}/127)`; }
+            }
+            subTxt = `${subPrefix} +${fmt(freeB)} free, ${t1}×5k packs → Bank: ${fmt(abBullets)} bullets`;
+          } else if (!planCtx.abIsCustom && !planCtx.abMode) {
+            mainTxt = 'No Bullseye strategy selected';
+            subTxt = 'Configure in Plan Mode';
+          } else if (planCtx.abIsCustom && planCtx.abCustomEval) {
+            const c = planCtx.abCustomEval;
+            abBullets += c.totalBullets;
+            spendSbPacks(c.crystalCost);
+            if (c.goal === 'save') mainTxt = `Save bullets (${fmt(abBullets)} banked)`;
+            else if (abBullets >= 127) { abBullets -= 127; mainTxt = 'Custom: Reach Round 1 (~127 bullets)'; }
+            else mainTxt = `Save bullets (${fmt(abBullets)}/127)`;
+            subTxt = `+${fmt(c.freeBullets)} free, ${c.t1}×5k packs → Bank: ${fmt(abBullets)} bullets`;
+          } else {
+            const packs = planCtx.alloc.abT1 || 0;
+            abBullets += 110 + packs * 10;
+            spendSbPacks(packs * 5000);
+            if (planCtx.abMode === 'max' && abBullets >= 262 && (abOccur + 1) % 5 === 0) {
+              abBullets -= 262;
+              mainTxt = 'Push Round 2 (~262 bullets)';
+            } else if (abBullets >= 127) {
+              abBullets -= 127;
+              mainTxt = 'Reach Round 1 (~127 bullets)';
+            } else {
+              mainTxt = `Save bullets (${fmt(abBullets)}/127)`;
+            }
+            subTxt = `+110 free, ${packs}×5k packs → Bank: ${fmt(abBullets)} bullets`;
+          }
+          abOccur++;
+        } else {
+          // Total Mobilization
+          if (w > 0 && !planCtx.tmIsCustom && planCtx.tmActive && !planCtx.tmSkip && planCtx.tmPlan) {
+            const idx = tmOccur % planCtx.tmPlan.n;
+            plannedPacks = {
+              vouchers: planCtx.tmNetVPerEv[idx] || 0,
+              gbPacks: planCtx.tmNetGbPerEv[idx] || 0,
+              extUnits: Math.round((planCtx.tmExtGbPerEv[idx] || 0) / 500),
+              actionOverride: 'auto'
+            };
+          }
+          if (useExplicit) {
+            const p = w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs;
+            vouchersReq = clampInt(p.vouchers, 0, 20);
+            gbPacksReq = clampInt(p.gbPacks, 0, 24);
+            const extUnits = clampInt(p.extUnits, 0, 67);
+            const overV = consumeCap('v', vouchersReq);
+            const overG = consumeCap('gb', gbPacksReq);
+            if (overV > 0) weekIssues.push(`Exceeds monthly Voucher cap by ${overV}`);
+            if (overG > 0) weekIssues.push(`Exceeds monthly GB Pack cap by ${overG}`);
+            crystalCost += (vouchersReq + gbPacksReq) * 5000;
+            crystal -= (vouchersReq + gbPacksReq) * 5000;
+            spendExtraGb(extUnits * 500);
+            tmCoupons += (vouchersReq + gbPacksReq + extUnits) * 10;
+
+            const act = p.actionOverride || 'auto';
+            const planTarget = planCtx.tmIsCustom ? (planCtx.tmCustomEval?.redeemTarget || 0) : (planCtx.tmPlan ? planCtx.tmPlan.target : 0);
+            if (act === 'none') {
+              mainTxt = w === 0 ? 'Already done this week (0 remaining)' : 'Skipped this week (0 packs)';
+            } else if (act === 'hold') {
+              mainTxt = `HOLD: Bank coupons (${fmt(tmCoupons)} banked)`;
+            } else if (['70', '200', '400', '600'].includes(act)) {
+              const tgt = Number(act);
+              const spent = Math.min(tmCoupons, tgt);
+              tmCoupons -= spent;
+              if (spent < tgt) {
+                const shortC = tgt - spent;
+                const shortV = Math.ceil(shortC / 10);
+                const shortGb = shortV * 500;
+                mainTxt = `SPEND: Redeem ${fmt(tgt)} coupons (short ${shortV} Vouchers / ${fmt(shortGb)} GB)`;
+                weekIssues.push(`Short ${fmt(shortC)} coupons (${shortV} Vouchers or ${fmt(shortGb)} GB) for ${fmt(tgt)} tier`);
+              } else {
+                mainTxt = `SPEND: Redeem ${fmt(tgt)} coupons`;
+              }
+            } else if (planTarget > 0 && tmCoupons >= planTarget) {
+              tmCoupons -= planTarget;
+              mainTxt = `SPEND: Redeem ${fmt(planTarget)} coupons`;
+            } else if (vouchersReq + gbPacksReq + extUnits === 0) {
+              mainTxt = 'Skip / 0 remaining packs';
+            } else {
+              mainTxt = `HOLD: Bank (${fmt(tmCoupons)}${planTarget ? `/${fmt(planTarget)}` : ''} coupons)`;
+            }
+            const bankedPrefix = (w === 0 && startTmVouchers > 0) ? `Banked: ${startTmVouchers} V (${fmt(startTmVouchers * 10)} coupons) + ` : '';
+            subTxt = `${bankedPrefix}${vouchersReq} V + ${gbPacksReq} GB packs${extUnits > 0 ? ` + ${fmt(extUnits * 500)} Ext GB` : ''}`;
+          } else if (!planCtx.tmSkip && !planCtx.tmActive) {
+            mainTxt = 'No TM strategy selected';
+            subTxt = 'Configure in Plan Mode';
+          } else if (planCtx.tmSkip) {
+            mainTxt = 'Skip crystal spend';
+            subTxt = '0 Vouchers, 0 GB packs';
+          } else if (planCtx.tmIsCustom && planCtx.tmCustomEval) {
+            const c = planCtx.tmCustomEval;
+            vouchersReq = c.vouchers;
+            gbPacksReq = c.gbPacks;
+            const overV = consumeCap('v', vouchersReq);
+            const overG = consumeCap('gb', gbPacksReq);
+            if (overV > 0) weekIssues.push(`Exceeds monthly Voucher cap by ${overV}`);
+            if (overG > 0) weekIssues.push(`Exceeds monthly GB Pack cap by ${overG}`);
+            crystalCost += c.crystalCost;
+            crystal -= c.crystalCost;
+            spendExtraGb(c.extGb);
+            tmCoupons += c.couponsPerEv;
+            if (c.redeemTarget === 0) {
+              mainTxt = `SPEND (Custom): Redeem ${fmt(tmCoupons)} coupons`;
+              tmCoupons = 0;
+            } else if (tmCoupons >= c.redeemTarget) {
+              tmCoupons -= c.redeemTarget;
+              mainTxt = `SPEND (Custom): Redeem ${fmt(c.redeemTarget)} coupons`;
+            } else {
+              mainTxt = `HOLD (Custom): ${fmt(tmCoupons)}/${fmt(c.redeemTarget)} coupons`;
+            }
+            subTxt = `${vouchersReq} V + ${gbPacksReq} GB packs${c.extGb > 0 ? ` + ${fmt(c.extGb)} Ext GB` : ''}`;
+          } else {
+            const idx = tmOccur % planCtx.tmPlan.n;
+            vouchersReq = planCtx.tmNetVPerEv[idx] || 0;
+            gbPacksReq = planCtx.tmNetGbPerEv[idx] || 0;
+            const extGb = planCtx.tmExtGbPerEv[idx] || 0;
+            const overV = consumeCap('v', vouchersReq);
+            const overG = consumeCap('gb', gbPacksReq);
+            if (overV > 0) weekIssues.push(`Exceeds monthly Voucher cap by ${overV}`);
+            if (overG > 0) weekIssues.push(`Exceeds monthly GB Pack cap by ${overG}`);
+            crystalCost += (vouchersReq + gbPacksReq) * 5000;
+            crystal -= (vouchersReq + gbPacksReq) * 5000;
+            spendExtraGb(extGb);
+            tmCoupons += (planCtx.tmPlan.unitsPerEv[idx] || 0) * 10;
+            if (tmCoupons >= planCtx.tmPlan.target) {
+              tmCoupons -= planCtx.tmPlan.target;
+              mainTxt = `SPEND: Redeem ${fmt(planCtx.tmPlan.target)} coupons`;
+            } else {
+              mainTxt = `HOLD: ${fmt(tmCoupons)}/${fmt(planCtx.tmPlan.target)} coupons`;
+            }
+            subTxt = `${vouchersReq} V + ${gbPacksReq} GB packs${extGb > 0 ? ` + ${fmt(extGb)} Ext GB` : ''}`;
+          }
+          tmOccur++;
+        }
+
+        // If a mid-event month reset occurred, ensure any untouched cap keys also reset to fresh new-month caps
+        if (midEventReset) {
+          ['sb', 'v', 'gb'].forEach(k => {
+            if (!capResetDone[k]) caps[k] = SHOP_MAX_CAPS[k];
+          });
+        }
+
+        if (crystal < 0) {
+          weekIssues.push(`Short ${fmt(Math.abs(crystal))} Crystals`);
+        }
+
+        const rowObj = {
+          weekIndex: w,
+          weekKey,
+          dateRange,
+          weekMon,
+          weekSat,
+          eventIdx: evIdx,
+          event: EVENTS[evIdx],
+          main: mainTxt,
+          sub: subTxt,
+          resetBefore,
+          midEventReset,
+          midEventResetDetail,
+          isOverride,
+          plannedPacks,
+          crystalCost,
+          shopSbPacks,
+          sbFromBag,
+          sbSpent,
+          sbEarned,
+          sbBought,
+          vouchersReq,
+          gbPacksReq,
+          extGbReq,
+          newExtGb,
+          endCrystal: crystal,
+          endSb: sbBag,
+          endGb: gbBag,
+          endCaps: Object.assign({}, caps),
+          issues: weekIssues
+        };
+        rows.push(rowObj);
+
+        if (crystal < minCrystal) {
+          minCrystal = crystal;
+          minCrystalRow = rowObj;
+        }
+        if (w < 4) totalNewExtGb4Wk += newExtGb;
+        totalNewExtGbAll += newExtGb;
+
+        const satMonthKey = weekSat.getFullYear() * 12 + weekSat.getMonth();
+        if (satMonthKey === startMonthKey) {
+          curMonthEndCaps = Object.assign({}, caps);
+        }
+
+        if (weekIssues.length > 0) {
+          weekIssues.forEach(msg => allIssues.push({ dateRange, event: EVENTS[evIdx], msg }));
+        }
+
+        if (w === 0) {
+          const nextMon = addDays(curMon, 7);
+          const nextMonCrossesMonth = nextMon.getFullYear() !== weekSat.getFullYear() || nextMon.getMonth() !== weekSat.getMonth();
+          week0EndSnapshot = {
+            nextDate: formatYmd(nextMon),
+            nextEventIdx: (startEvIdx + 1) % 4,
+            crystal: Math.max(0, Math.round(crystal)),
+            sb: Math.max(0, Math.round(sbBag)),
+            gb: Math.max(0, Math.round(gbBag)),
+            caps: nextMonCrossesMonth
+              ? { sb: SHOP_MAX_CAPS.sb, v: SHOP_MAX_CAPS.v, gb: SHOP_MAX_CAPS.gb }
+              : { sb: Math.max(0, caps.sb), v: Math.max(0, caps.v), gb: Math.max(0, caps.gb) },
+            bhBullets: Math.max(0, Math.round(bhBullets)),
+            bhJammers: Math.max(0, Math.round(bhJammers)),
+            abBullets: Math.max(0, Math.round(abBullets)),
+            tmVouchers: Math.max(0, Math.round(tmCoupons / 10)),
+            tmCoupons: Math.max(0, Math.round(tmCoupons))
+          };
+        }
+
+        prevSat = weekSat;
+      }
+
+      const status = allIssues.length > 0
+        ? 'bad'
+        : ((minCrystal < 10000 || jammerWarnings.length > 0 || totalNewExtGbAll > 0) ? 'warn' : 'ok');
+
+      return {
+        rows,
+        summary: {
+          status,
+          firstFailure: allIssues[0] || null,
+          issues: allIssues,
+          jammerWarnings,
+          minCrystal: Number.isFinite(minCrystal) ? minCrystal : crystal,
+          minCrystalRow,
+          curMonthEndCaps,
+          totalNewExtGb4Wk,
+          totalNewExtGbAll,
+          totalSbFromBag,
+          totalSbSpent,
+          totalSbSpent4Wk,
+          totalSbEarned,
+          totalSbBought,
+          startSb,
+          finalSb: sbBag,
+          week0EndSnapshot
+        }
+      };
+    }
+
+    function syncLiveInputsFromState() {
+      liveEls.date.value = liveState.date;
+      liveEls.event.value = String(liveState.eventIdx);
+      liveEls.horizon.value = String(liveState.horizonWeeks);
+      liveEls.crystal.value = fmt(liveState.crystal);
+      liveEls.sb.value = fmt(liveState.sb);
+      liveEls.gb.value = fmt(liveState.gb);
+      liveEls.capSb.value = String(liveState.capSb);
+      liveEls.capVouchers.value = String(liveState.capVouchers);
+      liveEls.capGb.value = String(liveState.capGb);
+      liveEls.remVs.value = fmt(liveState.remVs);
+      liveEls.remAtk.value = fmt(liveState.remAtk);
+      liveEls.remBoss.value = fmt(liveState.remBoss);
+      liveEls.remFactory.value = fmt(liveState.remFactory);
+      liveEls.bhBullets.value = fmt(liveState.bhBullets);
+      liveEls.bhJammers.value = fmt(liveState.bhJammers);
+      liveEls.abBullets.value = fmt(liveState.abBullets);
+      liveEls.tmCoupons.value = fmt(liveState.tmVouchers);
+      if (liveEls.tmVouchersHint) {
+        liveEls.tmVouchersHint.textContent = `= ${fmt(liveState.tmVouchers * 10)} coupons`;
+      }
+    }
+
+    function autoEstimateLiveIncome(force = false) {
+      if (!lastPlanCtx) return;
+      if (liveState.remIncomeManual && !force) return;
+      const est = estimateRemainingWeeklyIncome(liveState.date, lastPlanCtx);
+      liveState.remVs = est.vs;
+      liveState.remAtk = est.atk;
+      liveState.remBoss = est.boss;
+      liveState.remFactory = est.factory;
+      liveState.remIncomeManual = false;
+      liveEls.remVs.value = fmt(est.vs);
+      liveEls.remAtk.value = fmt(est.atk);
+      liveEls.remBoss.value = fmt(est.boss);
+      liveEls.remFactory.value = fmt(est.factory);
+    }
+
+    function renderLiveActivePackEditor() {
+      const evIdx = liveState.eventIdx;
+      const spec = LIVE_ACTIVE_SPECS[evIdx];
+      const dt = parseYmd(liveState.date);
+      const mon = getMondayOf(dt);
+      const sat = addDays(mon, 5);
+      const isoDow = getIsoDow(dt);
+      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+
+      if (liveState.overrideMode === 'plan' || !liveState.activePacks) {
+        liveState.activePacks = getPlannedEventPacks(evIdx, lastPlanCtx, eventDaysLeft);
+      } else if (liveState.overrideMode === 'done') {
+        liveState.activePacks = getZeroEventPacks(evIdx);
+      }
+
+      liveEls.activeTitle.textContent = `This Week: ${EVENTS[evIdx]} (${formatShortDate(mon)}–${formatShortDate(sat)}) — Remaining Packs`;
+      if (liveState.overrideMode === 'done') {
+        liveEls.overrideBadge.className = 'badge ok';
+        liveEls.overrideBadge.textContent = 'Done This Week';
+      } else if (liveState.overrideMode === 'custom') {
+        liveEls.overrideBadge.className = 'badge warn';
+        liveEls.overrideBadge.textContent = 'One-Off Override';
+      } else {
+        liveEls.overrideBadge.className = 'badge ok';
+        liveEls.overrideBadge.textContent = 'Matching Plan';
+      }
+
+      liveEls.ovPlan.classList.toggle('active', liveState.overrideMode === 'plan');
+      liveEls.ovDone.classList.toggle('active', liveState.overrideMode === 'done');
+
+      liveEls.ovPreset.innerHTML = spec.presets
+        .map(p => `<option value="${p.value}">${p.label}</option>`)
+        .join('');
+
+      const packs = liveState.activePacks;
+      liveEls.activeRows.innerHTML = spec.rows.map(row => {
+        const val = clampInt(packs[row.key] ?? 0, row.min, row.max);
+        return `
+          <div class="custom-row">
+            <div class="custom-row-info">
+              <span class="custom-row-name">${row.name}</span>
+              <span class="custom-row-meta">${row.meta}</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="live-step-btn" data-key="${row.key}" data-delta="-1" aria-label="Decrease ${row.name}">&minus;</button>
+              <input type="number" class="live-step-input" data-key="${row.key}" min="${row.min}" max="${row.max}" value="${val}">
+              <button type="button" class="live-step-btn" data-key="${row.key}" data-delta="1" aria-label="Increase ${row.name}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (spec.actionLabel && spec.actions) {
+        const curAct = packs.actionOverride || 'auto';
+        liveEls.activeActionWrap.hidden = false;
+        liveEls.activeActionWrap.innerHTML = `
+          <div class="inline-field">
+            <label for="live-active-action">${spec.actionLabel}</label>
+            <select id="live-active-action">
+              ${spec.actions.map(a => `<option value="${a.value}"${a.value === curAct ? ' selected' : ''}>${a.label}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else {
+        liveEls.activeActionWrap.hidden = true;
+        liveEls.activeActionWrap.innerHTML = '';
+      }
+    }
+
+    function buildLivePresetPacks(evIdx, presetVal, days, currentBhBullets = 0) {
+      const blitzDays = Math.min(6, days);
+      if (evIdx === 0) {
+        const base = { freePacks: Math.min(12, days * 2), megaPacks: Math.min(24, days * 4), blitzDays, t1: 0, t2: 0, gb2k: 0, gb5k: 0, actionOverride: 'auto' };
+        if (presetVal === 'free-save') return Object.assign(base, { actionOverride: '300' });
+        if (presetVal === 'all-5k') return Object.assign(base, { t1: 6, actionOverride: 'auto' });
+        if (presetVal.startsWith('push-')) {
+          const tgt = Number(presetVal.split('-')[1]);
+          const need = Math.max(0, tgt - currentBhBullets - (base.freePacks * 10 + base.megaPacks * 20 + base.blitzDays * 80));
+          const t1 = Math.min(6, Math.ceil(need / 80));
+          const rem1 = Math.max(0, need - t1 * 80);
+          const t2 = Math.min(6, Math.ceil(rem1 / 100));
+          const rem2 = Math.max(0, rem1 - t2 * 100);
+          const gb5k = Math.min(6, Math.floor(rem2 / 500));
+          const gb2k = Math.min(6, Math.ceil(Math.max(0, rem2 - gb5k * 500) / 200));
+          return Object.assign(base, { t1, t2, gb2k, gb5k, actionOverride: String(tgt) });
+        }
+        return base;
+      }
+      if (evIdx === 1) {
+        const base = { freeDays: Math.min(6, days), t1: 0, t2: 0, gb2k: 0, gb5k: 0, gb10k: 0 };
+        if (presetVal === 'free') return base;
+        if (presetVal === '400') return Object.assign(base, { t1: 1 });
+        if (presetVal === 'all-5k') return Object.assign(base, { t1: 6 });
+        if (presetVal === '1000-sb') return Object.assign(base, { t1: 6, t2: 2 });
+        if (presetVal === '1000-gb') return Object.assign(base, { t1: 6, gb2k: 1 });
+        if (presetVal === '4000') return Object.assign(base, { t1: 6, gb2k: 1, gb5k: 2, gb10k: 2 });
+        if (presetVal === '6000') return Object.assign(base, { t1: 6, t2: 12, gb2k: 5, gb5k: 2, gb10k: 2 });
+        return base;
+      }
+      if (evIdx === 2) {
+        const base = { freeDays: Math.min(5, days), t1: 0, actionOverride: 'auto' };
+        if (presetVal === 'free') return base;
+        return Object.assign(base, { t1: Number(presetVal) || 0 });
+      }
+      if (presetVal === 'skip') return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'hold' };
+      if (presetVal === '70') return { vouchers: 7, gbPacks: 0, extUnits: 0, actionOverride: '70' };
+      if (presetVal === '200') return { vouchers: 20, gbPacks: 0, extUnits: 0, actionOverride: '200' };
+      if (presetVal === '400') return { vouchers: 20, gbPacks: 20, extUnits: 0, actionOverride: '400' };
+      if (presetVal === '600') return { vouchers: 20, gbPacks: 24, extUnits: 16, actionOverride: '600' };
+      return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'auto' };
+    }
+
+    function applyLiveOneOffPreset(presetVal) {
+      if (!presetVal) return;
+      const dt = parseYmd(liveState.date);
+      const isoDow = getIsoDow(dt);
+      const days = isoDow <= 6 ? (7 - isoDow) : 0;
+      liveState.activePacks = buildLivePresetPacks(liveState.eventIdx, presetVal, days, liveState.bhBullets);
+      liveState.overrideMode = 'custom';
+      saveState();
+      renderLiveMode();
+    }
+
+    function renderLiveMode() {
+      if (!lastPlanCtx) return;
+      autoEstimateLiveIncome(false);
+      syncLiveInputsFromState();
+
+      const dt = parseYmd(liveState.date);
+      const isoDow = getIsoDow(dt);
+      const mon = getMondayOf(dt);
+      const sat = addDays(mon, 5);
+      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const nextReset = getNextMonthFirst(dt);
+      const daysToReset = daysBetween(dt, nextReset);
+      const dayLabel = isoDow <= 6
+        ? `${DAY_NAMES[isoDow - 1]} (Day ${isoDow} of 6 • ${eventDaysLeft} event day${eventDaysLeft === 1 ? '' : 's'} left)`
+        : 'Sunday (Off-day • 0 event days left)';
+      liveEls.calendarHint.textContent = `${EVENTS[liveState.eventIdx]}: ${formatShortDate(mon)}–${formatShortDate(sat)} • ${dayLabel} • Next Shop Reset: ${formatShortDate(nextReset)} (in ${daysToReset} day${daysToReset === 1 ? '' : 's'})`;
+
+      const remTotal = liveState.remVs + liveState.remAtk + liveState.remBoss + liveState.remFactory;
+      liveEls.remIncomeHint.textContent = `Remaining this week: +${fmt(remTotal)} crystals${liveState.remIncomeManual ? ' (edited)' : ' (auto-estimated for day)'}`;
+
+      const est = estimateRemainingWeeklyIncome(liveState.date, lastPlanCtx);
+      const estTotal = est.vs + est.atk + est.boss + est.factory;
+      const dayTitle = isoDow <= 6 ? `${DAY_NAMES[isoDow - 1]} (Day ${isoDow} of 6)` : 'Sunday (Off-Day)';
+      liveEls.infoRemAll.innerHTML = `
+        <div class="tip-title">Auto-Estimate Math &mdash; ${dayTitle}</div>
+        <ul class="tip-list">
+          <li><strong>VS Chests:</strong> ${fmt(lastPlanCtx.vsVal)} &times; ${est.eventDaysLeft}/6 Mon&ndash;Sat days = <strong>${fmt(est.vs)}</strong></li>
+          <li><strong>Boss Attacks:</strong> ${fmt(lastPlanCtx.atkVal)} &times; ${est.eventDaysLeft}/6 Mon&ndash;Sat days = <strong>${fmt(est.atk)}</strong></li>
+          <li><strong>Boss Damage:</strong> ${isoDow === 1 ? `<strong>${fmt(est.boss)}</strong> (Mon Day 1 &mdash; full weekly)` : `<strong>0</strong> (assumed maxed Mon; Plan = ${fmt(lastPlanCtx.bossVal)})`}</li>
+          <li><strong>Crystal Factory:</strong> ${fmt(lastPlanCtx.factoryVal)} &times; ${est.calDaysLeft}/7 cal days = <strong>${fmt(est.factory)}</strong></li>
+        </ul>
+        <div class="tip-body" style="margin-top: 0.35rem;">Auto total: <strong>+${fmt(estTotal)}</strong> crystals. Click button to apply or edit any box.</div>
+      `;
+      liveEls.infoRemVs.innerHTML = `
+        <div class="tip-title">${fmt(lastPlanCtx.vsVal)} &times; ${est.eventDaysLeft}/6 = ${fmt(est.vs)}</div>
+        <div class="tip-body">${fmt(lastPlanCtx.vsVal / 6)}/day &times; ${est.eventDaysLeft} remaining Mon&ndash;Sat VS day${est.eventDaysLeft === 1 ? '' : 's'}.</div>
+      `;
+      liveEls.infoRemAtk.innerHTML = `
+        <div class="tip-title">${fmt(lastPlanCtx.atkVal)} &times; ${est.eventDaysLeft}/6 = ${fmt(est.atk)}</div>
+        <div class="tip-body">${fmt(lastPlanCtx.atkVal / 6)}/day &times; ${est.eventDaysLeft} remaining Mon&ndash;Sat Boss Attack day${est.eventDaysLeft === 1 ? '' : 's'}.</div>
+      `;
+      liveEls.infoRemBoss.innerHTML = `
+        <div class="tip-title">Auto: ${fmt(est.boss)} (${isoDow === 1 ? 'Mon Day 1' : `${DAY_NAMES[isoDow - 1]} &mdash; assumed maxed Mon`})</div>
+        <div class="tip-body">Plan Mode Boss Damage is ${fmt(lastPlanCtx.bossVal)}/wk. Edit this box if you still have uncollected phases this week.</div>
+      `;
+      liveEls.infoRemFactory.innerHTML = `
+        <div class="tip-title">${fmt(lastPlanCtx.factoryVal)} &times; ${est.calDaysLeft}/7 = ${fmt(est.factory)}</div>
+        <div class="tip-body">${fmt(lastPlanCtx.factoryVal / 7)}/day passive &times; ${est.calDaysLeft} remaining calendar day${est.calDaysLeft === 1 ? '' : 's'} through Sunday.</div>
+      `;
+
+      renderLiveActivePackEditor();
+
+      const sim = simulateLiveSchedule(lastPlanCtx, liveState);
+      lastLiveSim = sim;
+
+      const r0 = sim.rows[0];
+      if (r0) {
+        const gbNote = r0.newExtGb > 0 ? ` • +${fmt(r0.newExtGb)} new Extra GB` : '';
+        liveEls.activeSummary.textContent = `This week remaining spend: ${fmt(r0.crystalCost)} crystals • ${fmt(r0.sbSpent)} SB spent${gbNote} → End Crystal: ${fmt(r0.endCrystal)}, End SB: ${fmt(r0.endSb)}`;
+      }
+
+      const s = sim.summary;
+      liveEls.verdict.className = `verdict-banner ${s.status}`;
+      if (s.status === 'bad') {
+        const topIssues = s.issues.slice(0, 4).map(it => `<li><strong>${it.dateRange} (${it.event}):</strong> ${it.msg}</li>`).join('');
+        const more = s.issues.length > 4 ? `<li>…and ${s.issues.length - 4} more issue(s) highlighted in red below.</li>` : '';
+        liveEls.verdict.innerHTML = `
+          <div class="verdict-title">⛔ Bottleneck Detected — First failure on ${s.firstFailure.dateRange} (${s.firstFailure.event})</div>
+          <ul class="verdict-list">${topIssues}${more}</ul>
+        `;
+      } else if (s.status === 'warn') {
+        const notes = [];
+        if (s.minCrystal < 10000) notes.push(`<li>Tight crystal buffer: dips to <strong>${fmt(s.minCrystal)}</strong> on ${s.minCrystalRow.dateRange} (${s.minCrystalRow.event}).</li>`);
+        if (s.totalNewExtGbAll > 0) notes.push(`<li>Requires <strong>${fmt(s.totalNewExtGbAll)}</strong> new Extra Gold Bricks (~$${fmt(s.totalNewExtGbAll / 100)}) over ${liveState.horizonWeeks} weeks beyond your current GB bag.</li>`);
+        s.jammerWarnings.slice(0, 2).forEach(w => notes.push(`<li>Signal Jammer tight: ${w} (can still hit milestone using normal zombies).</li>`));
+        liveEls.verdict.innerHTML = `
+          <div class="verdict-title">⚠️ Plan Survives, But Watch These Tight Spots</div>
+          <ul class="verdict-list">${notes.join('')}</ul>
+        `;
+      } else {
+        liveEls.verdict.innerHTML = `
+          <div class="verdict-title">✅ Plan Works Cleanly Across All ${liveState.horizonWeeks} Weeks</div>
+          <div class="hint" style="color: var(--text);">No negative crystals and no monthly Crystal Shop cap overruns. Lowest balance: <strong>${fmt(s.minCrystal)}</strong> on ${s.minCrystalRow ? `${s.minCrystalRow.dateRange} (${s.minCrystalRow.event})` : 'N/A'}.</div>
+        `;
+      }
+
+      const lowTier = s.minCrystal < 0 ? 'bad' : (s.minCrystal < 10000 ? 'warn' : 'ok');
+      const capMin = Math.min(s.curMonthEndCaps.sb, s.curMonthEndCaps.v, s.curMonthEndCaps.gb);
+      const capTier = capMin < 0 ? 'bad' : (capMin <= 3 ? 'warn' : 'ok');
+      const gbTier = s.totalNewExtGb4Wk > 0 ? 'warn' : 'ok';
+
+      liveEls.gauges.innerHTML = `
+        <div class="gauge">
+          <div class="gauge-top">
+            <span class="gauge-title">Lowest Crystal Balance</span>
+            <span class="badge ${lowTier}">${s.minCrystal < 0 ? 'Shortfall' : (s.minCrystal < 10000 ? 'Tight' : 'Safe')}</span>
+          </div>
+          <div class="gauge-val ${s.minCrystal < 0 ? 'neg' : ''}">${fmt(s.minCrystal)}</div>
+          <div class="hint">${s.minCrystalRow ? `Hits bottom on ${s.minCrystalRow.dateRange} (${s.minCrystalRow.event})` : '—'}</div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-top">
+            <span class="gauge-title">Current Month Caps Left (Before ${formatShortDate(nextReset)})</span>
+            <span class="badge ${capTier}">${capMin < 0 ? 'Over Cap' : 'Within Cap'}</span>
+          </div>
+          <div class="gauge-breakdown">
+            <span>SB Packs Left: <strong>${s.curMonthEndCaps.sb} / 50</strong></span>
+            <span>Vouchers Left: <strong>${s.curMonthEndCaps.v} / 20</strong></span>
+            <span>GB Packs Left: <strong>${s.curMonthEndCaps.gb} / 24</strong></span>
+          </div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-top">
+            <span class="gauge-title">Silver Bricks Spent</span>
+            <span class="badge ok">${fmt(s.totalSbSpent4Wk)} / 4w</span>
+          </div>
+          <div class="gauge-val">${fmt(s.totalSbSpent)} SB</div>
+          <div class="gauge-breakdown">
+            <span>Starting + Earned SB: <strong>${fmt(s.startSb + s.totalSbEarned)} SB</strong></span>
+            <span>Bought w/ Crystals: <strong>${fmt(s.totalSbBought)} SB</strong></span>
+            <span>Ending SB Balance: <strong>${fmt(s.finalSb)} SB</strong></span>
+          </div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-top">
+            <span class="gauge-title">New Extra Gold Bricks Needed</span>
+            <span class="badge ${gbTier}">${s.totalNewExtGb4Wk > 0 ? `~$${fmt(s.totalNewExtGb4Wk / 100)} / 4w` : '0 Needed'}</span>
+          </div>
+          <div class="gauge-val">${fmt(s.totalNewExtGb4Wk)} GB (next 4w)</div>
+          <div class="hint">Full ${liveState.horizonWeeks}-wk total: ${fmt(s.totalNewExtGbAll)} GB (after ${fmt(liveState.gb)} GB on hand)</div>
+        </div>
+      `;
+
+      liveEls.planSummaryHint.textContent = `Using Plan Mode income (${fmt(lastPlanCtx.weeklyIncome)}/wk) & strategies`;
+      const ovCount = Object.keys(liveState.weekOverrides || {}).length;
+      if (liveEls.clearAllOverrides) {
+        liveEls.clearAllOverrides.hidden = ovCount === 0;
+        liveEls.clearAllOverrides.textContent = `Clear Week Overrides (${ovCount})`;
+      }
+
+      const bodyParts = [];
+      sim.rows.forEach((r, idx) => {
+        if (r.resetBefore) {
+          bodyParts.push(`
+            <tr class="month-reset-row">
+              <td colspan="9">🗓️ Month Reset &mdash; ${r.resetBefore}: Crystal Shop caps reset to 50 SB packs / 20 Vouchers / 24 GB packs</td>
+            </tr>
+          `);
+        } else if (r.midEventReset) {
+          bodyParts.push(`
+            <tr class="month-reset-row">
+              <td colspan="9">🗓️ Month Reset &mdash; ${r.midEventResetDetail}</td>
+            </tr>
+          `);
+        }
+        const evClass = EVENT_CLASS[r.event] || '';
+        const rowClass = r.issues.length > 0 ? 'live-issue' : (idx % 2 === 1 ? 'cycle-even' : '');
+        const badges = [];
+        if (r.isOverride) badges.push(`<span class="badge warn live-meta-badge">${r.weekIndex === 0 ? 'Override' : 'Custom Week'}</span>`);
+        if (r.midEventReset) badges.push(`<span class="badge ok live-meta-badge">🗓️ Reset ${r.midEventReset}</span>`);
+        if (r.issues.length > 0) badges.push(`<span class="badge bad live-meta-badge">⛔ ${r.issues[0]}</span>`);
+        const sbCell = r.sbSpent > 0 ? fmt(r.sbSpent) : '-';
+        const capCell = `SB ${r.endCaps.sb} · V ${r.endCaps.v} · G ${r.endCaps.gb}`;
+        const subWithSb = r.sbEarned > 0 ? `${r.sub} • +${fmt(r.sbEarned)} SB earned` : r.sub;
+        const editLabel = r.isOverride ? (r.weekIndex === 0 ? 'Edit Override…' : 'Edit Custom Week…') : 'Customize…';
+        const resetBtn = r.isOverride
+          ? `<button type="button" class="row-action-btn" data-live-wk-reset="${r.weekKey}" data-week-idx="${r.weekIndex}">Reset</button>`
+          : '';
+        bodyParts.push(`
+          <tr class="${rowClass}">
+            <td>${r.dateRange}</td>
+            <td><span class="ev-tag ${evClass}">${r.event}</span></td>
+            <td class="action-cell">
+              <div class="action-main">${r.main}${badges.join('')}</div>
+              <div class="action-sub">${subWithSb}</div>
+              <div class="row-actions">
+                <button type="button" class="row-action-btn${r.isOverride ? ' active' : ''}" data-live-wk-edit="${r.weekKey}" data-week-idx="${r.weekIndex}">${editLabel}</button>
+                ${resetBtn}
+              </div>
+            </td>
+            <td class="num">${fmt(r.crystalCost)}</td>
+            <td class="num">${sbCell}</td>
+            <td class="num">${capCell}</td>
+            <td class="num">${r.newExtGb > 0 ? fmt(r.newExtGb) : '-'}</td>
+            <td class="num ${r.endCrystal < 0 ? 'neg' : 'pos'}">${fmt(r.endCrystal)}</td>
+            <td class="num">${fmt(r.endSb)}</td>
+          </tr>
+        `);
+      });
+      liveEls.scheduleBody.innerHTML = bodyParts.join('');
+    }
+
+    // Live Mode Event Listeners
+    liveEls.tabPlan.addEventListener('click', () => { applyActiveTab('plan'); saveState(); });
+    liveEls.tabLive.addEventListener('click', () => { applyActiveTab('live'); saveState(); });
+
+    liveEls.date.addEventListener('change', () => {
+      liveState.date = liveEls.date.value || formatYmd(new Date());
+      liveState.remIncomeManual = false;
+      if (liveState.overrideMode === 'plan') liveState.activePacks = null;
+      autoEstimateLiveIncome(true);
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.event.addEventListener('change', () => {
+      liveState.eventIdx = clampInt(liveEls.event.value, 0, 3);
+      liveState.overrideMode = 'plan';
+      liveState.activePacks = null;
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.horizon.addEventListener('change', () => {
+      liveState.horizonWeeks = clampInt(liveEls.horizon.value, 8, 24);
+      saveState();
+      renderLiveMode();
+    });
+
+    [
+      [liveEls.crystal, 'crystal', Infinity],
+      [liveEls.sb, 'sb', Infinity],
+      [liveEls.gb, 'gb', Infinity],
+      [liveEls.capSb, 'capSb', 50],
+      [liveEls.capVouchers, 'capVouchers', 20],
+      [liveEls.capGb, 'capGb', 24],
+      [liveEls.bhBullets, 'bhBullets', Infinity],
+      [liveEls.bhJammers, 'bhJammers', Infinity],
+      [liveEls.abBullets, 'abBullets', Infinity],
+      [liveEls.tmCoupons, 'tmVouchers', Infinity]
+    ].forEach(([el, key, maxVal]) => {
+      el.addEventListener('input', () => {
+        liveState[key] = parseNumInput(el, maxVal);
+        saveState();
+        renderLiveMode();
+      });
+      el.addEventListener('blur', () => {
+        el.value = maxVal <= 50 ? String(liveState[key]) : fmt(liveState[key]);
+      });
+    });
+
+    [
+      [liveEls.remVs, 'remVs', 39000],
+      [liveEls.remAtk, 'remAtk', 15000],
+      [liveEls.remBoss, 'remBoss', 30000],
+      [liveEls.remFactory, 'remFactory', 8232]
+    ].forEach(([el, key, maxVal]) => {
+      el.addEventListener('input', () => {
+        liveState[key] = parseNumInput(el, maxVal);
+        liveState.remIncomeManual = true;
+        saveState();
+        renderLiveMode();
+      });
+      el.addEventListener('blur', () => {
+        el.value = fmt(liveState[key]);
+      });
+    });
+
+    liveEls.reestIncome.addEventListener('click', () => {
+      autoEstimateLiveIncome(true);
+      saveState();
+      renderLiveMode();
+    });
+
+    {
+      const finePtr = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(hover: hover) and (pointer: fine)')
+        : { matches: false };
+      liveEls.reestIncome.addEventListener('mouseenter', () => {
+        if (!finePtr.matches || !liveEls.infoRemAll) return;
+        document.querySelectorAll('.info-popover').forEach(other => {
+          if (other !== liveEls.infoRemAll) hideTip(other);
+        });
+        showTip(liveEls.infoRemBtn || liveEls.reestIncome, liveEls.infoRemAll);
+      });
+      liveEls.reestIncome.addEventListener('mouseleave', () => {
+        if (!finePtr.matches || !liveEls.infoRemAll) return;
+        cancelTipHide(liveEls.infoRemAll);
+        tipHideTimers.set(liveEls.infoRemAll, setTimeout(() => hideTip(liveEls.infoRemAll), 150));
+      });
+    }
+
+    liveEls.syncToday.addEventListener('click', () => {
+      liveState.date = formatYmd(new Date());
+      liveState.remIncomeManual = false;
+      if (liveState.overrideMode === 'plan') liveState.activePacks = null;
+      autoEstimateLiveIncome(true);
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.advanceWeek.addEventListener('click', () => {
+      if (!lastLiveSim || !lastLiveSim.summary.week0EndSnapshot) return;
+      const snap = lastLiveSim.summary.week0EndSnapshot;
+      liveState.date = snap.nextDate;
+      liveState.eventIdx = snap.nextEventIdx;
+      liveState.crystal = snap.crystal;
+      liveState.sb = snap.sb;
+      liveState.gb = snap.gb;
+      liveState.capSb = snap.caps.sb;
+      liveState.capVouchers = snap.caps.v;
+      liveState.capGb = snap.caps.gb;
+      liveState.bhBullets = snap.bhBullets;
+      liveState.bhJammers = snap.bhJammers;
+      liveState.abBullets = snap.abBullets;
+      liveState.tmVouchers = snap.tmVouchers;
+      liveState.remIncomeManual = false;
+      const promoted = liveState.weekOverrides && liveState.weekOverrides[snap.nextDate];
+      if (promoted) {
+        liveState.overrideMode = promoted.mode || 'custom';
+        liveState.activePacks = Object.assign({}, promoted.packs);
+        delete liveState.weekOverrides[snap.nextDate];
+      } else {
+        liveState.overrideMode = 'plan';
+        liveState.activePacks = null;
+      }
+      if (liveState.weekOverrides) {
+        Object.keys(liveState.weekOverrides).forEach(k => {
+          if (k < snap.nextDate) delete liveState.weekOverrides[k];
+        });
+      }
+      autoEstimateLiveIncome(true);
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.resetLive.addEventListener('click', () => {
+      liveState = makeDefaultLiveState();
+      autoEstimateLiveIncome(true);
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.ovPlan.addEventListener('click', () => {
+      liveState.overrideMode = 'plan';
+      liveState.activePacks = null;
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.ovDone.addEventListener('click', () => {
+      liveState.overrideMode = 'done';
+      liveState.activePacks = getZeroEventPacks(liveState.eventIdx);
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.ovPreset.addEventListener('change', () => {
+      applyLiveOneOffPreset(liveEls.ovPreset.value);
+    });
+
+    liveEls.activeRows.addEventListener('click', event => {
+      const btn = event.target.closest('.live-step-btn');
+      if (!btn || !liveState.activePacks) return;
+      const key = btn.dataset.key;
+      const delta = Number(btn.dataset.delta) || 0;
+      const rowSpec = LIVE_ACTIVE_SPECS[liveState.eventIdx].rows.find(r => r.key === key);
+      if (!rowSpec) return;
+      liveState.activePacks[key] = clampInt((liveState.activePacks[key] || 0) + delta, rowSpec.min, rowSpec.max);
+      liveState.overrideMode = 'custom';
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.activeRows.addEventListener('input', event => {
+      const input = event.target.closest('.live-step-input');
+      if (!input || !liveState.activePacks) return;
+      const key = input.dataset.key;
+      const rowSpec = LIVE_ACTIVE_SPECS[liveState.eventIdx].rows.find(r => r.key === key);
+      if (!rowSpec) return;
+      liveState.activePacks[key] = clampInt(input.value, rowSpec.min, rowSpec.max);
+      liveState.overrideMode = 'custom';
+      saveState();
+      renderLiveMode();
+    });
+
+    liveEls.activeActionWrap.addEventListener('change', event => {
+      if (event.target && event.target.id === 'live-active-action' && liveState.activePacks) {
+        liveState.activePacks.actionOverride = event.target.value;
+        liveState.overrideMode = 'custom';
+        saveState();
+        renderLiveMode();
+      }
+    });
+
+    // Per-Week Custom Override Modal (#live-week-dialog)
+    let liveWkDraft = null;
+
+    function renderLiveWeekDialogBody() {
+      if (!liveWkDraft) return;
+      const { evIdx, packs, weekIndex } = liveWkDraft;
+      const spec = LIVE_ACTIVE_SPECS[evIdx];
+
+      liveEls.wkRows.innerHTML = spec.rows.map(row => {
+        const val = clampInt(packs[row.key] ?? 0, row.min, row.max);
+        return `
+          <div class="custom-row">
+            <div class="custom-row-info">
+              <span class="custom-row-name">${row.name}</span>
+              <span class="custom-row-meta">${row.meta}</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="live-wk-step-btn" data-key="${row.key}" data-delta="-1" aria-label="Decrease ${row.name}">&minus;</button>
+              <input type="number" class="live-wk-step-input" data-key="${row.key}" min="${row.min}" max="${row.max}" value="${val}">
+              <button type="button" class="live-wk-step-btn" data-key="${row.key}" data-delta="1" aria-label="Increase ${row.name}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (spec.actionLabel && spec.actions) {
+        const curAct = packs.actionOverride || 'auto';
+        liveEls.wkAction.innerHTML = `
+          <label for="live-wk-action-select">${spec.actionLabel}</label>
+          <select id="live-wk-action-select">
+            ${spec.actions.map(a => `<option value="${a.value}"${a.value === curAct ? ' selected' : ''}>${a.label}</option>`).join('')}
+          </select>
+        `;
+      } else {
+        liveEls.wkAction.innerHTML = '';
+      }
+
+      // Live preview of this week's packs
+      let sbSpent = 0, crystalBase = 0, extGb = 0, outputLabel = '', outputVal = '';
+      if (evIdx === 0) {
+        const freeB = clampInt(packs.freePacks, 0, 12) * 10 + clampInt(packs.megaPacks, 0, 24) * 20 + clampInt(packs.blitzDays, 0, 6) * 80;
+        const boughtB = clampInt(packs.t1, 0, 6) * 80 + clampInt(packs.t2, 0, 6) * 100 + clampInt(packs.gb2k, 0, 6) * 200 + clampInt(packs.gb5k, 0, 6) * 500;
+        sbSpent = clampInt(packs.t1, 0, 6) * 5000 + clampInt(packs.t2, 0, 6) * 10000;
+        extGb = clampInt(packs.gb2k, 0, 6) * 2000 + clampInt(packs.gb5k, 0, 6) * 5000;
+        outputLabel = 'Bullets Earned';
+        outputVal = `${fmt(freeB + boughtB)} (${fmt(freeB)} free + ${fmt(boughtB)} bought)`;
+      } else if (evIdx === 1) {
+        const freeC = clampInt(packs.freeDays, 0, 6) * 60;
+        const boughtC = clampInt(packs.t1, 0, 6) * 80 + clampInt(packs.t2, 0, 15) * 100 + clampInt(packs.gb2k, 0, 5) * 200 + clampInt(packs.gb5k, 0, 2) * 500 + clampInt(packs.gb10k, 0, 2) * 1000;
+        const tot = freeC + boughtC;
+        const ms = [6000, 4000, 1000, 400, 100].find(m => tot >= m) || 0;
+        sbSpent = clampInt(packs.t1, 0, 6) * 5000 + clampInt(packs.t2, 0, 15) * 10000;
+        extGb = clampInt(packs.gb2k, 0, 5) * 2000 + clampInt(packs.gb5k, 0, 2) * 5000 + clampInt(packs.gb10k, 0, 2) * 10000;
+        outputLabel = 'Coins Earned';
+        outputVal = `${fmt(tot)} (${ms > 0 ? `${fmt(ms)} milestone` : 'below 100'})`;
+      } else if (evIdx === 2) {
+        const freeB = clampInt(packs.freeDays, 0, 5) * 22;
+        const boughtB = clampInt(packs.t1, 0, 5) * 10;
+        sbSpent = clampInt(packs.t1, 0, 5) * 5000;
+        outputLabel = 'Bullets Earned';
+        outputVal = `${fmt(freeB + boughtB)} (${fmt(freeB)} free + ${fmt(boughtB)} bought)`;
+      } else {
+        const v = clampInt(packs.vouchers, 0, 20);
+        const g = clampInt(packs.gbPacks, 0, 24);
+        const e = clampInt(packs.extUnits, 0, 67);
+        crystalBase = (v + g) * 5000;
+        extGb = e * 500;
+        outputLabel = 'Coupons Worth';
+        outputVal = `${fmt((v + g + e) * 10)} coupons`;
+      }
+
+      liveEls.wkPreview.innerHTML = `
+        <div class="custom-preview-item"><span class="custom-preview-label">${outputLabel}</span><span class="custom-preview-val">${outputVal}</span></div>
+        <div class="custom-preview-item"><span class="custom-preview-label">${evIdx === 3 ? 'Crystal Spend' : 'SB Spent'}</span><span class="custom-preview-val">${evIdx === 3 ? fmt(crystalBase) : `${fmt(sbSpent)} SB`}</span></div>
+        <div class="custom-preview-item"><span class="custom-preview-label">Extra Gold Bricks</span><span class="custom-preview-val">${fmt(extGb)} GB</span></div>
+        <div class="custom-preview-note">Applies only to <strong>${liveWkDraft.dateRange}</strong> (${weekIndex === 0 ? 'syncs with Active Event panel above' : 'all other weeks stay on Plan Mode'}).</div>
+      `;
+    }
+
+    function openLiveWeekDialog(row) {
+      if (!row || !liveEls.wkDialog) return;
+      const existing = row.weekIndex === 0
+        ? (liveState.activePacks || row.plannedPacks)
+        : (liveState.weekOverrides && liveState.weekOverrides[row.weekKey] ? liveState.weekOverrides[row.weekKey].packs : row.plannedPacks);
+      const mode = row.weekIndex === 0
+        ? liveState.overrideMode
+        : (liveState.weekOverrides && liveState.weekOverrides[row.weekKey] ? liveState.weekOverrides[row.weekKey].mode : 'custom');
+      liveWkDraft = {
+        weekIndex: row.weekIndex,
+        weekKey: row.weekKey,
+        dateRange: row.dateRange,
+        evIdx: row.eventIdx,
+        plannedPacks: Object.assign({}, row.plannedPacks),
+        mode: mode === 'done' ? 'done' : 'custom',
+        packs: Object.assign({}, existing)
+      };
+      liveEls.wkTitle.textContent = `Customize Week — ${row.event} (${row.dateRange})`;
+      liveEls.wkSubtitle.textContent = row.weekIndex === 0
+        ? 'Edit remaining packs for this active week (stays synced with the Active Event panel).'
+        : 'Override packs for this specific week only. All other weeks continue using Plan Mode.';
+      liveEls.wkPreset.innerHTML = LIVE_ACTIVE_SPECS[row.eventIdx].presets
+        .map(p => `<option value="${p.value}">${p.label}</option>`)
+        .join('');
+      renderLiveWeekDialogBody();
+      if (typeof liveEls.wkDialog.showModal === 'function') liveEls.wkDialog.showModal();
+    }
+
+    liveEls.scheduleBody.addEventListener('click', event => {
+      const editBtn = event.target.closest('[data-live-wk-edit]');
+      if (editBtn && lastLiveSim) {
+        const idx = Number(editBtn.dataset.weekIdx);
+        const row = lastLiveSim.rows[idx];
+        if (row) openLiveWeekDialog(row);
+        return;
+      }
+      const resetBtn = event.target.closest('[data-live-wk-reset]');
+      if (resetBtn) {
+        const idx = Number(resetBtn.dataset.weekIdx);
+        const key = resetBtn.dataset.liveWkReset;
+        if (idx === 0) {
+          liveState.overrideMode = 'plan';
+          liveState.activePacks = null;
+        } else if (liveState.weekOverrides && key) {
+          delete liveState.weekOverrides[key];
+        }
+        saveState();
+        renderLiveMode();
+      }
+    });
+
+    if (liveEls.clearAllOverrides) {
+      liveEls.clearAllOverrides.addEventListener('click', () => {
+        liveState.weekOverrides = {};
+        saveState();
+        renderLiveMode();
+      });
+    }
+
+    if (liveEls.wkMatchPlan) {
+      liveEls.wkMatchPlan.addEventListener('click', () => {
+        if (!liveWkDraft) return;
+        liveWkDraft.packs = Object.assign({}, liveWkDraft.plannedPacks);
+        liveWkDraft.mode = 'custom';
+        renderLiveWeekDialogBody();
+      });
+    }
+
+    if (liveEls.wkZero) {
+      liveEls.wkZero.addEventListener('click', () => {
+        if (!liveWkDraft) return;
+        liveWkDraft.packs = getZeroEventPacks(liveWkDraft.evIdx);
+        liveWkDraft.mode = 'done';
+        renderLiveWeekDialogBody();
+      });
+    }
+
+    if (liveEls.wkPreset) {
+      liveEls.wkPreset.addEventListener('change', () => {
+        if (!liveWkDraft || !liveEls.wkPreset.value) return;
+        const days = liveWkDraft.weekIndex === 0
+          ? (getIsoDow(parseYmd(liveState.date)) <= 6 ? 7 - getIsoDow(parseYmd(liveState.date)) : 0)
+          : 6;
+        liveWkDraft.packs = buildLivePresetPacks(liveWkDraft.evIdx, liveEls.wkPreset.value, days, liveState.bhBullets);
+        liveWkDraft.mode = 'custom';
+        renderLiveWeekDialogBody();
+      });
+    }
+
+    if (liveEls.wkRows) {
+      liveEls.wkRows.addEventListener('click', event => {
+        const btn = event.target.closest('.live-wk-step-btn');
+        if (!btn || !liveWkDraft) return;
+        const key = btn.dataset.key;
+        const delta = Number(btn.dataset.delta) || 0;
+        const rowSpec = LIVE_ACTIVE_SPECS[liveWkDraft.evIdx].rows.find(r => r.key === key);
+        if (!rowSpec) return;
+        liveWkDraft.packs[key] = clampInt((liveWkDraft.packs[key] || 0) + delta, rowSpec.min, rowSpec.max);
+        liveWkDraft.mode = 'custom';
+        renderLiveWeekDialogBody();
+      });
+      liveEls.wkRows.addEventListener('input', event => {
+        const input = event.target.closest('.live-wk-step-input');
+        if (!input || !liveWkDraft) return;
+        const key = input.dataset.key;
+        const rowSpec = LIVE_ACTIVE_SPECS[liveWkDraft.evIdx].rows.find(r => r.key === key);
+        if (!rowSpec) return;
+        liveWkDraft.packs[key] = clampInt(input.value, rowSpec.min, rowSpec.max);
+        liveWkDraft.mode = 'custom';
+        renderLiveWeekDialogBody();
+      });
+    }
+
+    if (liveEls.wkAction) {
+      liveEls.wkAction.addEventListener('change', event => {
+        if (event.target && event.target.id === 'live-wk-action-select' && liveWkDraft) {
+          liveWkDraft.packs.actionOverride = event.target.value;
+          liveWkDraft.mode = event.target.value === 'none' ? 'done' : 'custom';
+          renderLiveWeekDialogBody();
+        }
+      });
+    }
+
+    if (liveEls.wkRevert) {
+      liveEls.wkRevert.addEventListener('click', () => {
+        if (!liveWkDraft) return;
+        if (liveWkDraft.weekIndex === 0) {
+          liveState.overrideMode = 'plan';
+          liveState.activePacks = null;
+        } else if (liveState.weekOverrides) {
+          delete liveState.weekOverrides[liveWkDraft.weekKey];
+        }
+        saveState();
+        renderLiveMode();
+        if (typeof liveEls.wkDialog.close === 'function') liveEls.wkDialog.close();
+      });
+    }
+
+    if (liveEls.wkCancel) {
+      liveEls.wkCancel.addEventListener('click', () => {
+        if (typeof liveEls.wkDialog.close === 'function') liveEls.wkDialog.close();
+      });
+    }
+
+    if (liveEls.wkApply) {
+      liveEls.wkApply.addEventListener('click', () => {
+        if (!liveWkDraft) return;
+        if (liveWkDraft.weekIndex === 0) {
+          liveState.overrideMode = liveWkDraft.mode;
+          liveState.activePacks = Object.assign({}, liveWkDraft.packs);
+        } else {
+          if (!liveState.weekOverrides) liveState.weekOverrides = {};
+          liveState.weekOverrides[liveWkDraft.weekKey] = {
+            mode: liveWkDraft.mode,
+            packs: Object.assign({}, liveWkDraft.packs)
+          };
+        }
+        saveState();
+        renderLiveMode();
+        if (typeof liveEls.wkDialog.close === 'function') liveEls.wkDialog.close();
+      });
+    }
+
+    if (liveEls.wkDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+      liveEls.wkDialog.addEventListener('click', event => {
+        if (event.target !== liveEls.wkDialog) return;
+        const rect = liveEls.wkDialog.getBoundingClientRect();
+        const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+        if (!inside && typeof liveEls.wkDialog.close === 'function') liveEls.wkDialog.close();
+      });
     }
 
     loadState();
