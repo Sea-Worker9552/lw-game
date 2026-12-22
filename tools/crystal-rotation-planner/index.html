@@ -466,7 +466,9 @@
       font: inherit;
       font-size: 0.9rem;
       font-weight: 600;
-      padding: 0.48rem 0.65rem;
+      line-height: 1.2;
+      block-size: 2.35rem;
+      padding: 0 0.65rem;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       background: var(--bg-input);
@@ -892,8 +894,9 @@
 
     .row-action-btn.active {
       background: var(--leftover-bg);
-      border-color: var(--leftover-border);
+      border-color: var(--leftover);
       color: var(--leftover-text);
+      box-shadow: 0 0 0 1px var(--leftover-border);
     }
 
     .custom-edit-btn {
@@ -967,8 +970,9 @@
 
     .stepper input[type="number"] {
       inline-size: 4.5rem;
+      block-size: 1.85rem;
       text-align: center;
-      padding: 0.3rem 0.35rem;
+      padding: 0 0.35rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1026,12 +1030,19 @@
     }
 
     .dialog-actions {
+      position: sticky;
+      bottom: -1.25rem;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 1rem;
+      margin: 1rem -1.25rem -1.25rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-input);
+      border-top: 1px solid var(--border-subtle);
+      border-radius: 0 0 0.75rem 0.75rem;
     }
 
     .dialog-actions-right {
@@ -1390,6 +1401,7 @@
       input[type="date"],
       select {
         font-size: 1rem;
+        block-size: 2.65rem;
       }
 
       button {
@@ -1421,7 +1433,7 @@
 
       .stepper input[type="number"] {
         inline-size: 4.75rem;
-        min-block-size: 2.5rem;
+        block-size: 2.5rem;
       }
 
       .info-btn {
@@ -1429,6 +1441,35 @@
         inline-size: 1.3rem;
         block-size: 1.3rem;
       }
+    }
+
+    .store-row-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .store-row-status strong {
+      color: var(--text);
+    }
+
+    .store-row-status .met {
+      color: var(--pos);
+      font-weight: 600;
+    }
+
+    .store-tm-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .store-tm-summary strong {
+      color: var(--text);
     }
 
     @media (max-width: 640px) {
@@ -1488,6 +1529,9 @@
       }
 
       .dialog-actions {
+        bottom: -0.95rem;
+        margin: 0.85rem -0.95rem -0.95rem;
+        padding: 0.65rem 0.95rem;
         flex-direction: column-reverse;
         align-items: stretch;
       }
@@ -1672,11 +1716,11 @@
             </select>
           </div>
           <div class="field">
-            <label for="bh-cycle">Cycle Length (events)</label>
+            <label for="bh-cycle">Pace (events)</label>
             <select id="bh-cycle" disabled>
               <option value="">-- Choose an option --</option>
             </select>
-            <span class="hint" id="bh-summary-hint">Choose a milestone &amp; cycle length</span>
+            <span class="hint" id="bh-summary-hint">Choose a milestone &amp; pace</span>
           </div>
           <div class="custom-footer">
             <button type="button" class="chip-btn custom-edit-btn" id="edit-custom-bh">Custom Packs&hellip;</button>
@@ -1819,6 +1863,7 @@
     </div>
 
     <div id="live-view" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <div class="verdict-banner warn" id="live-plan-warning" hidden></div>
       <section class="card" aria-label="Live Snapshot">
         <div class="section-head">
           <h2>Live Snapshot (Right Now)</h2>
@@ -1958,16 +2003,17 @@
         </details>
       </section>
 
-      <section class="card" aria-label="Active Event Remaining Packs and One-Off Override">
+      <section class="card" aria-label="Active Event Store Stock Remaining">
         <div class="section-head">
-          <h2 id="live-active-title">Active Event &mdash; Remaining Packs</h2>
-          <span class="badge ok" id="live-override-badge">Matching Plan</span>
+          <h2 id="live-active-title">Active Event &mdash; Store Stock Remaining</h2>
+          <span class="badge ok" id="live-override-badge">Full Store</span>
         </div>
         <div class="live-override-bar">
-          <button type="button" class="chip-btn" id="live-ov-plan">Match Plan Mode</button>
-          <button type="button" class="chip-btn" id="live-ov-done">Done This Week (0 left)</button>
-          <select id="live-ov-preset" aria-label="One-off override preset"></select>
+          <button type="button" class="chip-btn" id="live-store-full">Full Store</button>
+          <button type="button" class="chip-btn" id="live-store-prog">Match Event Progression</button>
+          <button type="button" class="chip-btn" id="live-store-empty">Store Empty (0)</button>
         </div>
+        <p class="hint" id="live-store-hint" style="margin: 0 0 0.7rem;"></p>
         <div class="live-active-grid" id="live-active-rows"></div>
         <div class="live-subblock" id="live-active-action-wrap" hidden></div>
         <div class="hint" id="live-active-summary" style="margin-top: 0.65rem;"></div>
@@ -1990,7 +2036,7 @@
         <p class="mobile-scroll-hint">Swipe table horizontally to view all columns &rarr;</p>
         <div class="table-wrap">
           <table class="schedule-table">
-            <caption>Crystal Shop caps (50 SB packs / 20 Vouchers / 24 GB packs) reset on the 1st of every calendar month. Events run Mon&ndash;Sat.</caption>
+            <caption>Crystal Shop caps (50 SB packs / 20 Vouchers / 24 GB packs) reset on the 1st of every calendar month. Events run Tue&ndash;Sun (Monday is pre-event day).</caption>
             <thead>
               <tr>
                 <th scope="col">Dates</th>
@@ -2040,12 +2086,9 @@
     <p class="dialog-note"><strong>Bounty Hunter — Jammer Qty Safe vs. Deficit:</strong> Tracks whether your banked Signal Jammers (+23/event) are enough to shoot <em>only</em> Elite Zombies for the whole spend. A <strong>Jammer Qty Deficit</strong> (or <strong>Tight</strong>) does <strong>not</strong> block the milestone — you can still hit the milestone on time with the same bullet count, you just shoot Normal Zombies after running out of jammers for slightly reduced per-bullet drop rewards (milestone reward chests are unchanged).</p>
   </dialog>
 
-  <dialog id="custom-event-dialog" closedby="any" aria-labelledby="custom-dialog-title">
+  <dialog id="custom-event-dialog" aria-labelledby="custom-dialog-title">
     <div class="dialog-head">
       <h2 id="custom-dialog-title">Custom Pack Plan</h2>
-      <form method="dialog">
-        <button type="submit">Close</button>
-      </form>
     </div>
     <p class="hint" id="custom-dialog-subtitle" style="margin: 0;"></p>
     <div id="custom-dialog-rows" class="custom-rows"></div>
@@ -2060,12 +2103,9 @@
     </div>
   </dialog>
 
-  <dialog id="live-week-dialog" closedby="any" aria-labelledby="live-week-dialog-title">
+  <dialog id="live-week-dialog" aria-labelledby="live-week-dialog-title">
     <div class="dialog-head">
       <h2 id="live-week-dialog-title">Customize Week</h2>
-      <form method="dialog">
-        <button type="submit">Close</button>
-      </form>
     </div>
     <p class="hint" id="live-week-dialog-subtitle" style="margin: 0 0 0.65rem;"></p>
     <div class="live-override-bar">
@@ -2073,8 +2113,8 @@
       <button type="button" class="chip-btn" id="live-wk-zero">Skip / 0 Packs</button>
       <select id="live-wk-preset" aria-label="One-off week preset"></select>
     </div>
-    <div id="live-week-dialog-rows" class="custom-rows"></div>
     <div id="live-week-dialog-action" class="custom-goal-row"></div>
+    <div id="live-week-dialog-rows" class="custom-rows"></div>
     <div id="live-week-dialog-preview" class="custom-preview"></div>
     <div class="dialog-actions">
       <button type="button" id="live-wk-revert">Revert to Plan</button>
@@ -2301,7 +2341,7 @@
         opt.value = String(n);
         opt.textContent = (n === 1
           ? `Every event (4 wks) — ${fmt(plan.avgCost)}${gbTxt}/event`
-          : `${n} events (${n * 4} wks) — ${fmt(plan.avgCost)}${gbTxt}/event`) + flagTxt;
+          : `Every ${n} events (${n * 4} wks) — ${fmt(plan.avgCost)}${gbTxt}/event`) + flagTxt;
         els.bhCycle.appendChild(opt);
       }
       if (preferredCycle !== undefined && preferredCycle !== '' && preferredCycle !== null) {
@@ -2808,7 +2848,7 @@
         const gbTxt = avgGb > 0 ? ` + ${fmt(avgGb)} Extra GB/event` : '';
         els.bhSummaryHint.innerHTML = `${packTxt}${gbTxt} (${fmt(avgCost)} crystal/event)<br>${formatBhJammerBadge(bhRisk)}`;
       } else {
-        els.bhSummaryHint.innerHTML = 'Choose a milestone &amp; cycle length';
+        els.bhSummaryHint.innerHTML = 'Choose a milestone &amp; pace';
       }
 
       const gmElq = getElqMilestoneRewards(alloc.gmGb);
@@ -4056,6 +4096,32 @@
           if (!liveState.weekOverrides || typeof liveState.weekOverrides !== 'object') {
             liveState.weekOverrides = {};
           }
+          // Migrate legacy Week 0 overrideMode/activePacks into weekOverrides[week0Key]
+          if (s.liveState.overrideMode && s.liveState.overrideMode !== 'plan' && s.liveState.activePacks) {
+            const wk0Key = formatYmd(getMondayOf(parseYmd(liveState.date)));
+            if (!liveState.weekOverrides[wk0Key]) {
+              liveState.weekOverrides[wk0Key] = {
+                mode: s.liveState.overrideMode,
+                packs: Object.assign({}, s.liveState.activePacks)
+              };
+            }
+          }
+          delete liveState.overrideMode;
+          delete liveState.activePacks;
+          const validModes = ['full', 'progression', 'empty', 'custom'];
+          if (!validModes.includes(liveState.storeStockMode)) {
+            liveState.storeStockMode = liveState.eventIdx === 3 ? 'full' : 'progression';
+          }
+          if (liveState.eventIdx === 3 && liveState.storeStockMode === 'progression') {
+            liveState.storeStockMode = 'full';
+          }
+          const storeSpec = LIVE_STORE_SPECS[liveState.eventIdx];
+          if (liveState.storeStock && typeof liveState.storeStock === 'object' && storeSpec) {
+            const hasAllKeys = storeSpec.rows.every(r => liveState.storeStock[r.key] !== undefined);
+            if (!hasAllKeys) liveState.storeStock = null;
+          } else {
+            liveState.storeStock = null;
+          }
         }
         applyActiveTab(s.activeTab === 'live' ? 'live' : 'plan');
       } catch (_) {
@@ -4064,8 +4130,7 @@
       }
     }
 
-    function resetAllSettings() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    function resetPlanSettings() {
       els.incVs.value = '39,000';
       els.incAtk.value = '15,000';
       els.incBoss.value = '6,000';
@@ -4084,7 +4149,19 @@
       customConfigs = cloneCustomDefaults();
       customCustomized = { bh: false, gm: false, ab: false, tm: false };
       customActive = { bh: false, gm: false, ab: false, tm: false };
+      saveState();
       computeSchedule();
+    }
+
+    function resetAllSettings() {
+      if (activeTab === 'live') {
+        liveState = makeDefaultLiveState();
+        autoEstimateLiveIncome(true);
+        saveState();
+        renderLiveMode();
+      } else {
+        resetPlanSettings();
+      }
     }
 
     function exportCsv() {
@@ -4723,13 +4800,15 @@
     function estimateRemainingWeeklyIncome(dateStr, { vsVal, atkVal, bossVal, factoryVal }) {
       const dt = parseYmd(dateStr);
       const isoDow = getIsoDow(dt);
-      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const vsDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const eventDaysLeft = isoDow === 1 ? 6 : (8 - isoDow);
       const calDaysLeft = 8 - isoDow;
       return {
-        vs: Math.round(vsVal * (eventDaysLeft / 6)),
-        atk: Math.round(atkVal * (eventDaysLeft / 6)),
+        vs: Math.round(vsVal * (vsDaysLeft / 6)),
+        atk: Math.round(atkVal * (vsDaysLeft / 6)),
         boss: isoDow === 1 ? bossVal : 0,
         factory: Math.round(factoryVal * (calDaysLeft / 7)),
+        vsDaysLeft,
         eventDaysLeft,
         calDaysLeft,
         isoDow
@@ -4756,8 +4835,8 @@
         bhJammers: 0,
         abBullets: 0,
         tmVouchers: 0,
-        overrideMode: 'plan',
-        activePacks: null,
+        storeStockMode: 'progression',
+        storeStock: null,
         weekOverrides: {}
       };
     }
@@ -4772,6 +4851,7 @@
       tabLive: document.getElementById('tab-live'),
       planView: document.getElementById('plan-view'),
       liveView: document.getElementById('live-view'),
+      planWarning: document.getElementById('live-plan-warning'),
       date: document.getElementById('live-date'),
       event: document.getElementById('live-event'),
       horizon: document.getElementById('live-horizon'),
@@ -4804,9 +4884,10 @@
       resetLive: document.getElementById('live-reset'),
       activeTitle: document.getElementById('live-active-title'),
       overrideBadge: document.getElementById('live-override-badge'),
-      ovPlan: document.getElementById('live-ov-plan'),
-      ovDone: document.getElementById('live-ov-done'),
-      ovPreset: document.getElementById('live-ov-preset'),
+      storeFull: document.getElementById('live-store-full'),
+      storeProg: document.getElementById('live-store-prog'),
+      storeEmpty: document.getElementById('live-store-empty'),
+      storeHint: document.getElementById('live-store-hint'),
       activeRows: document.getElementById('live-active-rows'),
       activeActionWrap: document.getElementById('live-active-action-wrap'),
       activeSummary: document.getElementById('live-active-summary'),
@@ -4836,6 +4917,9 @@
       liveEls.liveView.hidden = !isLive;
       liveEls.tabPlan.classList.toggle('active', !isLive);
       liveEls.tabLive.classList.toggle('active', isLive);
+      if (els.resetSettings) {
+        els.resetSettings.textContent = isLive ? 'Reset Live' : 'Reset Plan';
+      }
       if (typeof liveEls.tabPlan.setAttribute === 'function') {
         liveEls.tabPlan.setAttribute('aria-selected', isLive ? 'false' : 'true');
         liveEls.tabLive.setAttribute('aria-selected', isLive ? 'true' : 'false');
@@ -4934,49 +5018,284 @@
       return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'none' };
     }
 
+    const LIVE_STORE_SPECS = {
+      0: {
+        rows: [
+          { key: 'blitzDays', name: 'Bounty Blitz Days Left', meta: '+80 bullets & +5k SB/day (max 6)', min: 0, max: 6, kind: 'daily', perDay: 1 },
+          { key: 'freePacks', name: 'Free Daily Bullet Packs Left', meta: '+10 bullets each (2/day, max 12)', min: 0, max: 12, kind: 'daily', perDay: 2 },
+          { key: 'megaPacks', name: 'Mega Sale (500 Dia) Packs Left', meta: '+20 bullets each (4/day, max 24)', min: 0, max: 24, kind: 'daily', perDay: 4 },
+          { key: 't1', name: 'Bounty Bullet Value Pack II (5k SB)', meta: '+80 bullets • 5,000 SB (max 6)', min: 0, max: 6, kind: 'paid' },
+          { key: 't2', name: 'Bounty Bullet Value Pack III (10k SB)', meta: '+100 bullets • 10,000 SB (max 6)', min: 0, max: 6, kind: 'paid' },
+          { key: 'gb2k', name: 'Daily Premium Pack (2k GB)', meta: '+200 bullets • 2,000 GB (Daily ×1, max 6)', min: 0, max: 6, kind: 'paid' },
+          { key: 'gb5k', name: 'Daily Luxury Pack (5k GB)', meta: '+500 bullets • 5,000 GB (Daily ×1, max 6)', min: 0, max: 6, kind: 'paid' }
+        ]
+      },
+      1: {
+        rows: [
+          { key: 'freeDays', name: 'Free Daily Claims Left', meta: '+60 coins/day (max 6)', min: 0, max: 6, kind: 'daily', perDay: 1 },
+          { key: 't1', name: 'Glitter Coin Value Pack II (5k SB)', meta: '+80 coins • 5,000 SB (max 6)', min: 0, max: 6, kind: 'paid' },
+          { key: 't2', name: 'Glitter Coin Value Pack III (10k SB)', meta: '+100 coins • 10,000 SB (max 15)', min: 0, max: 15, kind: 'paid' },
+          { key: 'gb2k', name: 'Premium Glitter Coin Pack (2k GB)', meta: '+200 coins • 2,000 GB (max 5)', min: 0, max: 5, kind: 'paid' },
+          { key: 'gb5k', name: 'Luxury Glitter Coin Pack (5k GB)', meta: '+500 coins • 5,000 GB (max 2)', min: 0, max: 2, kind: 'paid' },
+          { key: 'gb10k', name: 'Supreme Glitter Coin Pack (10k GB)', meta: '+1,000 coins • 10,000 GB (max 2)', min: 0, max: 2, kind: 'paid' }
+        ]
+      },
+      2: {
+        rows: [
+          { key: 'freeDays', name: 'Ammo Bonanza Task Days Left', meta: '+22 bullets/day (max 5)', min: 0, max: 5, kind: 'daily', perDay: 1 },
+          { key: 't1', name: 'Loot Special Ammo Pack II (5k SB)', meta: '+10 bullets • 5,000 SB (max 5)', min: 0, max: 5, kind: 'paid' }
+        ]
+      },
+      3: {
+        rows: [
+          { key: 'tmValue', name: 'Preparation Value Pack (500 GB)', meta: '+10 coupons • 500 GB / $4.99 (Event ×1)', min: 0, max: 1, kind: 'tm-pack', units: 1, coupons: 10, gb: 500 },
+          { key: 'tmPremium', name: 'Preparation Premium Pack (1k GB)', meta: '+20 coupons • 1,000 GB / $9.99 (Event ×1)', min: 0, max: 1, kind: 'tm-pack', units: 2, coupons: 20, gb: 1000 },
+          { key: 'tmRare', name: 'Preparation Rare Pack (2k GB)', meta: '+40 coupons • 2,000 GB / $19.99 (Event ×1)', min: 0, max: 1, kind: 'tm-pack', units: 4, coupons: 40, gb: 2000 },
+          { key: 'tmDeluxe', name: 'Preparation Deluxe Pack (5k GB)', meta: '+100 coupons • 5,000 GB / $49.99 (Event ×2)', min: 0, max: 2, kind: 'tm-pack', units: 10, coupons: 100, gb: 5000 },
+          { key: 'tmSuper', name: 'Preparation Super Pack (10k GB)', meta: '+200 coupons • 10,000 GB / $99.99 (Event ×2)', min: 0, max: 2, kind: 'tm-pack', units: 20, coupons: 200, gb: 10000 }
+        ]
+      }
+    };
+
+    function getFullStoreStock(evIdx) {
+      const out = {};
+      LIVE_STORE_SPECS[evIdx].rows.forEach(r => { out[r.key] = r.max; });
+      return out;
+    }
+
+    function getZeroStoreStock(evIdx) {
+      const out = {};
+      LIVE_STORE_SPECS[evIdx].rows.forEach(r => { out[r.key] = 0; });
+      return out;
+    }
+
+    function getProgressionStoreStock(evIdx, eventDaysLeft) {
+      if (evIdx === 3) return getFullStoreStock(3);
+      const days = clampInt(eventDaysLeft, 0, 6);
+      const out = {};
+      LIVE_STORE_SPECS[evIdx].rows.forEach(r => {
+        out[r.key] = r.kind === 'daily' ? Math.min(r.max, days * (r.perDay || 1)) : r.max;
+      });
+      return out;
+    }
+
+    function isStoreStockEqual(evIdx, a, b) {
+      if (!a || !b) return false;
+      return LIVE_STORE_SPECS[evIdx].rows.every(r => Number(a[r.key] ?? 0) === Number(b[r.key] ?? 0));
+    }
+
+    function getTmStoreSummary(stock) {
+      const s = stock || getFullStoreStock(3);
+      let availUnits = 0;
+      LIVE_STORE_SPECS[3].rows.forEach(r => {
+        availUnits += clampInt(s[r.key] ?? 0, 0, r.max) * r.units;
+      });
+      const maxUnits = 67;
+      const boughtUnits = Math.max(0, maxUnits - availUnits);
+      return {
+        availUnits,
+        boughtUnits,
+        availCoupons: availUnits * 10,
+        boughtCoupons: boughtUnits * 10,
+        availGb: availUnits * 500,
+        boughtGb: boughtUnits * 500
+      };
+    }
+
+    function resolveEffectiveStoreStock(evIdx, snap, eventDaysLeft) {
+      const mode = snap.storeStockMode;
+      if (mode === 'full') return getFullStoreStock(evIdx);
+      if (mode === 'empty') return getZeroStoreStock(evIdx);
+      if (mode === 'progression') return getProgressionStoreStock(evIdx, eventDaysLeft);
+      if (snap.storeStock && typeof snap.storeStock === 'object') {
+        const out = {};
+        LIVE_STORE_SPECS[evIdx].rows.forEach(r => {
+          out[r.key] = clampInt(snap.storeStock[r.key] ?? r.max, r.min, r.max);
+        });
+        return out;
+      }
+      return getProgressionStoreStock(evIdx, eventDaysLeft);
+    }
+
+    function computePlanStillToBuy(evIdx, planTarget, stock, isStoreEmpty, caps, midEventReset) {
+      if (isStoreEmpty) {
+        return getZeroEventPacks(evIdx);
+      }
+      if (evIdx === 0) {
+        const out = {
+          blitzDays: Math.min(stock.blitzDays, clampInt(planTarget.blitzDays, 0, 6)),
+          freePacks: Math.min(stock.freePacks, clampInt(planTarget.freePacks, 0, 12)),
+          megaPacks: Math.min(stock.megaPacks, clampInt(planTarget.megaPacks, 0, 24)),
+          actionOverride: 'auto'
+        };
+        ['t1', 't2', 'gb2k', 'gb5k'].forEach(k => {
+          const already = 6 - stock[k];
+          out[k] = Math.min(stock[k], Math.max(0, clampInt(planTarget[k], 0, 6) - already));
+        });
+        return out;
+      }
+      if (evIdx === 1) {
+        const out = { freeDays: Math.min(stock.freeDays, clampInt(planTarget.freeDays, 0, 6)) };
+        const maxMap = { t1: 6, t2: 15, gb2k: 5, gb5k: 2, gb10k: 2 };
+        Object.keys(maxMap).forEach(k => {
+          const mx = maxMap[k];
+          const already = mx - stock[k];
+          out[k] = Math.min(stock[k], Math.max(0, clampInt(planTarget[k], 0, mx) - already));
+        });
+        return out;
+      }
+      if (evIdx === 2) {
+        const already = 5 - stock.t1;
+        return {
+          freeDays: Math.min(stock.freeDays, clampInt(planTarget.freeDays, 0, 5)),
+          t1: Math.min(stock.t1, Math.max(0, clampInt(planTarget.t1, 0, 5) - already)),
+          actionOverride: 'auto'
+        };
+      }
+      const tmStore = getTmStoreSummary(stock);
+      const tV = clampInt(planTarget.vouchers, 0, 20);
+      const tG = clampInt(planTarget.gbPacks, 0, 24);
+      const tE = clampInt(planTarget.extUnits, 0, 67);
+      if (tmStore.boughtUnits === 0) {
+        return { vouchers: tV, gbPacks: tG, extUnits: tE, actionOverride: 'auto' };
+      }
+      const totalTargetUnits = tV + tG + tE;
+      let rem = Math.min(tmStore.availUnits, Math.max(0, totalTargetUnits - tmStore.boughtUnits));
+      const availV = Math.max(0, caps ? caps.v : 20) + (midEventReset ? SHOP_MAX_CAPS.v : 0);
+      const availG = Math.max(0, caps ? caps.gb : 24) + (midEventReset ? SHOP_MAX_CAPS.gb : 0);
+      let vReq = Math.min(rem, tV, availV); rem -= vReq;
+      let gReq = Math.min(rem, tG, availG); rem -= gReq;
+      let eReq = Math.min(rem, tE); rem -= eReq;
+      if (rem > 0) {
+        const extraV = Math.min(rem, tV - vReq); vReq += extraV; rem -= extraV;
+        const extraG = Math.min(rem, tG - gReq); gReq += extraG; rem -= extraG;
+        if (rem > 0) { eReq += rem; rem = 0; }
+      }
+      return { vouchers: vReq, gbPacks: gReq, extUnits: eReq, actionOverride: 'auto' };
+    }
+
+    function resolveWeek0Plan(evIdx, planCtx, snap, eventDaysLeft, caps, midEventReset) {
+      const week0Key = formatYmd(getMondayOf(parseYmd(snap.date)));
+      const wk0Ov = (snap.weekOverrides && snap.weekOverrides[week0Key]) ? snap.weekOverrides[week0Key] : null;
+      const planTarget = getPlannedEventPacks(evIdx, planCtx, 6);
+
+      // Legacy compatibility: direct test calls passing activePacks without storeStock/storeStockMode
+      if (snap.storeStock === undefined && snap.storeStockMode === undefined && snap.activePacks && !wk0Ov) {
+        const legacyStock = getFullStoreStock(evIdx);
+        const legacyMode = snap.overrideMode || 'plan';
+        const tmStore = evIdx === 3 ? getTmStoreSummary(legacyStock) : null;
+        return {
+          stock: legacyStock,
+          planTarget,
+          planStillToBuy: getPlannedEventPacks(evIdx, planCtx, eventDaysLeft),
+          stillToBuy: Object.assign({}, snap.activePacks),
+          alreadyBought: {},
+          alreadyBoughtCoins: 0,
+          isStoreEmpty: legacyMode === 'done',
+          isOverride: legacyMode !== 'plan',
+          explicitMode: legacyMode,
+          tmStore,
+          tmStoreOverflow: 0
+        };
+      }
+
+      const stock = resolveEffectiveStoreStock(evIdx, snap, eventDaysLeft);
+      const isStoreEmpty = LIVE_STORE_SPECS[evIdx].rows.every(r => (stock[r.key] || 0) === 0);
+      const tmStore = evIdx === 3 ? getTmStoreSummary(stock) : null;
+      const alreadyBought = {};
+      LIVE_STORE_SPECS[evIdx].rows.forEach(r => {
+        if (r.kind !== 'daily') alreadyBought[r.key] = Math.max(0, r.max - (stock[r.key] || 0));
+      });
+      const alreadyBoughtCoins = evIdx === 1
+        ? (alreadyBought.t1 * 80 + alreadyBought.t2 * 100 + alreadyBought.gb2k * 200 + alreadyBought.gb5k * 500 + alreadyBought.gb10k * 1000)
+        : 0;
+      const planStillToBuy = computePlanStillToBuy(evIdx, planTarget, stock, isStoreEmpty, caps, midEventReset);
+
+      let stillToBuy = planStillToBuy;
+      let isOverride = false;
+      let explicitMode = isStoreEmpty ? 'done' : 'plan';
+      let tmStoreOverflow = 0;
+
+      if (wk0Ov) {
+        isOverride = true;
+        explicitMode = wk0Ov.mode || 'custom';
+        if (explicitMode === 'done') {
+          stillToBuy = getZeroEventPacks(evIdx);
+        } else if (evIdx === 3) {
+          const v = clampInt(wk0Ov.packs.vouchers, 0, 20);
+          const g = clampInt(wk0Ov.packs.gbPacks, 0, 24);
+          const e = clampInt(wk0Ov.packs.extUnits, 0, 67);
+          const act = wk0Ov.packs.actionOverride || 'auto';
+          stillToBuy = { vouchers: v, gbPacks: g, extUnits: e, actionOverride: act };
+          if (act !== 'hold' && act !== 'none') {
+            tmStoreOverflow = Math.max(0, (v + g + e) - tmStore.availUnits);
+          }
+        } else {
+          const capped = {};
+          LIVE_STORE_SPECS[evIdx].rows.forEach(r => {
+            capped[r.key] = Math.min(stock[r.key], clampInt(wk0Ov.packs[r.key] ?? 0, r.min, r.max));
+          });
+          if (evIdx === 0 || evIdx === 2) {
+            capped.actionOverride = wk0Ov.packs.actionOverride || 'auto';
+          }
+          stillToBuy = capped;
+        }
+      }
+
+      return {
+        stock,
+        planTarget,
+        planStillToBuy,
+        stillToBuy,
+        alreadyBought,
+        alreadyBoughtCoins,
+        isStoreEmpty,
+        isOverride,
+        explicitMode,
+        tmStore,
+        tmStoreOverflow
+      };
+    }
+
     const LIVE_ACTIVE_SPECS = {
       0: {
         rows: [
-          { key: 'blitzDays', name: 'Bounty Blitz Days Left', meta: '+80 bullets & +5k SB/day (max 6)', min: 0, max: 6 },
-          { key: 'freePacks', name: 'Free Daily Bullet Packs Left', meta: '+10 bullets each (2/day, max 12)', min: 0, max: 12 },
-          { key: 'megaPacks', name: 'Mega Sale (500 Dia) Packs Left', meta: '+20 bullets each (4/day, max 24)', min: 0, max: 24 },
-          { key: 't1', name: '5k SB Bullet Packs Left', meta: '+80 bullets • 5,000 SB (max 6)', min: 0, max: 6 },
-          { key: 't2', name: '10k SB Bullet Packs Left', meta: '+100 bullets • 10,000 SB (max 6)', min: 0, max: 6 },
-          { key: 'gb2k', name: '2k GB Bullet Packs Left', meta: '+200 bullets • 2,000 GB (max 6)', min: 0, max: 6 },
-          { key: 'gb5k', name: '5k GB Bullet Packs Left', meta: '+500 bullets • 5,000 GB (max 6)', min: 0, max: 6 }
+          { key: 'blitzDays', name: 'Bounty Blitz Days', meta: '+80 bullets & +5k SB/day (max 6)', min: 0, max: 6 },
+          { key: 'freePacks', name: 'Free Daily Bullet Packs', meta: '+10 bullets each (2/day, max 12)', min: 0, max: 12 },
+          { key: 'megaPacks', name: 'Mega Sale (500 Dia) Packs', meta: '+20 bullets each (4/day, max 24)', min: 0, max: 24 },
+          { key: 't1', name: '5k SB Bullet Packs to Buy', meta: '+80 bullets • 5,000 SB (max 6)', min: 0, max: 6 },
+          { key: 't2', name: '10k SB Bullet Packs to Buy', meta: '+100 bullets • 10,000 SB (max 6)', min: 0, max: 6 },
+          { key: 'gb2k', name: '2k GB Bullet Packs to Buy', meta: '+200 bullets • 2,000 GB (max 6)', min: 0, max: 6 },
+          { key: 'gb5k', name: '5k GB Bullet Packs to Buy', meta: '+500 bullets • 5,000 GB (max 6)', min: 0, max: 6 }
         ],
         presets: [
-          { value: '', label: '-- One-Off Override Preset --' },
-          { value: 'free-save', label: 'Free Only / Save (0 packs, spend 300)' },
-          { value: 'all-5k', label: 'All 5k Packs (6×5k)' },
-          { value: 'push-1000', label: 'Push 1,000 Now' },
-          { value: 'push-1400', label: 'Push 1,400 Now' },
-          { value: 'push-2000', label: 'Push 2,000 Now' },
-          { value: 'push-3000', label: 'Push 3,000 Now' }
+          { value: '', label: '-- Quick Pack Fill --' },
+          { value: 'free-save', label: 'Free Only (0 paid packs)' },
+          { value: 'all-5k', label: 'All 5k Packs (6×5k)' }
         ],
-        actionLabel: 'This Week’s BH Spend Action',
+        actionLabel: 'Bullets to Spend This Week',
         actions: [
           { value: 'auto', label: 'Auto (Follow Plan / Banked Bullets)' },
-          { value: '3000', label: 'SPEND 3,000 Milestone Now' },
-          { value: '2000', label: 'SPEND 2,000 Milestone Now' },
-          { value: '1400', label: 'SPEND 1,400 Milestone Now' },
-          { value: '1000', label: 'SPEND 1,000 Milestone Now' },
-          { value: '300', label: 'SAVE (Spend 300, bank rest)' },
-          { value: '0', label: 'BANK ONLY (Spend 0)' },
+          { value: '3000', label: 'Spend 3,000 Milestone' },
+          { value: '2000', label: 'Spend 2,000 Milestone' },
+          { value: '1400', label: 'Spend 1,400 Milestone' },
+          { value: '1000', label: 'Spend 1,000 Milestone' },
+          { value: '300', label: 'Save (Spend 300, bank rest)' },
+          { value: '0', label: 'Bank Only (Spend 0)' },
           { value: 'none', label: 'Already Done This Week' }
         ]
       },
       1: {
         rows: [
-          { key: 'freeDays', name: 'Free Daily Claim Days Left', meta: '+60 coins/day (max 6)', min: 0, max: 6 },
-          { key: 't1', name: '5k SB Glitter Packs Left', meta: '+80 coins • 5,000 SB (max 6)', min: 0, max: 6 },
-          { key: 't2', name: '10k SB Glitter Packs Left', meta: '+100 coins • 10,000 SB (max 15)', min: 0, max: 15 },
-          { key: 'gb2k', name: '2k GB Glitter Packs Left', meta: '+200 coins • 2,000 GB (max 5)', min: 0, max: 5 },
-          { key: 'gb5k', name: '5k GB Glitter Packs Left', meta: '+500 coins • 5,000 GB (max 2)', min: 0, max: 2 },
-          { key: 'gb10k', name: '10k GB Glitter Packs Left', meta: '+1,000 coins • 10,000 GB (max 2)', min: 0, max: 2 }
+          { key: 'freeDays', name: 'Free Daily Claims', meta: '+60 coins/day (max 6)', min: 0, max: 6 },
+          { key: 't1', name: '5k SB Glitter Packs to Buy', meta: '+80 coins • 5,000 SB (max 6)', min: 0, max: 6 },
+          { key: 't2', name: '10k SB Glitter Packs to Buy', meta: '+100 coins • 10,000 SB (max 15)', min: 0, max: 15 },
+          { key: 'gb2k', name: '2k GB Glitter Packs to Buy', meta: '+200 coins • 2,000 GB (max 5)', min: 0, max: 5 },
+          { key: 'gb5k', name: '5k GB Glitter Packs to Buy', meta: '+500 coins • 5,000 GB (max 2)', min: 0, max: 2 },
+          { key: 'gb10k', name: '10k GB Glitter Packs to Buy', meta: '+1,000 coins • 10,000 GB (max 2)', min: 0, max: 2 }
         ],
         presets: [
-          { value: '', label: '-- One-Off Override Preset --' },
+          { value: '', label: '-- Quick Pack Fill --' },
           { value: 'free', label: 'Free Only (0 packs)' },
           { value: '400', label: '400 Milestone (1×5k)' },
           { value: 'all-5k', label: 'All 5k Packs (6×5k)' },
@@ -4990,17 +5309,17 @@
       },
       2: {
         rows: [
-          { key: 'freeDays', name: 'Ammo Bonanza Days Left', meta: '+22 bullets/day (max 5)', min: 0, max: 5 },
-          { key: 't1', name: '5k SB Bullet Packs Left', meta: '+10 bullets • 5,000 SB (max 5)', min: 0, max: 5 }
+          { key: 'freeDays', name: 'Ammo Bonanza Task Days', meta: '+22 bullets/day (max 5)', min: 0, max: 5 },
+          { key: 't1', name: '5k SB Bullet Packs to Buy', meta: '+10 bullets • 5,000 SB (max 5)', min: 0, max: 5 }
         ],
         presets: [
-          { value: '', label: '-- One-Off Override Preset --' },
+          { value: '', label: '-- Quick Pack Fill --' },
           { value: 'free', label: 'Free Only (0 packs)' },
           { value: '2', label: '2 Packs (10k SB)' },
           { value: '3', label: '3 Packs (15k SB)' },
           { value: '5', label: '5 Packs Max (25k SB)' }
         ],
-        actionLabel: 'This Week’s Bullseye Action',
+        actionLabel: 'Bullseye Spend Action',
         actions: [
           { value: 'auto', label: 'Auto (Follow Plan)' },
           { value: 'r1', label: 'Push Round 1 (~127 bullets)' },
@@ -5011,25 +5330,22 @@
       },
       3: {
         rows: [
-          { key: 'vouchers', name: 'Vouchers Left to Buy', meta: '+10 coupons • 5,000 Crystal (max 20)', min: 0, max: 20 },
-          { key: 'gbPacks', name: '500 GB Packs Left to Buy', meta: '+10 coupons • 5,000 Crystal / 500 GB (max 24)', min: 0, max: 24 },
-          { key: 'extUnits', name: 'Extra GB Units Left (×500 GB)', meta: '+10 coupons • 500 Extra GB (max 67)', min: 0, max: 67 }
+          { key: 'vouchers', name: 'Crystal Shop Vouchers to Buy', meta: '+10 coupons • 5,000 Crystal (max 20)', min: 0, max: 20 },
+          { key: 'gbPacks', name: 'Crystal Shop 500 GB Packs to Buy', meta: '+10 coupons • 5,000 Crystal / 500 GB (max 24)', min: 0, max: 24 },
+          { key: 'extUnits', name: 'Extra Gold Bricks to Spend (×500 GB)', meta: '+10 coupons • 500 Extra GB (max 67)', min: 0, max: 67 }
         ],
         presets: [
-          { value: '', label: '-- One-Off Override Preset --' },
+          { value: '', label: '-- Quick Pack Fill --' },
           { value: 'skip', label: 'Skip (0 packs)' },
-          { value: '70', label: '70 Coupons (7 Vouchers)' },
-          { value: '200', label: '200 Coupons (20 Vouchers)' },
-          { value: '400', label: '400 Coupons (20V + 20 GB)' },
-          { value: '600', label: '600 Coupons (20V + 24 GB + 16 Ext GB)' }
+          { value: 'max-shop', label: 'Max Crystal Shop (20 V + 24 GB)' }
         ],
-        actionLabel: 'This Week’s TM Action',
+        actionLabel: 'Coupons to Redeem This Week',
         actions: [
-          { value: 'auto', label: 'Auto (Follow Plan / Banked Coupons)' },
-          { value: '600', label: 'Redeem 600 Coupons Now' },
-          { value: '400', label: 'Redeem 400 Coupons Now' },
-          { value: '200', label: 'Redeem 200 Coupons Now' },
-          { value: '70', label: 'Redeem 70 Coupons Now' },
+          { value: 'auto', label: 'Auto (Follow Plan / Banked Vouchers)' },
+          { value: '600', label: 'Redeem 600 Coupons' },
+          { value: '400', label: 'Redeem 400 Coupons' },
+          { value: '200', label: 'Redeem 200 Coupons' },
+          { value: '70', label: 'Redeem 70 Coupons' },
           { value: 'hold', label: 'Hold / Bank Only' },
           { value: 'none', label: 'Already Done This Week' }
         ]
@@ -5039,7 +5355,7 @@
     function simulateLiveSchedule(planCtx, snap) {
       const today = parseYmd(snap.date);
       const isoDow = getIsoDow(today);
-      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const eventDaysLeft = isoDow === 1 ? 6 : (8 - isoDow);
       const curMon = getMondayOf(today);
       const horizon = clampInt(snap.horizonWeeks || 12, 4, 52);
       const startEvIdx = clampInt(snap.eventIdx || 0, 0, 3);
@@ -5062,7 +5378,7 @@
 
       const startMonthKey = today.getFullYear() * 12 + today.getMonth();
       let curMonthEndCaps = Object.assign({}, caps);
-      let prevSat = null;
+      let prevSun = null;
 
       const rows = [];
       const allIssues = [];
@@ -5083,33 +5399,39 @@
       let abOccur = 0;
 
       for (let w = 0; w < horizon; w++) {
+        const startBhBulletsRow = bhBullets;
+        const startTmCouponsRow = tmCoupons;
         const evIdx = (startEvIdx + w) % 4;
         const weekMon = addDays(curMon, w * 7);
-        const weekSat = addDays(weekMon, 5);
+        const eventTue = addDays(weekMon, 1);
+        const eventSun = addDays(weekMon, 6);
         const weekKey = formatYmd(weekMon);
-        const evStart = w === 0 ? (isoDow <= 6 ? today : weekSat) : weekMon;
-        const dateRange = `${formatShortDate(weekMon)}–${formatShortDate(weekSat)}`;
+        const evStart = w === 0 ? (isoDow === 1 ? eventTue : today) : eventTue;
+        const dateRange = `${formatShortDate(eventTue)}–${formatShortDate(eventSun)}`;
         const wkOv = (w > 0 && snap.weekOverrides && snap.weekOverrides[weekKey]) ? snap.weekOverrides[weekKey] : null;
         const useExplicit = (w === 0) || Boolean(wkOv);
-        const explicitMode = w === 0 ? snap.overrideMode : (wkOv ? wkOv.mode : 'plan');
         const subPrefix = w === 0 ? 'Remaining:' : 'Custom week:';
 
         let resetBefore = null;
-        if (w > 0 && prevSat && (weekMon.getFullYear() !== prevSat.getFullYear() || weekMon.getMonth() !== prevSat.getMonth())) {
-          const firstOfMonth = new Date(weekMon.getFullYear(), weekMon.getMonth(), 1, 12, 0, 0);
+        if (w === 0 && isoDow === 1 && (eventTue.getFullYear() !== today.getFullYear() || eventTue.getMonth() !== today.getMonth())) {
+          const firstOfMonth = new Date(eventTue.getFullYear(), eventTue.getMonth(), 1, 12, 0, 0);
+          resetBefore = formatShortDate(firstOfMonth);
+          caps = { sb: SHOP_MAX_CAPS.sb, v: SHOP_MAX_CAPS.v, gb: SHOP_MAX_CAPS.gb };
+        } else if (w > 0 && prevSun && (eventTue.getFullYear() !== prevSun.getFullYear() || eventTue.getMonth() !== prevSun.getMonth())) {
+          const firstOfMonth = new Date(eventTue.getFullYear(), eventTue.getMonth(), 1, 12, 0, 0);
           resetBefore = formatShortDate(firstOfMonth);
           caps = { sb: SHOP_MAX_CAPS.sb, v: SHOP_MAX_CAPS.v, gb: SHOP_MAX_CAPS.gb };
         }
 
         let midEventReset = null;
         let midEventResetDetail = null;
-        if (evStart.getFullYear() !== weekSat.getFullYear() || evStart.getMonth() !== weekSat.getMonth()) {
-          const firstOfMonth = new Date(weekSat.getFullYear(), weekSat.getMonth(), 1, 12, 0, 0);
+        if (evStart.getFullYear() !== eventSun.getFullYear() || evStart.getMonth() !== eventSun.getMonth()) {
+          const firstOfMonth = new Date(eventSun.getFullYear(), eventSun.getMonth(), 1, 12, 0, 0);
           const prevDay = addDays(firstOfMonth, -1);
           const resetDow = DAY_NAMES[getIsoDow(firstOfMonth) - 1];
           const oldMonth = MONTH_NAMES[evStart.getMonth()];
           midEventReset = formatShortDate(firstOfMonth);
-          midEventResetDetail = `${midEventReset} (Mid-Event, ${resetDow}): ${formatShortDate(evStart)}–${formatShortDate(prevDay)} uses ${oldMonth} caps; ${midEventReset}–${formatShortDate(weekSat)} resets to 50 SB / 20 V / 24 GB`;
+          midEventResetDetail = `${midEventReset} (Mid-Event, ${resetDow}): ${formatShortDate(evStart)}–${formatShortDate(prevDay)} uses ${oldMonth} caps; ${midEventReset}–${formatShortDate(eventSun)} resets to 50 SB / 20 V / 24 GB`;
         }
 
         const capResetDone = { sb: false, v: false, gb: false };
@@ -5146,8 +5468,10 @@
         let newExtGb = 0;
         let vouchersReq = 0;
         let gbPacksReq = 0;
-        const isOverride = (w === 0 && snap.overrideMode !== 'plan') || Boolean(wkOv);
-        let plannedPacks = getPlannedEventPacks(evIdx, planCtx, w === 0 ? eventDaysLeft : 6);
+        const w0 = w === 0 ? resolveWeek0Plan(evIdx, planCtx, snap, eventDaysLeft, caps, Boolean(midEventReset)) : null;
+        const explicitMode = w === 0 ? w0.explicitMode : (wkOv ? wkOv.mode : 'plan');
+        const isOverride = w === 0 ? w0.isOverride : Boolean(wkOv);
+        let plannedPacks = w === 0 ? w0.planStillToBuy : getPlannedEventPacks(evIdx, planCtx, 6);
 
         function spendSbPacks(grossSbCost) {
           if (grossSbCost <= 0) return;
@@ -5198,7 +5522,7 @@
             };
           }
           const p = useExplicit
-            ? (w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs)
+            ? (w === 0 ? w0.stillToBuy : wkOv.packs)
             : null;
           if (useExplicit) {
             const blitzDays = clampInt(p.blitzDays ?? 0, 0, 6);
@@ -5213,7 +5537,7 @@
             const gb5k = clampInt(p.gb5k, 0, 6);
             const boughtBullets = t1 * 80 + t2 * 100 + gb2k * 200 + gb5k * 500;
             bhBullets += freeBullets + boughtBullets;
-            if (explicitMode !== 'done') {
+            if (explicitMode !== 'done' && !(w === 0 && w0.isStoreEmpty)) {
               bhJammers += w === 0 ? Math.round(24 * (eventDaysLeft / 6)) : 24;
             }
             spendSbPacks(t1 * 5000 + t2 * 10000);
@@ -5319,7 +5643,7 @@
         } else if (evIdx === 1) {
           // Glittering Market
           if (useExplicit) {
-            const p = w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs;
+            const p = w === 0 ? w0.stillToBuy : wkOv.packs;
             const freeCoins = clampInt(p.freeDays, 0, 6) * 60;
             const t1 = clampInt(p.t1, 0, 6);
             const t2 = clampInt(p.t2, 0, 15);
@@ -5328,12 +5652,15 @@
             const gb10k = clampInt(p.gb10k, 0, 2);
             const boughtCoins = t1 * 80 + t2 * 100 + gb2k * 200 + gb5k * 500 + gb10k * 1000;
             const totalCoins = freeCoins + boughtCoins;
+            const prevBoughtCoins = w === 0 ? (w0.alreadyBoughtCoins || 0) : 0;
             spendSbPacks(t1 * 5000 + t2 * 10000);
             spendExtraGb(gb2k * 2000 + gb5k * 5000 + gb10k * 10000);
-            const ms = [6000, 4000, 1000, 400, 100].find(m => totalCoins >= m) || 0;
+            const ms = [6000, 4000, 1000, 400, 100].find(m => (totalCoins + prevBoughtCoins) >= m) || 0;
             mainTxt = explicitMode === 'done'
               ? (w === 0 ? 'Already done this week (0 remaining)' : 'Skipped this week (0 packs)')
-              : (ms > 0 ? `Earn +${fmt(totalCoins)} coins (${fmt(ms)} milestone)` : `Earn +${fmt(totalCoins)} coins`);
+              : (prevBoughtCoins > 0
+                ? `Earn +${fmt(totalCoins)} remaining (+${fmt(prevBoughtCoins)} already bought${ms > 0 ? ` → ${fmt(ms)} milestone` : ''})`
+                : (ms > 0 ? `Earn +${fmt(totalCoins)} coins (${fmt(ms)} milestone)` : `Earn +${fmt(totalCoins)} coins`));
             subTxt = `${subPrefix} +${fmt(freeCoins)} free, +${fmt(boughtCoins)} from packs`;
           } else if (!planCtx.gmIsCustom && !planCtx.gmMode) {
             mainTxt = 'No GM strategy selected';
@@ -5354,7 +5681,7 @@
         } else if (evIdx === 2) {
           // Bullseye Loot
           if (useExplicit) {
-            const p = w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs;
+            const p = w === 0 ? w0.stillToBuy : wkOv.packs;
             const freeB = clampInt(p.freeDays, 0, 5) * 22;
             const t1 = clampInt(p.t1, 0, 5);
             const boughtB = t1 * 10;
@@ -5412,7 +5739,7 @@
             };
           }
           if (useExplicit) {
-            const p = w === 0 ? (snap.activePacks || plannedPacks) : wkOv.packs;
+            const p = w === 0 ? w0.stillToBuy : wkOv.packs;
             vouchersReq = clampInt(p.vouchers, 0, 20);
             gbPacksReq = clampInt(p.gbPacks, 0, 24);
             const extUnits = clampInt(p.extUnits, 0, 67);
@@ -5420,21 +5747,31 @@
             const overG = consumeCap('gb', gbPacksReq);
             if (overV > 0) weekIssues.push(`Exceeds monthly Voucher cap by ${overV}`);
             if (overG > 0) weekIssues.push(`Exceeds monthly GB Pack cap by ${overG}`);
+            if (w === 0 && w0.tmStoreOverflow > 0) {
+              weekIssues.push(`Exceeds remaining TM store stock by ${fmt(w0.tmStoreOverflow * 10)} coupons`);
+            }
             crystalCost += (vouchersReq + gbPacksReq) * 5000;
             crystal -= (vouchersReq + gbPacksReq) * 5000;
             spendExtraGb(extUnits * 500);
-            tmCoupons += (vouchersReq + gbPacksReq + extUnits) * 10;
+
+            const boughtThisWeek = (w === 0 && !w0.isStoreEmpty && w0.tmStore) ? w0.tmStore.boughtCoupons : 0;
+            const newPackCoupons = (vouchersReq + gbPacksReq + extUnits) * 10;
+            const bankedPlusNew = tmCoupons + newPackCoupons;
+            const totalAvail = bankedPlusNew + boughtThisWeek;
 
             const act = p.actionOverride || 'auto';
             const planTarget = planCtx.tmIsCustom ? (planCtx.tmCustomEval?.redeemTarget || 0) : (planCtx.tmPlan ? planCtx.tmPlan.target : 0);
             if (act === 'none') {
+              tmCoupons = bankedPlusNew;
               mainTxt = w === 0 ? 'Already done this week (0 remaining)' : 'Skipped this week (0 packs)';
             } else if (act === 'hold') {
+              tmCoupons = bankedPlusNew;
               mainTxt = `HOLD: Bank coupons (${fmt(tmCoupons)} banked)`;
             } else if (['70', '200', '400', '600'].includes(act)) {
               const tgt = Number(act);
-              const spent = Math.min(tmCoupons, tgt);
-              tmCoupons -= spent;
+              const spent = Math.min(totalAvail, tgt);
+              const spentFromBanked = Math.max(0, spent - boughtThisWeek);
+              tmCoupons = Math.max(0, bankedPlusNew - spentFromBanked);
               if (spent < tgt) {
                 const shortC = tgt - spent;
                 const shortV = Math.ceil(shortC / 10);
@@ -5444,16 +5781,22 @@
               } else {
                 mainTxt = `SPEND: Redeem ${fmt(tgt)} coupons`;
               }
-            } else if (planTarget > 0 && tmCoupons >= planTarget) {
-              tmCoupons -= planTarget;
+            } else if (planTarget > 0 && totalAvail >= planTarget) {
+              const spentFromBanked = Math.max(0, planTarget - boughtThisWeek);
+              tmCoupons = Math.max(0, bankedPlusNew - spentFromBanked);
               mainTxt = `SPEND: Redeem ${fmt(planTarget)} coupons`;
-            } else if (vouchersReq + gbPacksReq + extUnits === 0) {
+            } else if (vouchersReq + gbPacksReq + extUnits === 0 && boughtThisWeek === 0) {
+              tmCoupons = bankedPlusNew;
               mainTxt = 'Skip / 0 remaining packs';
             } else {
+              tmCoupons = bankedPlusNew;
               mainTxt = `HOLD: Bank (${fmt(tmCoupons)}${planTarget ? `/${fmt(planTarget)}` : ''} coupons)`;
             }
-            const bankedPrefix = (w === 0 && startTmVouchers > 0) ? `Banked: ${startTmVouchers} V (${fmt(startTmVouchers * 10)} coupons) + ` : '';
-            subTxt = `${bankedPrefix}${vouchersReq} V + ${gbPacksReq} GB packs${extUnits > 0 ? ` + ${fmt(extUnits * 500)} Ext GB` : ''}`;
+            const subParts = [];
+            if (w === 0 && startTmVouchers > 0) subParts.push(`Banked: ${startTmVouchers} V (${fmt(startTmVouchers * 10)} coupons)`);
+            if (boughtThisWeek > 0) subParts.push(`Already bought: ${fmt(boughtThisWeek)} coupons`);
+            subParts.push(`${vouchersReq} V + ${gbPacksReq} GB packs${extUnits > 0 ? ` + ${fmt(extUnits * 500)} Ext GB` : ''}`);
+            subTxt = subParts.join(' + ');
           } else if (!planCtx.tmSkip && !planCtx.tmActive) {
             mainTxt = 'No TM strategy selected';
             subTxt = 'Configure in Plan Mode';
@@ -5522,7 +5865,8 @@
           weekKey,
           dateRange,
           weekMon,
-          weekSat,
+          weekTue: eventTue,
+          weekSun: eventSun,
           eventIdx: evIdx,
           event: EVENTS[evIdx],
           main: mainTxt,
@@ -5532,6 +5876,10 @@
           midEventResetDetail,
           isOverride,
           plannedPacks,
+          storeStock: w === 0 ? w0.stock : null,
+          tmAlreadyBoughtCoupons: (w === 0 && evIdx === 3 && !w0.isStoreEmpty && w0.tmStore) ? w0.tmStore.boughtCoupons : 0,
+          startBhBullets: startBhBulletsRow,
+          startTmCoupons: startTmCouponsRow,
           crystalCost,
           shopSbPacks,
           sbFromBag,
@@ -5557,8 +5905,8 @@
         if (w < 4) totalNewExtGb4Wk += newExtGb;
         totalNewExtGbAll += newExtGb;
 
-        const satMonthKey = weekSat.getFullYear() * 12 + weekSat.getMonth();
-        if (satMonthKey === startMonthKey) {
+        const endMonthKey = eventSun.getFullYear() * 12 + eventSun.getMonth();
+        if (endMonthKey === startMonthKey) {
           curMonthEndCaps = Object.assign({}, caps);
         }
 
@@ -5568,7 +5916,7 @@
 
         if (w === 0) {
           const nextMon = addDays(curMon, 7);
-          const nextMonCrossesMonth = nextMon.getFullYear() !== weekSat.getFullYear() || nextMon.getMonth() !== weekSat.getMonth();
+          const nextMonCrossesMonth = nextMon.getFullYear() !== eventSun.getFullYear() || nextMon.getMonth() !== eventSun.getMonth();
           week0EndSnapshot = {
             nextDate: formatYmd(nextMon),
             nextEventIdx: (startEvIdx + 1) % 4,
@@ -5586,7 +5934,7 @@
           };
         }
 
-        prevSat = weekSat;
+        prevSun = eventSun;
       }
 
       const status = allIssues.length > 0
@@ -5657,46 +6005,94 @@
 
     function renderLiveActivePackEditor() {
       const evIdx = liveState.eventIdx;
-      const spec = LIVE_ACTIVE_SPECS[evIdx];
+      const spec = LIVE_STORE_SPECS[evIdx];
       const dt = parseYmd(liveState.date);
       const mon = getMondayOf(dt);
-      const sat = addDays(mon, 5);
+      const eventTue = addDays(mon, 1);
+      const eventSun = addDays(mon, 6);
       const isoDow = getIsoDow(dt);
-      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const eventDaysLeft = isoDow === 1 ? 6 : (8 - isoDow);
+      const evStart = isoDow === 1 ? eventTue : dt;
+      const midEventReset = (evStart.getFullYear() !== eventSun.getFullYear() || evStart.getMonth() !== eventSun.getMonth());
 
-      if (liveState.overrideMode === 'plan' || !liveState.activePacks) {
-        liveState.activePacks = getPlannedEventPacks(evIdx, lastPlanCtx, eventDaysLeft);
-      } else if (liveState.overrideMode === 'done') {
-        liveState.activePacks = getZeroEventPacks(evIdx);
+      if (evIdx === 3 && liveState.storeStockMode === 'progression') {
+        liveState.storeStockMode = 'full';
       }
+      liveState.storeStock = resolveEffectiveStoreStock(evIdx, liveState, eventDaysLeft);
+      const stock = liveState.storeStock;
+      const caps = { sb: liveState.capSb, v: liveState.capVouchers, gb: liveState.capGb };
+      const w0 = resolveWeek0Plan(evIdx, lastPlanCtx, liveState, eventDaysLeft, caps, midEventReset);
+      const isFull = isStoreStockEqual(evIdx, stock, getFullStoreStock(evIdx));
 
-      liveEls.activeTitle.textContent = `This Week: ${EVENTS[evIdx]} (${formatShortDate(mon)}–${formatShortDate(sat)}) — Remaining Packs`;
-      if (liveState.overrideMode === 'done') {
+      liveEls.activeTitle.textContent = `This Week: ${EVENTS[evIdx]} (${formatShortDate(eventTue)}–${formatShortDate(eventSun)}) — Store Stock Remaining`;
+
+      if (w0.isStoreEmpty) {
         liveEls.overrideBadge.className = 'badge ok';
-        liveEls.overrideBadge.textContent = 'Done This Week';
-      } else if (liveState.overrideMode === 'custom') {
+        liveEls.overrideBadge.textContent = 'Store Empty';
+      } else if (isFull) {
+        liveEls.overrideBadge.className = 'badge ok';
+        liveEls.overrideBadge.textContent = 'Full Store';
+      } else if (evIdx !== 3 && liveState.storeStockMode === 'progression') {
+        liveEls.overrideBadge.className = 'badge ok';
+        liveEls.overrideBadge.textContent = isoDow === 1 ? 'Pre-Event (Full)' : `Event Day ${isoDow - 1}/6`;
+      } else if (evIdx === 3 && w0.tmStore) {
         liveEls.overrideBadge.className = 'badge warn';
-        liveEls.overrideBadge.textContent = 'One-Off Override';
+        liveEls.overrideBadge.textContent = `${fmt(w0.tmStore.boughtCoupons)} Coupons Bought`;
       } else {
-        liveEls.overrideBadge.className = 'badge ok';
-        liveEls.overrideBadge.textContent = 'Matching Plan';
+        const boughtPaid = spec.rows
+          .filter(r => r.kind !== 'daily')
+          .reduce((sum, r) => sum + Math.max(0, r.max - (stock[r.key] || 0)), 0);
+        liveEls.overrideBadge.className = boughtPaid > 0 ? 'badge warn' : 'badge ok';
+        liveEls.overrideBadge.textContent = boughtPaid > 0 ? `${boughtPaid} Pack${boughtPaid === 1 ? '' : 's'} Bought` : 'Partial Dailies';
       }
 
-      liveEls.ovPlan.classList.toggle('active', liveState.overrideMode === 'plan');
-      liveEls.ovDone.classList.toggle('active', liveState.overrideMode === 'done');
+      if (liveEls.storeProg) {
+        liveEls.storeProg.hidden = (evIdx === 3);
+        liveEls.storeProg.classList.toggle('active', evIdx !== 3 && liveState.storeStockMode === 'progression');
+      }
+      if (liveEls.storeFull) {
+        liveEls.storeFull.classList.toggle('active', liveState.storeStockMode === 'full');
+      }
+      if (liveEls.storeEmpty) {
+        liveEls.storeEmpty.classList.toggle('active', liveState.storeStockMode === 'empty');
+      }
+      if (liveEls.storeHint) {
+        liveEls.storeHint.textContent = evIdx === 3
+          ? 'Crystal Shop monthly limits (20 Vouchers / 24 GB Packs) are tracked in Card 1 above. Below tracks the 5 in-event Total Mobilization purchase packs (670 coupons / 33,500 GB max).'
+          : 'Matches what’s left in the in-game event store. Lower any paid pack you’ve already bought — Live Mode automatically subtracts it from this week’s planned spend.';
+      }
 
-      liveEls.ovPreset.innerHTML = spec.presets
-        .map(p => `<option value="${p.value}">${p.label}</option>`)
-        .join('');
-
-      const packs = liveState.activePacks;
       liveEls.activeRows.innerHTML = spec.rows.map(row => {
-        const val = clampInt(packs[row.key] ?? 0, row.min, row.max);
+        const val = clampInt(stock[row.key] ?? 0, row.min, row.max);
+        let statusHtml = '';
+        if (row.kind === 'daily') {
+          const claim = w0.stillToBuy[row.key] ?? 0;
+          statusHtml = `<span class="store-row-status">Left: <strong>${val}/${row.max}</strong>${claim < val ? ` • ${w0.isOverride ? 'Override' : 'Plan'} claims: ${claim}` : ''}</span>`;
+        } else if (row.kind === 'tm-pack') {
+          const bought = Math.max(0, row.max - val);
+          const boughtPart = bought > 0 ? `Bought: ${bought} (${fmt(bought * row.coupons)} coupons) • ` : '';
+          statusHtml = `<span class="store-row-status">${boughtPart}Left: <strong>${val}/${row.max}</strong> (${fmt(val * row.coupons)} coupons / ${fmt(val * row.gb)} GB)</span>`;
+        } else {
+          const bought = Math.max(0, row.max - val);
+          const buyMore = w0.stillToBuy[row.key] ?? 0;
+          const targetVal = w0.planTarget[row.key] ?? 0;
+          const prefix = bought > 0 ? `Bought: ${bought} • ` : `Store: ${val}/${row.max} • `;
+          let planPart = '';
+          if (buyMore > 0) {
+            planPart = `<strong>${w0.isOverride ? 'Override' : 'Plan'} still buys: ${buyMore}</strong>`;
+          } else if (bought > 0 && targetVal > 0 && !w0.isOverride) {
+            planPart = `<span class="met">Plan target met (0 more)</span>`;
+          } else {
+            planPart = `${w0.isOverride ? 'Override' : 'Plan'} buys: 0`;
+          }
+          statusHtml = `<span class="store-row-status">${prefix}${planPart}</span>`;
+        }
         return `
           <div class="custom-row">
             <div class="custom-row-info">
               <span class="custom-row-name">${row.name}</span>
               <span class="custom-row-meta">${row.meta}</span>
+              ${statusHtml}
             </div>
             <div class="stepper">
               <button type="button" class="live-step-btn" data-key="${row.key}" data-delta="-1" aria-label="Decrease ${row.name}">&minus;</button>
@@ -5707,15 +6103,15 @@
         `;
       }).join('');
 
-      if (spec.actionLabel && spec.actions) {
-        const curAct = packs.actionOverride || 'auto';
+      if (evIdx === 3 && w0.tmStore) {
+        const s = w0.tmStore;
+        const p = w0.stillToBuy;
+        const needStr = `${p.vouchers} V + ${p.gbPacks} GB packs${p.extUnits > 0 ? ` + ${fmt(p.extUnits * 500)} Ext GB` : ''}`;
         liveEls.activeActionWrap.hidden = false;
         liveEls.activeActionWrap.innerHTML = `
-          <div class="inline-field">
-            <label for="live-active-action">${spec.actionLabel}</label>
-            <select id="live-active-action">
-              ${spec.actions.map(a => `<option value="${a.value}"${a.value === curAct ? ' selected' : ''}>${a.label}</option>`).join('')}
-            </select>
+          <div class="store-tm-summary">
+            <span>Store Stock Left: <strong>${fmt(s.availCoupons)} / 670 coupons</strong> (${fmt(s.availGb)} GB) • Already bought: <strong>${fmt(s.boughtCoupons)} coupons</strong></span>
+            <span>${w0.isOverride ? 'Override' : 'Plan'} still buys: <strong>${needStr}</strong></span>
           </div>
         `;
       } else {
@@ -5724,23 +6120,107 @@
       }
     }
 
+    function resolveNumericSpendTarget(evIdx, actionVal) {
+      if (evIdx === 0) {
+        if (['1000', '1400', '2000', '3000'].includes(actionVal)) return Number(actionVal);
+        if (actionVal === 'auto' && lastPlanCtx) {
+          const t = lastPlanCtx.bhIsCustom ? (lastPlanCtx.bhCustomEval?.spendTarget || 0) : (lastPlanCtx.bhTarget || 0);
+          return t >= 1000 ? t : 0;
+        }
+        return 0;
+      }
+      if (evIdx === 3) {
+        if (['70', '200', '400', '600'].includes(actionVal)) return Number(actionVal);
+        if (actionVal === 'auto' && lastPlanCtx) {
+          const t = lastPlanCtx.tmIsCustom ? (lastPlanCtx.tmCustomEval?.redeemTarget || 0) : (lastPlanCtx.tmPlan ? lastPlanCtx.tmPlan.target : 0);
+          return t > 0 ? t : 0;
+        }
+        return 0;
+      }
+      return 0;
+    }
+
+    function computeAutoFillPacks(evIdx, curPacks, targetNum, startBank = 0, storeCaps = null) {
+      const p = Object.assign({}, curPacks);
+      if (evIdx === 0) {
+        const t1Max = storeCaps ? clampInt(storeCaps.t1 ?? 6, 0, 6) : 6;
+        const t2Max = storeCaps ? clampInt(storeCaps.t2 ?? 6, 0, 6) : 6;
+        const gb2kMax = storeCaps ? clampInt(storeCaps.gb2k ?? 6, 0, 6) : 6;
+        const gb5kMax = storeCaps ? clampInt(storeCaps.gb5k ?? 6, 0, 6) : 6;
+        const freeB = clampInt(p.freePacks, 0, 12) * 10 + clampInt(p.megaPacks, 0, 24) * 20 + clampInt(p.blitzDays, 0, 6) * 80;
+        const need = Math.max(0, targetNum - startBank - freeB);
+        const t1 = Math.min(t1Max, Math.ceil(need / 80));
+        const rem1 = Math.max(0, need - t1 * 80);
+        const t2 = Math.min(t2Max, Math.ceil(rem1 / 100));
+        const rem2 = Math.max(0, rem1 - t2 * 100);
+        const gb5k = Math.min(gb5kMax, Math.floor(rem2 / 500));
+        const gb2k = Math.min(gb2kMax, Math.ceil(Math.max(0, rem2 - gb5k * 500) / 200));
+        return Object.assign(p, { t1, t2, gb2k, gb5k });
+      }
+      if (evIdx === 3) {
+        const needUnits = Math.max(0, Math.ceil((targetNum - startBank) / 10));
+        const vouchers = Math.min(20, needUnits);
+        const gbPacks = Math.min(24, Math.max(0, needUnits - 20));
+        const extUnits = Math.min(67, Math.max(0, needUnits - 44));
+        return Object.assign(p, { vouchers, gbPacks, extUnits });
+      }
+      return p;
+    }
+
+    function renderSpendActionControls(evIdx, packs, startBhBullets, startTmCoupons, selectId, autofillBtnId) {
+      const spec = LIVE_ACTIVE_SPECS[evIdx];
+      const curAct = packs.actionOverride || 'auto';
+      const targetNum = resolveNumericSpendTarget(evIdx, curAct);
+      const autofillBtn = targetNum > 0
+        ? `<button type="button" class="chip-btn" id="${autofillBtnId}" data-target="${targetNum}" title="Fills the fewest/cheapest packs needed on top of banked + free items to hit ${fmt(targetNum)}">Auto-Fill Min Packs for ${fmt(targetNum)}</button>`
+        : '';
+
+      let readinessHtml = '';
+      if (evIdx === 0) {
+        const freeB = clampInt(packs.freePacks, 0, 12) * 10 + clampInt(packs.megaPacks, 0, 24) * 20 + clampInt(packs.blitzDays, 0, 6) * 80;
+        const boughtB = clampInt(packs.t1, 0, 6) * 80 + clampInt(packs.t2, 0, 6) * 100 + clampInt(packs.gb2k, 0, 6) * 200 + clampInt(packs.gb5k, 0, 6) * 500;
+        const tot = startBhBullets + freeB + boughtB;
+        let suffix = '';
+        if (targetNum > 0) {
+          suffix = tot >= targetNum
+            ? ` &rarr; <span class="pos">covers ${fmt(targetNum)} (+${fmt(tot - targetNum)} left)</span>`
+            : ` &rarr; <span class="neg">${fmt(targetNum - tot)} short of ${fmt(targetNum)}</span>`;
+        }
+        readinessHtml = `<div class="hint">${fmt(startBhBullets)} on hand + ${fmt(freeB)} free + ${fmt(boughtB)} packs = <strong>${fmt(tot)} bullets</strong>${suffix}</div>`;
+      } else if (evIdx === 3) {
+        const packC = (clampInt(packs.vouchers, 0, 20) + clampInt(packs.gbPacks, 0, 24) + clampInt(packs.extUnits, 0, 67)) * 10;
+        const tot = startTmCoupons + packC;
+        let suffix = '';
+        if (targetNum > 0) {
+          if (tot >= targetNum) {
+            suffix = ` &rarr; <span class="pos">covers ${fmt(targetNum)} tier (+${fmt(tot - targetNum)} left)</span>`;
+          } else {
+            const shortC = targetNum - tot;
+            const shortV = Math.ceil(shortC / 10);
+            suffix = ` &rarr; <span class="neg">${fmt(shortC)} short (${shortV} Vouchers / ${fmt(shortV * 500)} GB)</span>`;
+          }
+        }
+        readinessHtml = `<div class="hint">${fmt(startTmCoupons)} banked + ${fmt(packC)} from packs = <strong>${fmt(tot)} coupons</strong>${suffix}</div>`;
+      }
+
+      return `
+        <div class="inline-field">
+          <label for="${selectId}">${spec.actionLabel}</label>
+          <select id="${selectId}">
+            ${spec.actions.map(a => `<option value="${a.value}"${a.value === curAct ? ' selected' : ''}>${a.label}</option>`).join('')}
+          </select>
+          ${autofillBtn}
+        </div>
+        ${readinessHtml}
+      `;
+    }
+
     function buildLivePresetPacks(evIdx, presetVal, days, currentBhBullets = 0) {
       const blitzDays = Math.min(6, days);
       if (evIdx === 0) {
         const base = { freePacks: Math.min(12, days * 2), megaPacks: Math.min(24, days * 4), blitzDays, t1: 0, t2: 0, gb2k: 0, gb5k: 0, actionOverride: 'auto' };
-        if (presetVal === 'free-save') return Object.assign(base, { actionOverride: '300' });
-        if (presetVal === 'all-5k') return Object.assign(base, { t1: 6, actionOverride: 'auto' });
-        if (presetVal.startsWith('push-')) {
-          const tgt = Number(presetVal.split('-')[1]);
-          const need = Math.max(0, tgt - currentBhBullets - (base.freePacks * 10 + base.megaPacks * 20 + base.blitzDays * 80));
-          const t1 = Math.min(6, Math.ceil(need / 80));
-          const rem1 = Math.max(0, need - t1 * 80);
-          const t2 = Math.min(6, Math.ceil(rem1 / 100));
-          const rem2 = Math.max(0, rem1 - t2 * 100);
-          const gb5k = Math.min(6, Math.floor(rem2 / 500));
-          const gb2k = Math.min(6, Math.ceil(Math.max(0, rem2 - gb5k * 500) / 200));
-          return Object.assign(base, { t1, t2, gb2k, gb5k, actionOverride: String(tgt) });
-        }
+        if (presetVal === 'free-save') return base;
+        if (presetVal === 'all-5k') return Object.assign(base, { t1: 6 });
         return base;
       }
       if (evIdx === 1) {
@@ -5760,10 +6240,7 @@
         return Object.assign(base, { t1: Number(presetVal) || 0 });
       }
       if (presetVal === 'skip') return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'hold' };
-      if (presetVal === '70') return { vouchers: 7, gbPacks: 0, extUnits: 0, actionOverride: '70' };
-      if (presetVal === '200') return { vouchers: 20, gbPacks: 0, extUnits: 0, actionOverride: '200' };
-      if (presetVal === '400') return { vouchers: 20, gbPacks: 20, extUnits: 0, actionOverride: '400' };
-      if (presetVal === '600') return { vouchers: 20, gbPacks: 24, extUnits: 16, actionOverride: '600' };
+      if (presetVal === 'max-shop') return { vouchers: 20, gbPacks: 24, extUnits: 0, actionOverride: 'auto' };
       return { vouchers: 0, gbPacks: 0, extUnits: 0, actionOverride: 'auto' };
     }
 
@@ -5771,7 +6248,7 @@
       if (!presetVal) return;
       const dt = parseYmd(liveState.date);
       const isoDow = getIsoDow(dt);
-      const days = isoDow <= 6 ? (7 - isoDow) : 0;
+      const days = isoDow === 1 ? 6 : (8 - isoDow);
       liveState.activePacks = buildLivePresetPacks(liveState.eventIdx, presetVal, days, liveState.bhBullets);
       liveState.overrideMode = 'custom';
       saveState();
@@ -5783,41 +6260,63 @@
       autoEstimateLiveIncome(false);
       syncLiveInputsFromState();
 
+      if (liveEls.planWarning) {
+        const missing = [];
+        if (!lastPlanCtx.bhActive) missing.push('Bounty Hunter');
+        if (!lastPlanCtx.gmIsCustom && !lastPlanCtx.gmMode) missing.push('Glittering Market');
+        if (!lastPlanCtx.abIsCustom && !lastPlanCtx.abMode) missing.push('Bullseye Loot');
+        if (!lastPlanCtx.tmSkip && !lastPlanCtx.tmActive) missing.push('Total Mobilization');
+        if (missing.length > 0) {
+          liveEls.planWarning.hidden = false;
+          liveEls.planWarning.innerHTML = `
+            <div class="verdict-title" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span>⚠️ Plan Mode has no strategy selected for: ${missing.join(', ')}</span>
+              <button type="button" class="chip-btn" id="live-goto-plan">Go to Plan Mode &rarr;</button>
+            </div>
+            <div class="hint" style="color: var(--text);">Live Mode mirrors your Plan Mode build (so unselected events default to 0 paid packs). Pick strategies in Plan Mode or customize packs below.</div>
+          `;
+        } else {
+          liveEls.planWarning.hidden = true;
+          liveEls.planWarning.innerHTML = '';
+        }
+      }
+
       const dt = parseYmd(liveState.date);
       const isoDow = getIsoDow(dt);
       const mon = getMondayOf(dt);
-      const sat = addDays(mon, 5);
-      const eventDaysLeft = isoDow <= 6 ? (7 - isoDow) : 0;
+      const eventTue = addDays(mon, 1);
+      const eventSun = addDays(mon, 6);
+      const eventDaysLeft = isoDow === 1 ? 6 : (8 - isoDow);
       const nextReset = getNextMonthFirst(dt);
       const daysToReset = daysBetween(dt, nextReset);
-      const dayLabel = isoDow <= 6
-        ? `${DAY_NAMES[isoDow - 1]} (Day ${isoDow} of 6 • ${eventDaysLeft} event day${eventDaysLeft === 1 ? '' : 's'} left)`
-        : 'Sunday (Off-day • 0 event days left)';
-      liveEls.calendarHint.textContent = `${EVENTS[liveState.eventIdx]}: ${formatShortDate(mon)}–${formatShortDate(sat)} • ${dayLabel} • Next Shop Reset: ${formatShortDate(nextReset)} (in ${daysToReset} day${daysToReset === 1 ? '' : 's'})`;
+      const dayLabel = isoDow === 1
+        ? `Mon (Pre-Event • starts ${formatShortDate(eventTue)}, all 6 event days ahead)`
+        : `${DAY_NAMES[isoDow - 1]} (Event Day ${isoDow - 1} of 6 • ${eventDaysLeft} event day${eventDaysLeft === 1 ? '' : 's'} left)`;
+      liveEls.calendarHint.textContent = `${EVENTS[liveState.eventIdx]}: ${formatShortDate(eventTue)}–${formatShortDate(eventSun)} • ${dayLabel} • Next Shop Reset: ${formatShortDate(nextReset)} (in ${daysToReset} day${daysToReset === 1 ? '' : 's'})`;
 
       const remTotal = liveState.remVs + liveState.remAtk + liveState.remBoss + liveState.remFactory;
       liveEls.remIncomeHint.textContent = `Remaining this week: +${fmt(remTotal)} crystals${liveState.remIncomeManual ? ' (edited)' : ' (auto-estimated for day)'}`;
 
       const est = estimateRemainingWeeklyIncome(liveState.date, lastPlanCtx);
       const estTotal = est.vs + est.atk + est.boss + est.factory;
-      const dayTitle = isoDow <= 6 ? `${DAY_NAMES[isoDow - 1]} (Day ${isoDow} of 6)` : 'Sunday (Off-Day)';
+      const dayTitle = isoDow === 1 ? 'Mon (Pre-Event)' : `${DAY_NAMES[isoDow - 1]} (Event Day ${isoDow - 1} of 6)`;
       liveEls.infoRemAll.innerHTML = `
         <div class="tip-title">Auto-Estimate Math &mdash; ${dayTitle}</div>
         <ul class="tip-list">
-          <li><strong>VS Chests:</strong> ${fmt(lastPlanCtx.vsVal)} &times; ${est.eventDaysLeft}/6 Mon&ndash;Sat days = <strong>${fmt(est.vs)}</strong></li>
-          <li><strong>Boss Attacks:</strong> ${fmt(lastPlanCtx.atkVal)} &times; ${est.eventDaysLeft}/6 Mon&ndash;Sat days = <strong>${fmt(est.atk)}</strong></li>
-          <li><strong>Boss Damage:</strong> ${isoDow === 1 ? `<strong>${fmt(est.boss)}</strong> (Mon Day 1 &mdash; full weekly)` : `<strong>0</strong> (assumed maxed Mon; Plan = ${fmt(lastPlanCtx.bossVal)})`}</li>
+          <li><strong>VS Chests:</strong> ${fmt(lastPlanCtx.vsVal)} &times; ${est.vsDaysLeft}/6 Mon&ndash;Sat days = <strong>${fmt(est.vs)}</strong></li>
+          <li><strong>Boss Attacks:</strong> ${fmt(lastPlanCtx.atkVal)} &times; ${est.vsDaysLeft}/6 Mon&ndash;Sat days = <strong>${fmt(est.atk)}</strong></li>
+          <li><strong>Boss Damage:</strong> ${isoDow === 1 ? `<strong>${fmt(est.boss)}</strong> (Mon &mdash; full weekly)` : `<strong>0</strong> (assumed maxed Mon; Plan = ${fmt(lastPlanCtx.bossVal)})`}</li>
           <li><strong>Crystal Factory:</strong> ${fmt(lastPlanCtx.factoryVal)} &times; ${est.calDaysLeft}/7 cal days = <strong>${fmt(est.factory)}</strong></li>
         </ul>
         <div class="tip-body" style="margin-top: 0.35rem;">Auto total: <strong>+${fmt(estTotal)}</strong> crystals. Click button to apply or edit any box.</div>
       `;
       liveEls.infoRemVs.innerHTML = `
-        <div class="tip-title">${fmt(lastPlanCtx.vsVal)} &times; ${est.eventDaysLeft}/6 = ${fmt(est.vs)}</div>
-        <div class="tip-body">${fmt(lastPlanCtx.vsVal / 6)}/day &times; ${est.eventDaysLeft} remaining Mon&ndash;Sat VS day${est.eventDaysLeft === 1 ? '' : 's'}.</div>
+        <div class="tip-title">${fmt(lastPlanCtx.vsVal)} &times; ${est.vsDaysLeft}/6 = ${fmt(est.vs)}</div>
+        <div class="tip-body">${fmt(lastPlanCtx.vsVal / 6)}/day &times; ${est.vsDaysLeft} remaining Mon&ndash;Sat VS day${est.vsDaysLeft === 1 ? '' : 's'}.</div>
       `;
       liveEls.infoRemAtk.innerHTML = `
-        <div class="tip-title">${fmt(lastPlanCtx.atkVal)} &times; ${est.eventDaysLeft}/6 = ${fmt(est.atk)}</div>
-        <div class="tip-body">${fmt(lastPlanCtx.atkVal / 6)}/day &times; ${est.eventDaysLeft} remaining Mon&ndash;Sat Boss Attack day${est.eventDaysLeft === 1 ? '' : 's'}.</div>
+        <div class="tip-title">${fmt(lastPlanCtx.atkVal)} &times; ${est.vsDaysLeft}/6 = ${fmt(est.atk)}</div>
+        <div class="tip-body">${fmt(lastPlanCtx.atkVal / 6)}/day &times; ${est.vsDaysLeft} remaining Mon&ndash;Sat Boss Attack day${est.vsDaysLeft === 1 ? '' : 's'}.</div>
       `;
       liveEls.infoRemBoss.innerHTML = `
         <div class="tip-title">Auto: ${fmt(est.boss)} (${isoDow === 1 ? 'Mon Day 1' : `${DAY_NAMES[isoDow - 1]} &mdash; assumed maxed Mon`})</div>
@@ -5942,7 +6441,7 @@
         const sbCell = r.sbSpent > 0 ? fmt(r.sbSpent) : '-';
         const capCell = `SB ${r.endCaps.sb} · V ${r.endCaps.v} · G ${r.endCaps.gb}`;
         const subWithSb = r.sbEarned > 0 ? `${r.sub} • +${fmt(r.sbEarned)} SB earned` : r.sub;
-        const editLabel = r.isOverride ? (r.weekIndex === 0 ? 'Edit Override…' : 'Edit Custom Week…') : 'Customize…';
+        const editLabel = r.isOverride ? (r.weekIndex === 0 ? '✏️ Edit Override…' : '✏️ Edit Custom Week…') : 'Customize…';
         const resetBtn = r.isOverride
           ? `<button type="button" class="row-action-btn" data-live-wk-reset="${r.weekKey}" data-week-idx="${r.weekIndex}">Reset</button>`
           : '';
@@ -5973,11 +6472,19 @@
     // Live Mode Event Listeners
     liveEls.tabPlan.addEventListener('click', () => { applyActiveTab('plan'); saveState(); });
     liveEls.tabLive.addEventListener('click', () => { applyActiveTab('live'); saveState(); });
+    if (liveEls.planWarning) {
+      liveEls.planWarning.addEventListener('click', event => {
+        if (event.target && event.target.id === 'live-goto-plan') {
+          applyActiveTab('plan');
+          saveState();
+        }
+      });
+    }
 
     liveEls.date.addEventListener('change', () => {
       liveState.date = liveEls.date.value || formatYmd(new Date());
       liveState.remIncomeManual = false;
-      if (liveState.overrideMode === 'plan') liveState.activePacks = null;
+      if (liveState.storeStockMode === 'progression') liveState.storeStock = null;
       autoEstimateLiveIncome(true);
       saveState();
       renderLiveMode();
@@ -5985,8 +6492,12 @@
 
     liveEls.event.addEventListener('change', () => {
       liveState.eventIdx = clampInt(liveEls.event.value, 0, 3);
-      liveState.overrideMode = 'plan';
-      liveState.activePacks = null;
+      liveState.storeStockMode = liveState.eventIdx === 3 ? 'full' : 'progression';
+      liveState.storeStock = null;
+      const wk0Key = formatYmd(getMondayOf(parseYmd(liveState.date)));
+      if (liveState.weekOverrides && liveState.weekOverrides[wk0Key]) {
+        delete liveState.weekOverrides[wk0Key];
+      }
       saveState();
       renderLiveMode();
     });
@@ -6063,7 +6574,7 @@
     liveEls.syncToday.addEventListener('click', () => {
       liveState.date = formatYmd(new Date());
       liveState.remIncomeManual = false;
-      if (liveState.overrideMode === 'plan') liveState.activePacks = null;
+      if (liveState.storeStockMode === 'progression') liveState.storeStock = null;
       autoEstimateLiveIncome(true);
       saveState();
       renderLiveMode();
@@ -6085,15 +6596,8 @@
       liveState.abBullets = snap.abBullets;
       liveState.tmVouchers = snap.tmVouchers;
       liveState.remIncomeManual = false;
-      const promoted = liveState.weekOverrides && liveState.weekOverrides[snap.nextDate];
-      if (promoted) {
-        liveState.overrideMode = promoted.mode || 'custom';
-        liveState.activePacks = Object.assign({}, promoted.packs);
-        delete liveState.weekOverrides[snap.nextDate];
-      } else {
-        liveState.overrideMode = 'plan';
-        liveState.activePacks = null;
-      }
+      liveState.storeStockMode = liveState.eventIdx === 3 ? 'full' : 'progression';
+      liveState.storeStock = null;
       if (liveState.weekOverrides) {
         Object.keys(liveState.weekOverrides).forEach(k => {
           if (k < snap.nextDate) delete liveState.weekOverrides[k];
@@ -6111,56 +6615,57 @@
       renderLiveMode();
     });
 
-    liveEls.ovPlan.addEventListener('click', () => {
-      liveState.overrideMode = 'plan';
-      liveState.activePacks = null;
-      saveState();
-      renderLiveMode();
-    });
+    if (liveEls.storeFull) {
+      liveEls.storeFull.addEventListener('click', () => {
+        liveState.storeStockMode = 'full';
+        liveState.storeStock = getFullStoreStock(liveState.eventIdx);
+        saveState();
+        renderLiveMode();
+      });
+    }
 
-    liveEls.ovDone.addEventListener('click', () => {
-      liveState.overrideMode = 'done';
-      liveState.activePacks = getZeroEventPacks(liveState.eventIdx);
-      saveState();
-      renderLiveMode();
-    });
+    if (liveEls.storeProg) {
+      liveEls.storeProg.addEventListener('click', () => {
+        if (liveState.eventIdx === 3) return;
+        liveState.storeStockMode = 'progression';
+        liveState.storeStock = null;
+        saveState();
+        renderLiveMode();
+      });
+    }
 
-    liveEls.ovPreset.addEventListener('change', () => {
-      applyLiveOneOffPreset(liveEls.ovPreset.value);
-    });
+    if (liveEls.storeEmpty) {
+      liveEls.storeEmpty.addEventListener('click', () => {
+        liveState.storeStockMode = 'empty';
+        liveState.storeStock = getZeroStoreStock(liveState.eventIdx);
+        saveState();
+        renderLiveMode();
+      });
+    }
 
     liveEls.activeRows.addEventListener('click', event => {
       const btn = event.target.closest('.live-step-btn');
-      if (!btn || !liveState.activePacks) return;
+      if (!btn || !liveState.storeStock) return;
       const key = btn.dataset.key;
       const delta = Number(btn.dataset.delta) || 0;
-      const rowSpec = LIVE_ACTIVE_SPECS[liveState.eventIdx].rows.find(r => r.key === key);
+      const rowSpec = LIVE_STORE_SPECS[liveState.eventIdx].rows.find(r => r.key === key);
       if (!rowSpec) return;
-      liveState.activePacks[key] = clampInt((liveState.activePacks[key] || 0) + delta, rowSpec.min, rowSpec.max);
-      liveState.overrideMode = 'custom';
+      liveState.storeStock[key] = clampInt((liveState.storeStock[key] || 0) + delta, rowSpec.min, rowSpec.max);
+      liveState.storeStockMode = 'custom';
       saveState();
       renderLiveMode();
     });
 
     liveEls.activeRows.addEventListener('input', event => {
       const input = event.target.closest('.live-step-input');
-      if (!input || !liveState.activePacks) return;
+      if (!input || !liveState.storeStock) return;
       const key = input.dataset.key;
-      const rowSpec = LIVE_ACTIVE_SPECS[liveState.eventIdx].rows.find(r => r.key === key);
+      const rowSpec = LIVE_STORE_SPECS[liveState.eventIdx].rows.find(r => r.key === key);
       if (!rowSpec) return;
-      liveState.activePacks[key] = clampInt(input.value, rowSpec.min, rowSpec.max);
-      liveState.overrideMode = 'custom';
+      liveState.storeStock[key] = clampInt(input.value, rowSpec.min, rowSpec.max);
+      liveState.storeStockMode = 'custom';
       saveState();
       renderLiveMode();
-    });
-
-    liveEls.activeActionWrap.addEventListener('change', event => {
-      if (event.target && event.target.id === 'live-active-action' && liveState.activePacks) {
-        liveState.activePacks.actionOverride = event.target.value;
-        liveState.overrideMode = 'custom';
-        saveState();
-        renderLiveMode();
-      }
     });
 
     // Per-Week Custom Override Modal (#live-week-dialog)
@@ -6168,20 +6673,28 @@
 
     function renderLiveWeekDialogBody() {
       if (!liveWkDraft) return;
-      const { evIdx, packs, weekIndex } = liveWkDraft;
+      const { evIdx, packs, weekIndex, mode } = liveWkDraft;
       const spec = LIVE_ACTIVE_SPECS[evIdx];
 
+      if (liveEls.wkMatchPlan) liveEls.wkMatchPlan.classList.toggle('active', mode === 'plan');
+      if (liveEls.wkZero) liveEls.wkZero.classList.toggle('active', mode === 'done');
+      if (liveEls.wkApply) liveEls.wkApply.textContent = mode === 'plan' ? 'Done (Keep Plan)' : 'Save Week Override';
+
       liveEls.wkRows.innerHTML = spec.rows.map(row => {
-        const val = clampInt(packs[row.key] ?? 0, row.min, row.max);
+        const effMax = (weekIndex === 0 && evIdx !== 3 && liveWkDraft.storeStock && liveWkDraft.storeStock[row.key] !== undefined)
+          ? Math.min(row.max, liveWkDraft.storeStock[row.key])
+          : row.max;
+        const val = clampInt(packs[row.key] ?? 0, row.min, effMax);
+        const capNote = (weekIndex === 0 && evIdx !== 3 && effMax < row.max) ? ` • ${effMax} left in store` : '';
         return `
           <div class="custom-row">
             <div class="custom-row-info">
               <span class="custom-row-name">${row.name}</span>
-              <span class="custom-row-meta">${row.meta}</span>
+              <span class="custom-row-meta">${row.meta}${capNote}</span>
             </div>
             <div class="stepper">
               <button type="button" class="live-wk-step-btn" data-key="${row.key}" data-delta="-1" aria-label="Decrease ${row.name}">&minus;</button>
-              <input type="number" class="live-wk-step-input" data-key="${row.key}" min="${row.min}" max="${row.max}" value="${val}">
+              <input type="number" class="live-wk-step-input" data-key="${row.key}" min="${row.min}" max="${effMax}" value="${val}">
               <button type="button" class="live-wk-step-btn" data-key="${row.key}" data-delta="1" aria-label="Increase ${row.name}">+</button>
             </div>
           </div>
@@ -6189,14 +6702,14 @@
       }).join('');
 
       if (spec.actionLabel && spec.actions) {
-        const curAct = packs.actionOverride || 'auto';
-        liveEls.wkAction.innerHTML = `
-          <label for="live-wk-action-select">${spec.actionLabel}</label>
-          <select id="live-wk-action-select">
-            ${spec.actions.map(a => `<option value="${a.value}"${a.value === curAct ? ' selected' : ''}>${a.label}</option>`).join('')}
-          </select>
-        `;
+        liveEls.wkAction.hidden = false;
+        const tmBase = liveWkDraft.startTmCoupons + (liveWkDraft.tmAlreadyBoughtCoupons || 0);
+        liveEls.wkAction.innerHTML = renderSpendActionControls(
+          evIdx, packs, liveWkDraft.startBhBullets, tmBase,
+          'live-wk-action-select', 'live-wk-autofill'
+        );
       } else {
+        liveEls.wkAction.hidden = true;
         liveEls.wkAction.innerHTML = '';
       }
 
@@ -6238,31 +6751,32 @@
         <div class="custom-preview-item"><span class="custom-preview-label">${outputLabel}</span><span class="custom-preview-val">${outputVal}</span></div>
         <div class="custom-preview-item"><span class="custom-preview-label">${evIdx === 3 ? 'Crystal Spend' : 'SB Spent'}</span><span class="custom-preview-val">${evIdx === 3 ? fmt(crystalBase) : `${fmt(sbSpent)} SB`}</span></div>
         <div class="custom-preview-item"><span class="custom-preview-label">Extra Gold Bricks</span><span class="custom-preview-val">${fmt(extGb)} GB</span></div>
-        <div class="custom-preview-note">Applies only to <strong>${liveWkDraft.dateRange}</strong> (${weekIndex === 0 ? 'syncs with Active Event panel above' : 'all other weeks stay on Plan Mode'}).</div>
+        <div class="custom-preview-note">Applies only to <strong>${liveWkDraft.dateRange}</strong> (${weekIndex === 0 ? 'capped by Store Stock Remaining above' : 'all other weeks stay on Plan Mode'}).</div>
       `;
     }
 
     function openLiveWeekDialog(row) {
       if (!row || !liveEls.wkDialog) return;
-      const existing = row.weekIndex === 0
-        ? (liveState.activePacks || row.plannedPacks)
-        : (liveState.weekOverrides && liveState.weekOverrides[row.weekKey] ? liveState.weekOverrides[row.weekKey].packs : row.plannedPacks);
-      const mode = row.weekIndex === 0
-        ? liveState.overrideMode
-        : (liveState.weekOverrides && liveState.weekOverrides[row.weekKey] ? liveState.weekOverrides[row.weekKey].mode : 'custom');
+      const savedOv = liveState.weekOverrides && liveState.weekOverrides[row.weekKey] ? liveState.weekOverrides[row.weekKey] : null;
+      const existing = savedOv ? savedOv.packs : row.plannedPacks;
+      const initialMode = savedOv ? (savedOv.mode || 'custom') : 'plan';
       liveWkDraft = {
         weekIndex: row.weekIndex,
         weekKey: row.weekKey,
         dateRange: row.dateRange,
         evIdx: row.eventIdx,
         plannedPacks: Object.assign({}, row.plannedPacks),
-        mode: mode === 'done' ? 'done' : 'custom',
+        storeStock: row.storeStock ? Object.assign({}, row.storeStock) : null,
+        tmAlreadyBoughtCoupons: row.tmAlreadyBoughtCoupons || 0,
+        startBhBullets: row.startBhBullets ?? liveState.bhBullets,
+        startTmCoupons: row.startTmCoupons ?? (liveState.tmVouchers * 10),
+        mode: initialMode,
         packs: Object.assign({}, existing)
       };
       liveEls.wkTitle.textContent = `Customize Week — ${row.event} (${row.dateRange})`;
       liveEls.wkSubtitle.textContent = row.weekIndex === 0
-        ? 'Edit remaining packs for this active week (stays synced with the Active Event panel).'
-        : 'Override packs for this specific week only. All other weeks continue using Plan Mode.';
+        ? 'Choose what you still plan to claim, buy, and spend for the rest of this week (capped by Store Stock Remaining).'
+        : 'Choose what to claim, buy, and spend for this week only. All other weeks stay on Plan Mode.';
       liveEls.wkPreset.innerHTML = LIVE_ACTIVE_SPECS[row.eventIdx].presets
         .map(p => `<option value="${p.value}">${p.label}</option>`)
         .join('');
@@ -6280,12 +6794,8 @@
       }
       const resetBtn = event.target.closest('[data-live-wk-reset]');
       if (resetBtn) {
-        const idx = Number(resetBtn.dataset.weekIdx);
         const key = resetBtn.dataset.liveWkReset;
-        if (idx === 0) {
-          liveState.overrideMode = 'plan';
-          liveState.activePacks = null;
-        } else if (liveState.weekOverrides && key) {
+        if (liveState.weekOverrides && key) {
           delete liveState.weekOverrides[key];
         }
         saveState();
@@ -6305,7 +6815,8 @@
       liveEls.wkMatchPlan.addEventListener('click', () => {
         if (!liveWkDraft) return;
         liveWkDraft.packs = Object.assign({}, liveWkDraft.plannedPacks);
-        liveWkDraft.mode = 'custom';
+        liveWkDraft.mode = 'plan';
+        if (liveEls.wkPreset) liveEls.wkPreset.value = '';
         renderLiveWeekDialogBody();
       });
     }
@@ -6323,9 +6834,9 @@
       liveEls.wkPreset.addEventListener('change', () => {
         if (!liveWkDraft || !liveEls.wkPreset.value) return;
         const days = liveWkDraft.weekIndex === 0
-          ? (getIsoDow(parseYmd(liveState.date)) <= 6 ? 7 - getIsoDow(parseYmd(liveState.date)) : 0)
+          ? (getIsoDow(parseYmd(liveState.date)) === 1 ? 6 : 8 - getIsoDow(parseYmd(liveState.date)))
           : 6;
-        liveWkDraft.packs = buildLivePresetPacks(liveWkDraft.evIdx, liveEls.wkPreset.value, days, liveState.bhBullets);
+        liveWkDraft.packs = buildLivePresetPacks(liveWkDraft.evIdx, liveEls.wkPreset.value, days, liveWkDraft.startBhBullets ?? liveState.bhBullets);
         liveWkDraft.mode = 'custom';
         renderLiveWeekDialogBody();
       });
@@ -6339,7 +6850,10 @@
         const delta = Number(btn.dataset.delta) || 0;
         const rowSpec = LIVE_ACTIVE_SPECS[liveWkDraft.evIdx].rows.find(r => r.key === key);
         if (!rowSpec) return;
-        liveWkDraft.packs[key] = clampInt((liveWkDraft.packs[key] || 0) + delta, rowSpec.min, rowSpec.max);
+        const effMax = (liveWkDraft.weekIndex === 0 && liveWkDraft.evIdx !== 3 && liveWkDraft.storeStock && liveWkDraft.storeStock[key] !== undefined)
+          ? Math.min(rowSpec.max, liveWkDraft.storeStock[key])
+          : rowSpec.max;
+        liveWkDraft.packs[key] = clampInt((liveWkDraft.packs[key] || 0) + delta, rowSpec.min, effMax);
         liveWkDraft.mode = 'custom';
         renderLiveWeekDialogBody();
       });
@@ -6349,7 +6863,10 @@
         const key = input.dataset.key;
         const rowSpec = LIVE_ACTIVE_SPECS[liveWkDraft.evIdx].rows.find(r => r.key === key);
         if (!rowSpec) return;
-        liveWkDraft.packs[key] = clampInt(input.value, rowSpec.min, rowSpec.max);
+        const effMax = (liveWkDraft.weekIndex === 0 && liveWkDraft.evIdx !== 3 && liveWkDraft.storeStock && liveWkDraft.storeStock[key] !== undefined)
+          ? Math.min(rowSpec.max, liveWkDraft.storeStock[key])
+          : rowSpec.max;
+        liveWkDraft.packs[key] = clampInt(input.value, rowSpec.min, effMax);
         liveWkDraft.mode = 'custom';
         renderLiveWeekDialogBody();
       });
@@ -6363,15 +6880,25 @@
           renderLiveWeekDialogBody();
         }
       });
+      liveEls.wkAction.addEventListener('click', event => {
+        const btn = event.target.closest('#live-wk-autofill');
+        if (!btn || !liveWkDraft) return;
+        const targetNum = Number(btn.dataset.target) || 0;
+        if (targetNum <= 0) return;
+        const bank = liveWkDraft.evIdx === 0
+          ? liveWkDraft.startBhBullets
+          : (liveWkDraft.startTmCoupons + (liveWkDraft.tmAlreadyBoughtCoupons || 0));
+        const caps = (liveWkDraft.weekIndex === 0 && liveWkDraft.evIdx === 0) ? liveWkDraft.storeStock : null;
+        liveWkDraft.packs = computeAutoFillPacks(liveWkDraft.evIdx, liveWkDraft.packs, targetNum, bank, caps);
+        liveWkDraft.mode = 'custom';
+        renderLiveWeekDialogBody();
+      });
     }
 
     if (liveEls.wkRevert) {
       liveEls.wkRevert.addEventListener('click', () => {
         if (!liveWkDraft) return;
-        if (liveWkDraft.weekIndex === 0) {
-          liveState.overrideMode = 'plan';
-          liveState.activePacks = null;
-        } else if (liveState.weekOverrides) {
+        if (liveState.weekOverrides) {
           delete liveState.weekOverrides[liveWkDraft.weekKey];
         }
         saveState();
@@ -6389,9 +6916,10 @@
     if (liveEls.wkApply) {
       liveEls.wkApply.addEventListener('click', () => {
         if (!liveWkDraft) return;
-        if (liveWkDraft.weekIndex === 0) {
-          liveState.overrideMode = liveWkDraft.mode;
-          liveState.activePacks = Object.assign({}, liveWkDraft.packs);
+        if (liveWkDraft.mode === 'plan') {
+          if (liveState.weekOverrides) {
+            delete liveState.weekOverrides[liveWkDraft.weekKey];
+          }
         } else {
           if (!liveState.weekOverrides) liveState.weekOverrides = {};
           liveState.weekOverrides[liveWkDraft.weekKey] = {
@@ -6402,15 +6930,6 @@
         saveState();
         renderLiveMode();
         if (typeof liveEls.wkDialog.close === 'function') liveEls.wkDialog.close();
-      });
-    }
-
-    if (liveEls.wkDialog && !('closedBy' in HTMLDialogElement.prototype)) {
-      liveEls.wkDialog.addEventListener('click', event => {
-        if (event.target !== liveEls.wkDialog) return;
-        const rect = liveEls.wkDialog.getBoundingClientRect();
-        const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
-        if (!inside && typeof liveEls.wkDialog.close === 'function') liveEls.wkDialog.close();
       });
     }
 
